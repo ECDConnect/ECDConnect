@@ -23,7 +23,7 @@ interface PinPadProps {
   };
 }
 
-export const PinPad: React.FC<PinPadProps> = ({
+export const PinPad: React.FC<React.PropsWithChildren<PinPadProps>> = ({
   title,
   detail,
   value,

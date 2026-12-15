@@ -8,7 +8,10 @@ interface StepProps {
   register: UseFormRegister<any>;
 }
 
-export const Step4: React.FC<StepProps> = ({ getValues, register }) => {
+export const Step4: React.FC<React.PropsWithChildren<StepProps>> = ({
+  getValues,
+  register,
+}) => {
   return (
     <div className="flex flex-col gap-6">
       <Typography type="h2" color="textDark" text={`Step 4`} />

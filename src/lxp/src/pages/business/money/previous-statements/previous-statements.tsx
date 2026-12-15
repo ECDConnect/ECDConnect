@@ -10,7 +10,9 @@ import { PreviousStatementsList } from '../../components/previous-statements-lis
 import { BusinessTabItems } from '../../business.types';
 import { useAppDispatch } from '@/store';
 
-export const PreviousStatements: React.FC = () => {
+export const PreviousStatements: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
 

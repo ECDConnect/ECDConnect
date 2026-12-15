@@ -27,9 +27,9 @@ export type MonthStatementsDetailsProps = {
   statement: IncomeStatementDto;
 };
 
-export const MonthStatementsDetails: React.FC<MonthStatementsDetailsProps> = ({
-  statement,
-}) => {
+export const MonthStatementsDetails: React.FC<
+  React.PropsWithChildren<MonthStatementsDetailsProps>
+> = ({ statement }) => {
   const history = useHistory();
 
   const statementTitle = `${getMonthName(statement.month - 1)} ${

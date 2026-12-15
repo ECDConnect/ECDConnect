@@ -33,7 +33,9 @@ export type ProgressShareReportState = {
   showCelebration?: boolean;
 };
 
-export const ProgressShareReport: React.FC = () => {
+export const ProgressShareReport: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const dialog = useDialog();

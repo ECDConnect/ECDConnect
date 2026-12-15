@@ -38,7 +38,7 @@ import { clearPin, hasPin, touchActivity } from '@/utils/security/pin-lock';
 
 captureAcquisitionTracking();
 
-const App: React.FC = () => {
+const App: React.FC<React.PropsWithChildren<unknown>> = () => {
   const tenant = useTenant();
   const { theme } = useTheme();
   const dialog = useDialog();

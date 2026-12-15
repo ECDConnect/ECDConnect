@@ -36,7 +36,9 @@ import { userSelectors } from '@store/user';
 import { TabsItems } from '@/pages/classroom/class-dashboard/class-dashboard.types';
 import { MonthlyAttendanceReportRouteState } from '@/pages/classroom/attendance/components/attendance-report/components/attendance-monthly-report/attendance-report.types';
 
-export const ChildAttendanceReportPage: React.FC = () => {
+export const ChildAttendanceReportPage: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const history = useHistory();
 
@@ -247,7 +249,7 @@ export const ChildAttendanceReportPage: React.FC = () => {
               />
             </div>
             <Typography
-              className={'mt-2 mb-4'}
+              className={'mb-4 mt-2'}
               type="body"
               color={'textMid'}
               text={getAttendanceText(attendancePercentage)}

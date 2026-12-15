@@ -10,7 +10,7 @@ interface ProgressObservationSubCategoryCardProps extends ComponentBaseProps {
 }
 
 export const ProgressObsersvationSubCategoryCard: React.FC<
-  ProgressObservationSubCategoryCardProps
+  React.PropsWithChildren<ProgressObservationSubCategoryCardProps>
 > = ({ color, image, text, subText, className, isFullCard = false }) => {
   return (
     // eslint-disable-next-line react/jsx-no-useless-fragment

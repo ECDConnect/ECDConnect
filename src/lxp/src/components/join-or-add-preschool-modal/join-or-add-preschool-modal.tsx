@@ -15,7 +15,7 @@ interface JoinOrAddPreschoolModalProps {
   isTrialPeriod: boolean;
 }
 export const JoinOrAddPreschoolModal: React.FC<
-  JoinOrAddPreschoolModalProps
+  React.PropsWithChildren<JoinOrAddPreschoolModalProps>
 > = ({ onSubmit, isTrialPeriod }) => {
   const { isOnline } = useOnlineStatus();
   const dialog = useDialog();

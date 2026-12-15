@@ -8,7 +8,10 @@ interface StepProps {
   control?: any;
 }
 
-export const Step6: React.FC<StepProps> = ({ getValues, control }) => {
+export const Step6: React.FC<React.PropsWithChildren<StepProps>> = ({
+  getValues,
+  control,
+}) => {
   const {
     attendanceEnabled,
     progressEnabled,

@@ -13,7 +13,7 @@ interface RemovePractitionerFromProgrammePromptProps
 }
 
 export const RemovePractitionerFromProgrammePrompt: React.FC<
-  RemovePractitionerFromProgrammePromptProps
+  React.PropsWithChildren<RemovePractitionerFromProgrammePromptProps>
 > = ({ practitioner, onProceed, className, leavingDate }) => {
   const role = useSelector(staticDataSelectors.geCoachRole);
 

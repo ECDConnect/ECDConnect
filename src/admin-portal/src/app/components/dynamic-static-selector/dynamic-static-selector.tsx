@@ -12,13 +12,9 @@ export interface DynamicStaticSelectorProps {
   setSelectedItems?: (value: string) => void;
 }
 
-const DynamicStaticSelector: React.FC<DynamicStaticSelectorProps> = ({
-  contentValue,
-  title,
-  entityName,
-  isReview,
-  setSelectedItems,
-}) => {
+const DynamicStaticSelector: React.FC<
+  React.PropsWithChildren<DynamicStaticSelectorProps>
+> = ({ contentValue, title, entityName, isReview, setSelectedItems }) => {
   const getAllCall = `GetAll${entityName}`;
 
   const [tempData, setTempData] = useState<any[]>([]);

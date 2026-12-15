@@ -18,7 +18,7 @@ export type ObservationsForChildSkillsToWorkOnProps = {
 };
 
 export const ObservationsForChildSkillsToWorkOn: React.FC<
-  ObservationsForChildSkillsToWorkOnProps
+  React.PropsWithChildren<ObservationsForChildSkillsToWorkOnProps>
 > = ({
   child,
   negativeSkills,

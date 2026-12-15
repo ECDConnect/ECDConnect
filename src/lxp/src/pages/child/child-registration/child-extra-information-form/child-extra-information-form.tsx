@@ -18,7 +18,7 @@ import { staticDataSelectors } from '@store/static-data';
 import { ChildExtraInformationFormProps } from './child-extra-information-form.types';
 
 export const ChildExtraInformationForm: React.FC<
-  ChildExtraInformationFormProps
+  React.PropsWithChildren<ChildExtraInformationFormProps>
 > = ({ childExtraInformation, childName, onSubmit }) => {
   const [languagesList, setLanguagesList] = useState<
     ButtonGroupOption<string>[]
@@ -86,14 +86,14 @@ export const ChildExtraInformationForm: React.FC<
   };
 
   return (
-    <div className={'flex h-full flex-col bg-white px-4 pt-2 pb-4'}>
+    <div className={'flex h-full flex-col bg-white px-4 pb-4 pt-2'}>
       <Typography type={'h2'} text={childName} color={'primary'} />
       <Typography type={'h4'} text={'Extra Information'} color={'textMid'} />
       <Typography
         type="h4"
         text="Gender"
         color="textDark"
-        className="mt-4 mb-2"
+        className="mb-2 mt-4"
       />
       <Typography type="help" text="Optional" color="textMid" />
       <div className={'mt-2'}>
@@ -133,7 +133,7 @@ export const ChildExtraInformationForm: React.FC<
         type="h4"
         text={`${childName}’s home language(s)?`}
         color="textDark"
-        className="mt-8 mb-2"
+        className="mb-2 mt-8"
       />
       <Typography type="help" text="Optional" color="textMid" />
       <div className={'mt-2'}>

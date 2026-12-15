@@ -49,7 +49,9 @@ export type PublishedFormStepProps = {
   allPassed?: boolean;
 };
 
-export const PublishedFormStep: React.FC<PublishedFormStepProps> = ({
+export const PublishedFormStep: React.FC<
+  React.PropsWithChildren<PublishedFormStepProps>
+> = ({
   stepData,
   onStepChange,
   allQuestions = [],

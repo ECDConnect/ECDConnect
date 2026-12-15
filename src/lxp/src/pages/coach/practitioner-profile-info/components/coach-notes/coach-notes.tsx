@@ -20,7 +20,7 @@ import NotesList from './components/notes-list/notes-list';
 import { ViewNote } from './components/view-note/view-note';
 import { practitionerSelectors } from '@/store/practitioner';
 
-export const CoachNotes: React.FC = () => {
+export const CoachNotes: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const location = useLocation<ChildNotesRouteState>();
   const [createChildNoteVisible, setCreateChildNoteVisible] =

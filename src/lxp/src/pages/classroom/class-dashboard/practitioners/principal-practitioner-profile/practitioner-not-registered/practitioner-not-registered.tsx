@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import OnlineOnlyModal from '@/modals/offline-sync/online-only-modal';
 import { HelpForm } from '@/components/help-form/help-form';
 import { BusinessTabItems } from '@/pages/business/business.types';
-import { useWindowSize } from '@reach/window-size';
+import { useWindowSize } from 'react-use';
 import { userSelectors } from '@/store/user';
 
 export interface PractitionerNotRegisterProps {
@@ -29,7 +29,7 @@ export interface PractitionerNotRegisterProps {
 }
 
 export const PractitionerNotRegistered: React.FC<
-  PractitionerNotRegisterProps
+  React.PropsWithChildren<PractitionerNotRegisterProps>
 > = ({ practitioner }) => {
   const history = useHistory();
   const tenant = useTenant();

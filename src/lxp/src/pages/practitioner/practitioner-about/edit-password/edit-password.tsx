@@ -27,10 +27,9 @@ const editEmailModelSchema = Yup.object().shape({
     .matches(emailRexExp, 'Email address is not valid'),
 });
 
-export const Editpassword: React.FC<EditEmailProps> = ({
-  setEditEmail,
-  user,
-}) => {
+export const Editpassword: React.FC<
+  React.PropsWithChildren<EditEmailProps>
+> = ({ setEditEmail, user }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
 
@@ -109,7 +108,7 @@ export const Editpassword: React.FC<EditEmailProps> = ({
                 error={!!errors.email ? errors.email : undefined}
               />
             </div>
-            <div className="mt-4 -mb-4 h-full w-full self-end">
+            <div className="-mb-4 mt-4 h-full w-full self-end">
               <Button
                 size="normal"
                 className="mb-4 w-full"

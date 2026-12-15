@@ -29,7 +29,7 @@ import { statementsSelectors } from '@/store/statements';
 import { useSelector } from 'react-redux';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const Food: React.FC<AddExpenseState> = ({
+export const Food: React.FC<React.PropsWithChildren<AddExpenseState>> = ({
   onBack,
   onSubmit,
   expenseItem,
@@ -137,9 +137,9 @@ export const Food: React.FC<AddExpenseState> = ({
         <Alert
           type={'info'}
           title={'Cost of meals and snacks for children.'}
-          className="mt-4 mb-4"
+          className="mb-4 mt-4"
         />
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you pay?
         </label>
         <DatePicker

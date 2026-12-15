@@ -24,7 +24,7 @@ interface StepProps {
   setStep?: (item: number) => void;
 }
 
-export const Step8: React.FC<StepProps> = ({
+export const Step8: React.FC<React.PropsWithChildren<StepProps>> = ({
   register,
   getValues,
   control,
@@ -33,7 +33,7 @@ export const Step8: React.FC<StepProps> = ({
 }) => {
   return (
     <div>
-      <div className="mt-12 mb-4 flex items-center gap-4">
+      <div className="mb-4 mt-12 flex items-center gap-4">
         <div className="bg-tertiary justify-enter flex h-12 w-12 items-center rounded-full p-2">
           <ThumbUpIcon className="h-8 w-8 text-white" />
         </div>

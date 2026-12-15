@@ -37,7 +37,9 @@ export interface CreateStoryFormProps {
 
 const contentWrapper = '';
 
-const CreateStoryForm: React.FC<CreateStoryFormProps> = ({
+const CreateStoryForm: React.FC<
+  React.PropsWithChildren<CreateStoryFormProps>
+> = ({
   template,
   handleform,
   setValue,
@@ -414,7 +416,7 @@ const CreateStoryForm: React.FC<CreateStoryFormProps> = ({
 
   if (!isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-1">
         {fields}
       </div>
     );

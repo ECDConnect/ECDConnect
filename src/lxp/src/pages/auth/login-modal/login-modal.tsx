@@ -38,7 +38,7 @@ interface LoginModalProps {
   onBack?: () => void;
 }
 
-export const LoginModal: React.FC<LoginModalProps> = ({
+export const LoginModal: React.FC<React.PropsWithChildren<LoginModalProps>> = ({
   loginSuccessful,
   isLocalExpiration,
   title = 'Your session has expired',

@@ -69,7 +69,9 @@ import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 import { practitionerSelectors } from '@/store/practitioner';
 import { useUserPermissions } from '@/hooks/useUserPermissions';
 
-export const EditChildInformation: React.FC = () => {
+export const EditChildInformation: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const appDispatch = useAppDispatch();
   const dialog = useDialog();
   const { isOnline } = useOnlineStatus();

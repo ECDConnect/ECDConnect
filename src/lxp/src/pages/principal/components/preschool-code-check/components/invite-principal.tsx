@@ -28,11 +28,13 @@ import { useTenant } from '@/hooks/useTenant';
 import TransparentLayer from '../../../../../assets/TransparentLayer.png';
 import { PrincipalInviteDto } from '@/models/practitioner/PrincipalInvite.dto';
 
-export const InvitePrincipal: React.FC<{
-  onNext: OnNext;
-  setInvitePrincipal: (item: boolean) => void;
-  setPrincipalNumberDetails: (item: PrincipalInviteDto) => void;
-}> = ({ onNext, setInvitePrincipal, setPrincipalNumberDetails }) => {
+export const InvitePrincipal: React.FC<
+  React.PropsWithChildren<{
+    onNext: OnNext;
+    setInvitePrincipal: (item: boolean) => void;
+    setPrincipalNumberDetails: (item: PrincipalInviteDto) => void;
+  }>
+> = ({ onNext, setInvitePrincipal, setPrincipalNumberDetails }) => {
   const { theme } = useTheme();
   const { isOnline } = useOnlineStatus();
   const tenant = useTenant();

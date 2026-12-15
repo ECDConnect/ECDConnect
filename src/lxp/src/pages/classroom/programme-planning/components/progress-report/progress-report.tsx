@@ -5,7 +5,9 @@ export interface ProgressReportProps {
   progressSummary: PractitionerProgressReportSummaryDto;
 }
 
-const ProgressReport: React.FC<ProgressReportProps> = ({ progressSummary }) => {
+const ProgressReport: React.FC<
+  React.PropsWithChildren<ProgressReportProps>
+> = ({ progressSummary }) => {
   return (
     <>
       {progressSummary?.classSummaries?.map((item, index) => {

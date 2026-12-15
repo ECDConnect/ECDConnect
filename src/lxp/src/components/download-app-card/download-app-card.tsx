@@ -6,9 +6,9 @@ interface DownloadAppCardProps {
   className?: string;
 }
 
-export const DownloadAppCard: React.FC<DownloadAppCardProps> = ({
-  className,
-}) => {
+export const DownloadAppCard: React.FC<
+  React.PropsWithChildren<DownloadAppCardProps>
+> = ({ className }) => {
   const tenant = useTenant();
 
   if (!pwa.isInstallationAvailable()) {

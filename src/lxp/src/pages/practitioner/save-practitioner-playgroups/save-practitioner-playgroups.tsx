@@ -29,7 +29,9 @@ import { TabsItems } from '@/pages/classroom/class-dashboard/class-dashboard.typ
 import { disableBackendNotification } from '@/store/notifications/notifications.actions';
 import { notificationsSelectors } from '@/store/notifications';
 
-export const EditPlaygroups: React.FC = () => {
+export const EditPlaygroups: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const location = useLocation<EditPlaygroupsRouteState>();
   const routeReturn = location?.state?.returnRoute
     ? location?.state?.returnRoute

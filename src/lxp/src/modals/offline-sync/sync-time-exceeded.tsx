@@ -5,7 +5,9 @@ export type SyncTimeExceededProps = {
   onSubmit: () => void;
 };
 
-const SyncTimeExceeded: React.FC<SyncTimeExceededProps> = ({ onSubmit }) => {
+const SyncTimeExceeded: React.FC<
+  React.PropsWithChildren<SyncTimeExceededProps>
+> = ({ onSubmit }) => {
   return (
     <ActionModal
       icon={'ExclamationCircleIcon'}

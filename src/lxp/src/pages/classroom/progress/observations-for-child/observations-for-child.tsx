@@ -18,7 +18,9 @@ export type ObservationsForChildState = {
   jumpToSkillId?: number;
 };
 
-export const ObservationsForChild: React.FC = () => {
+export const ObservationsForChild: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const {
@@ -144,7 +146,7 @@ export const ObservationsForChild: React.FC = () => {
         });
       }}
     >
-      <div className="flex h-full w-full flex-col px-4 pt-4 pb-4">
+      <div className="flex h-full w-full flex-col px-4 pb-4 pt-4">
         <ProgressWalkthroughWrapper />
         {currentStep <= totalSkillsSteps && (
           <ObservationsForChildSkills
@@ -211,7 +213,7 @@ export const ObservationsForChild: React.FC = () => {
                 setCurrentStep(currentStep + 1);
               }
             }}
-            className="mt-auto mb-4 w-full"
+            className="mb-4 mt-auto w-full"
             size="normal"
             color="quatenary"
             type="filled"
@@ -223,7 +225,7 @@ export const ObservationsForChild: React.FC = () => {
             disabled={!nextEnabled}
           />
         ) : (
-          <div className="mt-auto mb-4 w-full"></div>
+          <div className="mb-4 mt-auto w-full"></div>
         )}
 
         <Button

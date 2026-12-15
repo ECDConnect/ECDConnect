@@ -18,7 +18,9 @@ import { ExpenseDetailsListProps } from './expense-details-list.types';
 import ROUTES from '@/routes/routes';
 import { useHistory } from 'react-router';
 
-export const ExpenseDetailsList: React.FC<ExpenseDetailsListProps> = ({
+export const ExpenseDetailsList: React.FC<
+  React.PropsWithChildren<ExpenseDetailsListProps>
+> = ({
   hideDetails,
   statementTitle,
   expenseItems,

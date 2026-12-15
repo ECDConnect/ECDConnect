@@ -12,7 +12,7 @@ import { useThunkFetchCall } from '@/hooks/useThunkFetchCall';
 import { ChildrenActions } from '@/store/children/children.actions';
 
 export const ChildCaregiverInformation: React.FC<
-  ChildCaregiverInformationProps
+  React.PropsWithChildren<ChildCaregiverInformationProps>
 > = ({
   childCareGiverInformation,
   childName,

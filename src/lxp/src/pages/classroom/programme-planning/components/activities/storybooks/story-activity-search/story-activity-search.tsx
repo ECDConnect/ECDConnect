@@ -31,7 +31,9 @@ import { StoryActivitySelectView } from './components/story-activity-select-view
 import { StorySelectView } from './components/story-select-view/story-select-view';
 import { StoryActivitySearchProps } from './story-activity-search.types';
 
-export const StoryActivitySearch: React.FC<StoryActivitySearchProps> = ({
+export const StoryActivitySearch: React.FC<
+  React.PropsWithChildren<StoryActivitySearchProps>
+> = ({
   subtitle,
   routineItem,
   preSelectedStoryId,

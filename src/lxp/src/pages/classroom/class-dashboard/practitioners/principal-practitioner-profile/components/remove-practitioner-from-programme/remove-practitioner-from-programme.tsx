@@ -50,7 +50,7 @@ import { BusinessTabItems } from '@/pages/business/business.types';
 import OnlineOnlyModal from '@/modals/offline-sync/online-only-modal';
 
 export const RemovePractitionerFromProgramme: React.FC<
-  RemovePractionerFromProgrammeProps
+  React.PropsWithChildren<RemovePractionerFromProgrammeProps>
 > = () => {
   const appDispatch = useAppDispatch();
   const { showMessage } = useSnackbar();
@@ -373,7 +373,7 @@ export const RemovePractitionerFromProgramme: React.FC<
                   error={errors.reasonDetail}
                 />
               )}
-              <label className="text-md text-textDark mt-2 mb-1 block w-11/12 font-medium">
+              <label className="text-md text-textDark mb-1 mt-2 block w-11/12 font-medium">
                 {`When would you like ${
                   practitioner?.user?.firstName || practitioner?.user?.userName
                 } to be removed?`}

@@ -5,7 +5,7 @@ import { SideMenuProps } from './side-menu.types';
 import NestedSubMenu from './nested-submenu';
 import SideMenuItem from './side-menu-item';
 
-export const SideMenu: React.FC<SideMenuProps> = ({
+export const SideMenu: React.FC<React.PropsWithChildren<SideMenuProps>> = ({
   sidebarOpen,
   logoUrl,
   children,
@@ -47,7 +47,7 @@ export const SideMenu: React.FC<SideMenuProps> = ({
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <div className="relative flex w-full max-w-xs flex-1 flex-col bg-white pt-5 pb-4">
+            <div className="relative flex w-full max-w-xs flex-1 flex-col bg-white pb-4 pt-5">
               <Transition.Child
                 as={Fragment}
                 enter="ease-in-out duration-300"
@@ -57,10 +57,10 @@ export const SideMenu: React.FC<SideMenuProps> = ({
                 leaveFrom="opacity-100"
                 leaveTo="opacity-0"
               >
-                <div className="absolute top-0 right-0 -mr-12 pt-2">
+                <div className="absolute right-0 top-0 -mr-12 pt-2">
                   <button
                     type="button"
-                    className="rounded-10 focus:outline-none z-10 flex h-9 w-9 cursor-pointer place-items-center bg-white p-2 focus:ring-2 focus:ring-inset focus:ring-white" // TODO: fix this to be generic
+                    className="rounded-10 z-10 flex h-9 w-9 cursor-pointer place-items-center bg-white p-2 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" // TODO: fix this to be generic
                     onClick={() => setSidebarOpen(false)}
                   >
                     <XIcon

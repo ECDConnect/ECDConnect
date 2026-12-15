@@ -40,7 +40,7 @@ export const Step11 = ({
   ];
 
   const onOptionSelected = useCallback(
-    (value) => {
+    (value: any) => {
       setAnswer(value);
       setSectionQuestions?.([
         {
@@ -102,7 +102,7 @@ export const Step11 = ({
         type="h4"
         text={question}
         color="textDark"
-        className="mt-4 mb-2"
+        className="mb-2 mt-4"
       />
       <ButtonGroup<boolean>
         color="secondary"

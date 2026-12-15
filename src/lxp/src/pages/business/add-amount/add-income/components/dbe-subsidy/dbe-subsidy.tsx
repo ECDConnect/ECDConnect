@@ -23,7 +23,7 @@ import { useSelector } from 'react-redux';
 import { statementsSelectors } from '@/store/statements';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const DbeSubsidy: React.FC<AddIncomeProps> = ({
+export const DbeSubsidy: React.FC<React.PropsWithChildren<AddIncomeProps>> = ({
   onBack,
   onSubmit,
   incomeItem,
@@ -122,9 +122,9 @@ export const DbeSubsidy: React.FC<AddIncomeProps> = ({
           title={
             'If you are registered with the Department of Basic Education (DBE), you may receive a subsidy for some, or all, of the children who attend your programme.'
           }
-          className="mt-4 mb-2"
+          className="mb-2 mt-4"
         />
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you get the subsidy?
         </label>
         <DatePicker

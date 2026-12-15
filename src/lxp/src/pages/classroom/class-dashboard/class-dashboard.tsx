@@ -41,7 +41,9 @@ import { useTenantModules } from '@/hooks/useTenantModules';
 import { Resources } from '../resources/resources';
 import { ProgressInfoPage } from '../progress/info/progress-info-page';
 
-export const ClassDashboard: React.FC = () => {
+export const ClassDashboard: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const dialog = useDialog();
   const history = useHistory();
   const isTrialPeriod = useIsTrialPeriod();

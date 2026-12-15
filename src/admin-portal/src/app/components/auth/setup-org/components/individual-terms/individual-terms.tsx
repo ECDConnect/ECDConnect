@@ -24,9 +24,9 @@ interface IndividualTermsProps {
   setViewIndividualTerms: (item: boolean) => void;
 }
 
-export const IndividualTerms: React.FC<IndividualTermsProps> = ({
-  setViewIndividualTerms,
-}) => {
+export const IndividualTerms: React.FC<
+  React.PropsWithChildren<IndividualTermsProps>
+> = ({ setViewIndividualTerms }) => {
   const { theme } = useTheme();
   const [availableLanguages, setAvailableLanguages] = useState<LanguageDto[]>();
   const [locale, setLocale] = useState<string>('en-za'); // SET DEFAULT LOCALE
@@ -56,7 +56,7 @@ export const IndividualTerms: React.FC<IndividualTermsProps> = ({
   };
 
   const getConsentDataForPortal = useCallback(
-    async (currentLocale) => {
+    async (currentLocale: any) => {
       const consentData = await GetConsentForPortal(Config.authApi, {
         locale: currentLocale,
         name: ContentConsentTypeEnum.IndividualTermsAndConditions,

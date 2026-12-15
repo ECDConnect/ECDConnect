@@ -6,10 +6,9 @@ interface PointsTodoItemProps {
   icon: string;
 }
 
-export const PointsTodoItem: React.FC<PointsTodoItemProps> = ({
-  text,
-  icon,
-}) => {
+export const PointsTodoItem: React.FC<
+  React.PropsWithChildren<PointsTodoItemProps>
+> = ({ text, icon }) => {
   return (
     <Card className="bg-adminBackground mt-1.5 rounded-2xl p-3">
       <div className="flex items-center gap-4">

@@ -27,7 +27,9 @@ interface EditLogoProps {
   setShowEditLogo: (item: boolean) => void;
 }
 
-export const EditLogo: React.FC<EditLogoProps> = ({ setShowEditLogo }) => {
+export const EditLogo: React.FC<React.PropsWithChildren<EditLogoProps>> = ({
+  setShowEditLogo,
+}) => {
   const { isOnline } = useOnlineStatus();
   const { classroomImage, deleteDocument } = useDocuments();
   const [editProfilePictureVisible, setEditProfilePictureVisible] =
@@ -83,7 +85,7 @@ export const EditLogo: React.FC<EditLogoProps> = ({ setShowEditLogo }) => {
           text={'Add/edit your preschool logo'}
         />
 
-        <div className="inline-flex w-full justify-center pt-8 pb-20">
+        <div className="inline-flex w-full justify-center pb-20 pt-8">
           <ProfileAvatar
             dataUrl={classImageString || classroom?.classroomImageUrl || ''}
             size={'header'}

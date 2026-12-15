@@ -8,12 +8,9 @@ interface BackToCommunityDialogProps {
   onClose: () => void;
 }
 
-export const BackToCommunityDialog: React.FC<BackToCommunityDialogProps> = ({
-  avatar,
-  hideTitle,
-  onSubmit,
-  onClose,
-}) => {
+export const BackToCommunityDialog: React.FC<
+  React.PropsWithChildren<BackToCommunityDialogProps>
+> = ({ avatar, hideTitle, onSubmit, onClose }) => {
   return (
     <ActionModal
       className="bg-white"

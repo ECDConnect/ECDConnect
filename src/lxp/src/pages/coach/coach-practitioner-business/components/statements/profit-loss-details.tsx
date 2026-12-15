@@ -23,11 +23,9 @@ export type MonthsProfitProps = {
   onBack: () => void;
 };
 
-export const ProfitLossDetails: React.FC<MonthsProfitProps> = ({
-  statements,
-  practitionerFirstName,
-  onBack,
-}) => {
+export const ProfitLossDetails: React.FC<
+  React.PropsWithChildren<MonthsProfitProps>
+> = ({ statements, practitionerFirstName, onBack }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const { userId } = useParams<PractitionerBusinessParams>();

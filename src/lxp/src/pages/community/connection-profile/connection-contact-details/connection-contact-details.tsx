@@ -9,7 +9,7 @@ interface ConnectionContactDetailsProps {
 }
 
 export const ConnectionContactDetails: React.FC<
-  ConnectionContactDetailsProps
+  React.PropsWithChildren<ConnectionContactDetailsProps>
 > = ({ connectionCommunityProfile }) => {
   const whatsapp = () => {
     window.open(

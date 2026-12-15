@@ -21,10 +21,9 @@ const challengeOptions = [
   { id: '7', text: `Other` },
 ];
 
-export const ChallengesStep: React.FC<ChallengesStepProps> = ({
-  onSubmit,
-  setValue,
-}) => {
+export const ChallengesStep: React.FC<
+  React.PropsWithChildren<ChallengesStepProps>
+> = ({ onSubmit, setValue }) => {
   const [selectedOption, setSelectedOption] = useState('');
   const [otherDetail, setOtherDetail] = useState('');
   const [problemDetail, setProblemDetail] = useState('');

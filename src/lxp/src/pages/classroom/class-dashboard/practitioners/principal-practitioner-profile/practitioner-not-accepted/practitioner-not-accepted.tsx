@@ -17,7 +17,7 @@ export interface PractitionerNotAcceptedProps {
 }
 
 export const PractitionerNotAccepted: React.FC<
-  PractitionerNotAcceptedProps
+  React.PropsWithChildren<PractitionerNotAcceptedProps>
 > = ({ practitioner }) => {
   const history = useHistory();
   const tenant = useTenant();

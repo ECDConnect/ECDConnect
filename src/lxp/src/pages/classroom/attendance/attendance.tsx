@@ -30,7 +30,7 @@ import { MissedAttendanceGroups } from '@/models/classroom/attendance/MissedAtte
 import { useHistory, useLocation } from 'react-router';
 import AttendanceWrapper from '@/pages/classroom/attendance/components/attendance-wrapper/AttendanceWrapper';
 import { ClassroomGroupDto } from '@/models/classroom/classroom-group.dto';
-import { useWindowSize } from '@reach/window-size';
+import { useWindowSize } from 'react-use';
 import { ClassDashboardRouteState } from '../class-dashboard/class-dashboard.types';
 import { useUserPermissions } from '@/hooks/useUserPermissions';
 import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
@@ -38,7 +38,9 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 const headerHeight = 121;
 
-export const AttendanceComponent: React.FC<ComponentBaseProps> = () => {
+export const AttendanceComponent: React.FC<
+  React.PropsWithChildren<ComponentBaseProps>
+> = () => {
   const { height } = useWindowSize();
   const location = useLocation<ClassDashboardRouteState>();
   const history = useHistory();

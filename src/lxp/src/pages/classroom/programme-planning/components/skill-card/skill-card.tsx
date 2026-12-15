@@ -7,7 +7,7 @@ export type SkillCardProps = {
   hexBackgroundColor?: string;
 };
 
-const SkillCard: React.FC<SkillCardProps> = ({
+const SkillCard: React.FC<React.PropsWithChildren<SkillCardProps>> = ({
   icon,
   title,
   hexBackgroundColor,

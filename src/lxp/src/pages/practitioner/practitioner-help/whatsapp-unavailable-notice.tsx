@@ -8,7 +8,7 @@ interface WhatsAppUnavailableNoticeProps {
 }
 
 export const WhatsAppUnavailableNotice: React.FC<
-  WhatsAppUnavailableNoticeProps
+  React.PropsWithChildren<WhatsAppUnavailableNoticeProps>
 > = ({ onSendEmail, onClose }) => {
   return (
     <ActionModal

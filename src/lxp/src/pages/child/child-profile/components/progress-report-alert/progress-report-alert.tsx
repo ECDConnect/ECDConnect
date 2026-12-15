@@ -19,7 +19,7 @@ export interface ChildProgressReportAlertProps extends ComponentBaseProps {
 }
 
 export const ChildProgressReportAlert: React.FC<
-  ChildProgressReportAlertProps
+  React.PropsWithChildren<ChildProgressReportAlertProps>
 > = ({ child }) => {
   const history = useHistory();
 

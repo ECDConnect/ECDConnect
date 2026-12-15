@@ -13,7 +13,9 @@ export type PractitionerPointsParams = {
   userId: string;
 };
 
-export const CoachPractitionerPoints: React.FC = () => {
+export const CoachPractitionerPoints: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const currentMonth = new Date().getMonth();
 

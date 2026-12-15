@@ -30,10 +30,9 @@ interface SignupAddSignatureProps {
   page: ConfirmClassesSteps;
 }
 
-export const PractitionerSignature: React.FC<SignupAddSignatureProps> = ({
-  onNext,
-  page,
-}) => {
+export const PractitionerSignature: React.FC<
+  React.PropsWithChildren<SignupAddSignatureProps>
+> = ({ onNext, page }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const tenant = useTenant();

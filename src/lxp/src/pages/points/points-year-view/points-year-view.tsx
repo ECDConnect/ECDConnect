@@ -32,7 +32,9 @@ export interface PointsYearViewRouteState {
   userRankingData?: any;
 }
 
-export const PointsYearView: React.FC = () => {
+export const PointsYearView: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { state } = useLocation<PointsYearViewRouteState>();
   const dispatch = useAppDispatch();

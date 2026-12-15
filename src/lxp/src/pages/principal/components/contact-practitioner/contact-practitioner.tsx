@@ -99,7 +99,9 @@ const mapPractitionerDtoToContact = (
   };
 };
 
-export const ContactPractitioner: React.FC = () => {
+export const ContactPractitioner: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();
@@ -281,7 +283,7 @@ export const ContactPractitioner: React.FC = () => {
             text={contactFirstName ? `Contact ${contactFirstName}` : 'Contact'}
             type="h3"
             color="textDark"
-            className={'mt-6 mb-1'}
+            className={'mb-1 mt-6'}
           />
           <Typography
             text={contact?.phoneNumber || (isLoading ? '…' : '')}

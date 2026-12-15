@@ -6,10 +6,9 @@ export type OfflineSyncSuccessProps = {
   onSubmit: () => void;
 };
 
-const OfflineSyncSuccess: React.FC<OfflineSyncSuccessProps> = ({
-  onSubmit,
-  isLoading,
-}) => {
+const OfflineSyncSuccess: React.FC<
+  React.PropsWithChildren<OfflineSyncSuccessProps>
+> = ({ onSubmit, isLoading }) => {
   return (
     <ActionModal
       icon={'CheckCircleIcon'}

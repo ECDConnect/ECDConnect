@@ -45,10 +45,9 @@ import { notificationsSelectors } from '@/store/notifications';
 import { disableBackendNotification } from '@/store/notifications/notifications.actions';
 import OnlineOnlyModal from '@/modals/offline-sync/online-only-modal';
 
-export const RemovePractioner: React.FC<RemovePractionerProps> = ({
-  removeReasonId,
-  onSuccess,
-}) => {
+export const RemovePractioner: React.FC<
+  React.PropsWithChildren<RemovePractionerProps>
+> = ({ removeReasonId, onSuccess }) => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const { isOnline } = useOnlineStatus();

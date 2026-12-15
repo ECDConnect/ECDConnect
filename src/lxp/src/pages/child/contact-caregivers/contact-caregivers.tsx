@@ -6,7 +6,9 @@ import { useOnlineStatus } from '@hooks/useOnlineStatus';
 import { childrenSelectors } from '@store/children';
 import { ContactCaregiversState } from './contact-caregivers.types';
 
-export const ContactCaregivers: React.FC = () => {
+export const ContactCaregivers: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const { state: locationState } = useLocation<ContactCaregiversState>();
@@ -26,11 +28,11 @@ export const ContactCaregivers: React.FC = () => {
     >
       <div
         className={
-          'flex h-full w-full flex-col overflow-y-scroll px-4 pt-2 pb-20'
+          'flex h-full w-full flex-col overflow-y-scroll px-4 pb-20 pt-2'
         }
       >
         <Alert
-          className={'mt-4 mb-6'}
+          className={'mb-6 mt-4'}
           type={'info'}
           title={
             'WhatsApps and phone calls will be charged at your standard carrier rates.'

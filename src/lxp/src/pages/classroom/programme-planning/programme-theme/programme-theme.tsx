@@ -35,7 +35,7 @@ import { useAppContext } from '@/walkthrougContext';
 import { dummyThemes } from '../programme-dashboard/walkthrough/dummy-content';
 import { useAppDispatch } from '@/store';
 
-const ProgrammeTheme: React.FC = () => {
+const ProgrammeTheme: React.FC<React.PropsWithChildren<unknown>> = () => {
   const dialog = useDialog();
 
   const location = useLocation<ProgrammeThemeRouteState>();

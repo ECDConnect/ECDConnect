@@ -26,7 +26,9 @@ import { useTenant } from '@/hooks/useTenant';
 import { formatPhonenumberLocal } from '@utils/common/contact-details.utils';
 import { invitesThunkActions } from '@/store/invites';
 
-export const InvitedPractitioner: React.FC<InvitedPractitionerRouteState> = ({
+export const InvitedPractitioner: React.FC<
+  React.PropsWithChildren<InvitedPractitionerRouteState>
+> = ({
   setPractitionerInviteModal,
   userId,
   phoneNumber,
@@ -291,7 +293,7 @@ export const InvitedPractitioner: React.FC<InvitedPractitionerRouteState> = ({
         <div className="flex w-full justify-center">
           <Button
             size="normal"
-            className="mt-4 mb-4 w-full"
+            className="mb-4 mt-4 w-full"
             type="outlined"
             color="quatenary"
             text="Remove practitioner"

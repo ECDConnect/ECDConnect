@@ -9,7 +9,7 @@ import * as styles from './programme-summary-list-item.styles';
 import { ProgrammeSummaryListItemProps } from './programme-summary-list-item.types';
 
 export const ProgrammeSummaryListItem: React.FC<
-  ProgrammeSummaryListItemProps
+  React.PropsWithChildren<ProgrammeSummaryListItemProps>
 > = ({ title, subTitle, programmeWeek, isCompleted = false, onClick }) => {
   const getRoutineItemPostSlotRender = () => {
     return (

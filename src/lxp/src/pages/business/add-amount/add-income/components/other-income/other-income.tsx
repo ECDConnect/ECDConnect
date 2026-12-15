@@ -23,7 +23,7 @@ import { useSelector } from 'react-redux';
 import { statementsSelectors } from '@/store/statements';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const OtherIncome: React.FC<AddIncomeProps> = ({
+export const OtherIncome: React.FC<React.PropsWithChildren<AddIncomeProps>> = ({
   onBack,
   onSubmit,
   incomeItem,
@@ -112,7 +112,7 @@ export const OtherIncome: React.FC<AddIncomeProps> = ({
             className="mt-6"
           />
         )}
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you get this income?
         </label>
         <DatePicker

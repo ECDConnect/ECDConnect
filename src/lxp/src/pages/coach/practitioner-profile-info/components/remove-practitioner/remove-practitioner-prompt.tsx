@@ -8,7 +8,7 @@ interface RemovePractitionerPromptProps extends ComponentBaseProps {
 }
 
 export const RemovePractitionerPrompt: React.FC<
-  RemovePractitionerPromptProps
+  React.PropsWithChildren<RemovePractitionerPromptProps>
 > = ({ practitioner, onClose, onProceed, className }) => {
   return (
     <ActionModal

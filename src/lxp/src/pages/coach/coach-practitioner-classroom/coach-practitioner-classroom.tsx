@@ -31,7 +31,9 @@ import { useTenant } from '@/hooks/useTenant';
 import { useTenantModules } from '@/hooks/useTenantModules';
 import { classroomsThunkActions } from '@/store/classroom';
 
-export const CoachPractitionerClassroom: React.FC = () => {
+export const CoachPractitionerClassroom: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const location = useLocation<PractitionerProfileRouteState>();
   const { isOnline } = useOnlineStatus();
@@ -235,7 +237,7 @@ export const CoachPractitionerClassroom: React.FC = () => {
             borderRaduis="xl"
             shadowSize="md"
           >
-            <div className="ml-4 mb-2 mt-1">
+            <div className="mb-2 ml-4 mt-1">
               <Typography
                 type="h1"
                 text={childrenForPractitionerList.length.toString()}

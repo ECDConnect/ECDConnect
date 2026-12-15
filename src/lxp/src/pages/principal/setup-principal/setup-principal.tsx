@@ -48,7 +48,9 @@ import { ClassroomDto as SimpleClassroomDto } from '@/models/classroom/classroom
 import { PrincipalInviteDto } from '@/models/practitioner/PrincipalInvite.dto';
 import { refreshToken } from '@/store/auth/auth.actions';
 
-export const SetupPrincipal: React.FC = () => {
+export const SetupPrincipal: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const dialog = useDialog();

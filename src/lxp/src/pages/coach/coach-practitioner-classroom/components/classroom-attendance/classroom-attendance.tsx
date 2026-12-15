@@ -6,10 +6,9 @@ import {
   getPrevMonth,
 } from '@utils/classroom/attendance/track-attendance-utils';
 
-export const ClassroomAttendance: React.FC<ClassroomAttendanceProps> = ({
-  practitionerClassroomGroups,
-  practitionerClassroomsData,
-}) => {
+export const ClassroomAttendance: React.FC<
+  React.PropsWithChildren<ClassroomAttendanceProps>
+> = ({ practitionerClassroomGroups, practitionerClassroomsData }) => {
   return (
     <div className="flex w-full flex-wrap justify-center">
       <Card

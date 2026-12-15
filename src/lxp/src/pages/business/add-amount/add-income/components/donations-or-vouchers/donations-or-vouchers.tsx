@@ -31,11 +31,9 @@ import ROUTES from '@/routes/routes';
 import { BusinessTabItems } from '@/pages/business/business.types';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const DonationsOrVouchers: React.FC<AddIncomeProps> = ({
-  onBack,
-  onSubmit,
-  incomeItem,
-}) => {
+export const DonationsOrVouchers: React.FC<
+  React.PropsWithChildren<AddIncomeProps>
+> = ({ onBack, onSubmit, incomeItem }) => {
   const { setState, state } = useAppContext();
 
   const isWalkthrough = state?.run === true;
@@ -144,10 +142,10 @@ export const DonationsOrVouchers: React.FC<AddIncomeProps> = ({
           title={
             'All contributions that you receive for your programme. This could include vouchers, food or educational supplies given to your business. This is usually because of your fundraising efforts.'
           }
-          className="mt-4 mb-2"
+          className="mb-2 mt-4"
         />
         <div id="donationsOrVouchers">
-          <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+          <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
             When did you get this donation/voucher?
           </label>
           <DatePicker

@@ -10,7 +10,7 @@ interface CaregiverChildRegistrationModalProps extends ComponentBaseProps {
 }
 
 export const CaregiverChildRegistrationModal: React.FC<
-  CaregiverChildRegistrationModalProps
+  React.PropsWithChildren<CaregiverChildRegistrationModalProps>
 > = ({ firstName, caregiverUrl, couldCopyToClipboard, onSubmit, onCancel }) => {
   return (
     <ActionModal

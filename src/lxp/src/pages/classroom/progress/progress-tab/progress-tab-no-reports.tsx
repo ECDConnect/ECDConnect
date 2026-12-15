@@ -5,9 +5,9 @@ export type ProgressTabNoReportsProps = {
   trackProgress: () => void;
 };
 
-export const ProgressTabNoReports: React.FC<ProgressTabNoReportsProps> = ({
-  trackProgress,
-}) => {
+export const ProgressTabNoReports: React.FC<
+  React.PropsWithChildren<ProgressTabNoReportsProps>
+> = ({ trackProgress }) => {
   return (
     <div className="flex h-full flex-col overflow-hidden p-6">
       <div className="flex flex-1 flex-col items-center ">

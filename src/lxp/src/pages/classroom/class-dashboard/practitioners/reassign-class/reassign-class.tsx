@@ -96,7 +96,9 @@ interface reassignedClassroomGroupProps {
   absenteeId?: string;
 }
 
-export const ReassignClass: React.FC<ComponentBaseProps> = () => {
+export const ReassignClass: React.FC<
+  React.PropsWithChildren<ComponentBaseProps>
+> = () => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const { refreshClassroom } = useStoreSetup();
@@ -592,11 +594,11 @@ export const ReassignClass: React.FC<ComponentBaseProps> = () => {
         {isOneDayLeave !== undefined && (
           <>
             {isOneDayLeave ? (
-              <label className="text-md text-textDark mt-2 mb-1 block w-full font-medium">
+              <label className="text-md text-textDark mb-1 mt-2 block w-full font-medium">
                 What day will the practitioner be absent?
               </label>
             ) : (
-              <label className="text-md text-textDark mt-2 mb-1 block w-full font-medium">
+              <label className="text-md text-textDark mb-1 mt-2 block w-full font-medium">
                 First day of leave
               </label>
             )}
@@ -614,7 +616,7 @@ export const ReassignClass: React.FC<ComponentBaseProps> = () => {
             />
             {!isOneDayLeave && (
               <>
-                <label className="text-md text-textDark mt-2 mb-1 block w-full font-medium">
+                <label className="text-md text-textDark mb-1 mt-2 block w-full font-medium">
                   Last day of leave
                 </label>
                 <DatePicker
@@ -778,7 +780,7 @@ export const ReassignClass: React.FC<ComponentBaseProps> = () => {
                       />
                       {selectedPractitioner && (
                         <Alert
-                          className={'mt-5 mb-3'}
+                          className={'mb-3 mt-5'}
                           title={`You are reassigning ${
                             practitionerAbsent?.user?.firstName || ''
                           }'s ${item?.name} class to ${
@@ -805,7 +807,7 @@ export const ReassignClass: React.FC<ComponentBaseProps> = () => {
               practitionerAbsent &&
               !isLoading && (
                 <Alert
-                  className={'mt-5 mb-3'}
+                  className={'mb-3 mt-5'}
                   title="No class reassignment needed."
                   list={[
                     `${practitionerAbsent?.user?.firstName} is not currently assigned to a class.`,

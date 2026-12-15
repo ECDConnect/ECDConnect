@@ -11,7 +11,9 @@ import { formatPhonenumberInternational } from '@utils/common/contact-details.ut
 import { ContactDialogProps } from './contact-dialog.types';
 import WhatsAppIcon from '@/assets/logos/whatsapp';
 
-export const ContactDialog: React.FC<ContactDialogProps> = ({
+export const ContactDialog: React.FC<
+  React.PropsWithChildren<ContactDialogProps>
+> = ({
   firstName,
   phoneNumber: contactNumber,
   whatsAppNumber,

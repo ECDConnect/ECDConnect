@@ -12,7 +12,9 @@ import { BusinessTabItems } from '../business.types';
 import iconMoneyIn from '@/assets/svg-components/iconMoneyIn';
 import iconMoneyOut from '@/assets/svg-components/iconMoneyOut';
 
-export const AddAmount: React.FC<ComponentBaseProps> = () => {
+export const AddAmount: React.FC<
+  React.PropsWithChildren<ComponentBaseProps>
+> = () => {
   const history = useHistory();
 
   const { setState, state } = useAppContext();

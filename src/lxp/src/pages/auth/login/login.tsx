@@ -39,7 +39,7 @@ import { triggerBackgroundSync } from '@/store/sync/sync.actions';
 import CryptoJS from 'crypto-js';
 const version: string = import.meta.env.REACT_APP_VERSION;
 
-export const Login: React.FC = () => {
+export const Login: React.FC<React.PropsWithChildren<unknown>> = () => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const dialog = useDialog();

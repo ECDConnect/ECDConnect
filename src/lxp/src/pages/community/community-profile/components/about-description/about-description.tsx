@@ -14,9 +14,9 @@ interface AboutDescriptionProps {
   onClose?: (item: boolean) => void;
 }
 
-export const AboutDescription: React.FC<AboutDescriptionProps> = ({
-  onClose,
-}) => {
+export const AboutDescription: React.FC<
+  React.PropsWithChildren<AboutDescriptionProps>
+> = ({ onClose }) => {
   const { isOnline } = useOnlineStatus();
   const dispatch = useAppDispatch();
   const { showMessage } = useSnackbar();

@@ -9,7 +9,7 @@ interface ResourceProblemReportSnackbarProps {
 }
 
 export const ResourceProblemReportSnackbar: React.FC<
-  ResourceProblemReportSnackbarProps
+  React.PropsWithChildren<ResourceProblemReportSnackbarProps>
 > = ({ message, type = 'success', onDismiss, duration = 5000 }) => {
   const [visible, setVisible] = useState(true);
 
@@ -44,7 +44,7 @@ export const ResourceProblemReportSnackbar: React.FC<
         button={
           <button
             onClick={handleClose}
-            className="absolute top-0 bottom-0 right-4 my-0"
+            className="absolute bottom-0 right-4 top-0 my-0"
           >
             {renderIcon(
               'XIcon',

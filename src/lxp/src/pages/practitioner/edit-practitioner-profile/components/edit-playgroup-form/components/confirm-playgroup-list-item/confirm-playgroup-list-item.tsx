@@ -11,7 +11,7 @@ import { useSelector } from 'react-redux';
 import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 
 export const ConfirmPlayGroupListItem: React.FC<
-  ConfirmPlaygroupListItemProps
+  React.PropsWithChildren<ConfirmPlaygroupListItemProps>
 > = ({ index, playGroup, onPlayGroupEdit }) => {
   const isTrialPeriod = useIsTrialPeriod();
   const getText = () => {

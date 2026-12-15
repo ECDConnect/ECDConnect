@@ -11,7 +11,9 @@ import { ProgressCaregiverReportPdf } from '../caregiver-report-pdf/caregiver-re
 import ROUTES from '@/routes/routes';
 import { useProgressForChildren } from '@/hooks/useProgressForChildren';
 
-export const ProgressTabReportPeriodsCompleted: React.FC = () => {
+export const ProgressTabReportPeriodsCompleted: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const shareRef = useRef<HTMLDivElement>(null);
 

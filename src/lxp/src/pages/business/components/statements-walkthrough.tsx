@@ -9,7 +9,9 @@ interface WalkthroughProps {
   onBack: () => void;
 }
 
-export const Walkthrough: React.FC<WalkthroughProps> = ({ onBack }) => {
+export const Walkthrough: React.FC<
+  React.PropsWithChildren<WalkthroughProps>
+> = ({ onBack }) => {
   const dialog = useDialog();
   const tenant = useTenant();
 

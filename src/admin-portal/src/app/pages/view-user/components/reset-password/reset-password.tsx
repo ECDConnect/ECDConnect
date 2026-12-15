@@ -14,9 +14,9 @@ interface ResetPasswordeProps {
   userData: UserDto;
 }
 
-export const ResetUserPassword: React.FC<ResetPasswordeProps> = ({
-  userData,
-}) => {
+export const ResetUserPassword: React.FC<
+  React.PropsWithChildren<ResetPasswordeProps>
+> = ({ userData }) => {
   const dialog = useDialog();
   const { forgotPassword } = useAuth();
   const [isLoading, setIsLoading] = useState(false);

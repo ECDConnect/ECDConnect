@@ -17,7 +17,9 @@ const errorStyle =
 const defaultInputStyle =
   'shadow-sm focus:ring-secondary focus:border-secondary block w-full sm:text-sm border-gray-300 rounded-md';
 
-const FormSelectorField: React.FC<FormSelectorFieldProps> = ({
+const FormSelectorField: React.FC<
+  React.PropsWithChildren<FormSelectorFieldProps>
+> = ({
   label,
   subLabel,
   nameProp,

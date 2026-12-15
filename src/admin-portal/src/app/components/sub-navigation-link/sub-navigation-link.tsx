@@ -4,7 +4,9 @@ import { Link, useRouteMatch } from 'react-router-dom';
 type menuItemProps = {
   item: any;
 };
-const SubNavigationLink: React.FC<menuItemProps> = ({ item }) => {
+const SubNavigationLink: React.FC<React.PropsWithChildren<menuItemProps>> = ({
+  item,
+}) => {
   const routeMatch = useRouteMatch(item.href);
 
   return (

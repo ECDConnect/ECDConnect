@@ -46,7 +46,7 @@ import { VerifyPhoneNumberAuthCode } from '@/components/user-registration/compon
 import TransparentLayer from '../../../assets/TransparentLayer.png';
 import { authThunkActions } from '@/store/auth';
 
-export const CoachAbout: React.FC = () => {
+export const CoachAbout: React.FC<React.PropsWithChildren<unknown>> = () => {
   const [editProfilePictureVisible, setEditProfilePictureVisible] =
     useState(false);
   const [listItems, setListItems] = useState<ActionListDataItem[]>([]);

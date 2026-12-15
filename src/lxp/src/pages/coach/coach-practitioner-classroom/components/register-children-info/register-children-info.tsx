@@ -15,7 +15,9 @@ interface RegisterChildrenInfoProps {
   registerChildrenDeadlineDateFormatted: string;
   practitioner: PractitionerDto | undefined;
 }
-export const RegisterChildrenInfo: React.FC<RegisterChildrenInfoProps> = ({
+export const RegisterChildrenInfo: React.FC<
+  React.PropsWithChildren<RegisterChildrenInfoProps>
+> = ({
   setShowRegisterChildrenInfo,
   registerChildrenDeadlineDateFormatted,
   practitioner,
@@ -118,7 +120,7 @@ export const RegisterChildrenInfo: React.FC<RegisterChildrenInfoProps> = ({
         <Button
           type="filled"
           color="primary"
-          className="mt-4 mb-2 w-full"
+          className="mb-2 mt-4 w-full"
           onClick={() => setShowRegisterChildrenInfo(false)}
         >
           {renderIcon('CheckCircleIcon', 'mr-2 text-white w-5')}

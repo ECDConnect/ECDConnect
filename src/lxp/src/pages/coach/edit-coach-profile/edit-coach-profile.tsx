@@ -18,7 +18,9 @@ import { coachActions, coachSelectors, coachThunkActions } from '@store/coach';
 import { userActions, userSelectors, userThunkActions } from '@/store/user';
 import { notificationActions } from '@/store/notifications';
 
-export const EditCoachProfile: React.FC = () => {
+export const EditCoachProfile: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const [activeStep, setActiveStep] = useState(EditCoachSteps.completeProfile);
   const { isOnline } = useOnlineStatus();
   const [label, setLabel] = useState('');

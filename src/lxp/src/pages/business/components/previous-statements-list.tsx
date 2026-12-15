@@ -21,12 +21,9 @@ export type PreviousStatementsListProps = {
   fetchStatementsForYear: (year: number) => void;
 };
 
-export const PreviousStatementsList: React.FC<PreviousStatementsListProps> = ({
-  statements,
-  onBack,
-  onActionClick,
-  fetchStatementsForYear,
-}) => {
+export const PreviousStatementsList: React.FC<
+  React.PropsWithChildren<PreviousStatementsListProps>
+> = ({ statements, onBack, onActionClick, fetchStatementsForYear }) => {
   const { isOnline } = useOnlineStatus();
 
   const [years, setYears] = useState<number[]>([new Date().getFullYear()]);

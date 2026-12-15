@@ -14,9 +14,9 @@ import { practitionerThunkActions } from '@/store/practitioner';
 import { useHistory } from 'react-router-dom';
 import OnlineOnlyModal from '@/modals/offline-sync/online-only-modal';
 
-export const EditPractitioner: React.FC<EditPractitionerProps> = ({
-  setEditiPractitionerVisible,
-}) => {
+export const EditPractitioner: React.FC<
+  React.PropsWithChildren<EditPractitionerProps>
+> = ({ setEditiPractitionerVisible }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const history = useHistory();

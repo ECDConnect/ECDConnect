@@ -35,10 +35,9 @@ interface SettingsThemeProps {
   defaultTheme: DefaultThemeType;
 }
 
-export const SettingsTheme: React.FC<SettingsThemeProps> = ({
-  tenant,
-  defaultTheme,
-}) => {
+export const SettingsTheme: React.FC<
+  React.PropsWithChildren<SettingsThemeProps>
+> = ({ tenant, defaultTheme }) => {
   const [updateTheme] = useMutation(UpdateTheme);
   const [fileUpload] = useMutation(FileUpload);
   const [data, setData] = useState({} as any);
@@ -319,7 +318,7 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
   if (!loading) {
     return (
       <div className="border-l-primary border-primary m-10 mt-0  rounded-2xl border-2 border-l-8  bg-white lg:min-w-0 lg:flex-1">
-        <div className="h-full py-6 px-4 sm:px-6 lg:px-8">
+        <div className="h-full px-4 py-6 sm:px-6 lg:px-8">
           {/* Start main area*/}
           <h3 className="border-b-4 border-dashed pb-2 text-xl ">
             {' '}
@@ -331,10 +330,10 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
                 key={`themecoloursForm:${new Date().getTime()}`}
                 className={'space-y-4'}
               >
-                <div className="mt-12 mb-2 flex items-center gap-4">
+                <div className="mb-2 mt-12 flex items-center gap-4">
                   <Typography type="h3" text={`Colours`} color="textDark" />
                 </div>
-                <div className="mt-12 mb-2 flex items-center gap-4">
+                <div className="mb-2 mt-12 flex items-center gap-4">
                   <Typography
                     type="h4"
                     color="textDark"
@@ -386,7 +385,7 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
               </form>
 
               <form key={`themeimagesForm:${new Date().getTime()}`}>
-                <div className="mt-4 mb-2 flex items-center gap-4">
+                <div className="mb-2 mt-4 flex items-center gap-4">
                   <Typography type="h3" text={`Logos`} color="textDark" />
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-8">
@@ -509,12 +508,12 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
             </>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
                 <p className="px-4 text-xl">Primary:</p>
                 <p className="px-4 text-xl">Secondary:</p>
                 <p className="px-4 text-xl">Tertiary:</p>
               </div>
-              <div className="pointer-events-none grid grid-cols-3 gap-y-6 gap-x-4 sm:grid-cols-3">
+              <div className="pointer-events-none grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-3">
                 <div>
                   <FormColorField
                     setValue={colorSetValue}
@@ -548,7 +547,7 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
               </div>
               {data && data.images && (
                 <>
-                  <div className="mt-4 grid grid-cols-3 gap-y-6 gap-x-4 sm:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-3">
                     <p className="px-4 text-xl">
                       Dark version (svg, png, jpeg):
                     </p>
@@ -557,7 +556,7 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
                     </p>
                     <p className="px-4 text-xl">Favicon (ico):</p>
                   </div>
-                  <div className="pointer-events-none mt-2 grid grid-cols-3 gap-y-6 gap-x-4 sm:grid-cols-3">
+                  <div className="pointer-events-none mt-2 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-3">
                     <div>
                       <FormFileInput
                         acceptedFormats={acceptedFormats}
@@ -614,7 +613,7 @@ export const SettingsTheme: React.FC<SettingsThemeProps> = ({
             color="quatenary"
             textColor="white"
             id="dropdownHoverButton"
-            className="bg-quatenary focus:border-quatenary w-1/ focus:outline-none focus:ring-quatenary dark:bg-quatenary dark:hover:bg-grey-300 dark:focus:ring-quatenary inline-flex items-center rounded-lg py-2.5 px-12 text-center text-sm font-medium text-white hover:bg-gray-300 focus:ring-2"
+            className="bg-quatenary focus:border-quatenary w-1/ focus:ring-quatenary dark:bg-quatenary dark:hover:bg-grey-300 dark:focus:ring-quatenary inline-flex items-center rounded-lg px-12 py-2.5 text-center text-sm font-medium text-white hover:bg-gray-300 focus:outline-none focus:ring-2"
             type="filled"
             icon={editColorsActive ? '' : 'PencilIcon'}
           >

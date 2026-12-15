@@ -42,7 +42,7 @@ import { useTenant } from '@/hooks/useTenant';
 import TransparentLayer from '../../../assets/TransparentLayer.png';
 import { InvalidToken } from '../invalid-token/invalid-token';
 
-export const SignUp: React.FC = () => {
+export const SignUp: React.FC<React.PropsWithChildren<unknown>> = () => {
   const tenant = useTenant();
   const appDispatch = useAppDispatch();
   const dialog = useDialog();
@@ -312,7 +312,7 @@ export const SignUp: React.FC = () => {
           )}
 
           <Button
-            className={'mt-4 mb-4'}
+            className={'mb-4 mt-4'}
             type={'outlined'}
             color={'secondary'}
             background={'transparent'}
@@ -454,7 +454,7 @@ export const SignUp: React.FC = () => {
           </div>
           {permissionsErrorMessage && (
             <Alert
-              className={'mt-5 mb-3'}
+              className={'mb-3 mt-5'}
               title={permissionsErrorMessage}
               type={'error'}
             />
@@ -580,7 +580,7 @@ export const SignUp: React.FC = () => {
       </Dialog>
       {!isOnline && (
         <Alert
-          className={'mt-5 mb-3'}
+          className={'mb-3 mt-5'}
           title="Your internet connection is unstable."
           type={'warning'}
         />

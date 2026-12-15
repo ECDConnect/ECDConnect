@@ -64,7 +64,7 @@ const sortOptions: SearchSortOptions = {
   },
 };
 
-export const Practitioners: React.FC = () => {
+export const Practitioners: React.FC<React.PropsWithChildren<unknown>> = () => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const userData = useSelector(userSelectors.getUser);

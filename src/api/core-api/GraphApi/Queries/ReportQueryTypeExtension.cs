@@ -385,7 +385,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
             [Service] IHttpContextAccessor contextAccessor,
             [Service] IChildProgressReportService childProgressReportService,
             [Service] AttendanceTrackingRepository attendanceRepo,
-            [Service] IHolidayService<Holiday> holidayService,
             [Service] IClassroomService classroomService,
             [Service] ChildAttendanceReport attendanceReportService,
             [Service] AttendanceService attendanceService,
@@ -429,7 +428,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
 
             var dailyProgrammeRepo = repoFactory.CreateGenericRepository<DailyProgramme>();
             var missingRegisterDayCount = await GetMissingAttendanceReportsAsync(
-                holidayService,
                 attendanceService,
                 previousMonthStart,
                 previousMonthEnd,
@@ -579,7 +577,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
             IGenericRepositoryFactory repoFactory,
             [Service] IHttpContextAccessor contextAccessor,
             [Service] AttendanceTrackingRepository attendanceRepo,
-            [Service] IHolidayService<Holiday> holidayService,
             [Service] AttendanceService attendanceService,
             HierarchyEngine hierarchyEngine,
             string practitionerId)
@@ -617,7 +614,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
             var programmeRepo = repoFactory.CreateGenericRepository<Programme>();
             var dailyProgrammeRepo = repoFactory.CreateGenericRepository<DailyProgramme>();
             missingRegisterDayCount = await GetMissingAttendanceReportsAsync(
-                holidayService,
                 attendanceService,
                 previousMonthStart,
                 previousMonthEnd,
@@ -915,13 +911,11 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
         }
 
         private async Task<int> GetMissingAttendanceReportsAsync(
-            IHolidayService<Holiday> holidayService,
             [Service] AttendanceService attendanceService,
             DateTime reportingPeriodStart,
             DateTime reportingPeriodEnd,
             Practitioner practitioner)
         {
-            var holidays = holidayService.GetHolidays(reportingPeriodStart, reportingPeriodEnd, "en-za").ToList();
             var daysForPeriod = reportingPeriodStart.DaysBetween(reportingPeriodEnd);
 
             var attendanceForClassAllPracPrin = new List<Attendance>();
@@ -970,9 +964,9 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
         [Permission(PermissionGroups.REPORTING, GraphActionEnum.View)]
         public IEnumerable<DateTime> RemoveHolidays(IEnumerable<DateTime> days, List<Holiday> holidays)
         {
-            var holidayDates = holidays.Select(x => x.Day);
+            var holidayDates = new HashSet<DateTime>(holidays.Select(x => x.Day.Date));
 
-            return days.Except(holidayDates);
+            return days.Where(day => !holidayDates.Contains(day.Date));
         }
 
         [Permission(PermissionGroups.REPORTING, GraphActionEnum.View)]
@@ -1027,7 +1021,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
             [Service] IHttpContextAccessor contextAccessor,
             [Service] AttendanceTrackingRepository attendanceRepo,
             [Service] IIncomeExpenseService incomeManager,
-            [Service] IHolidayService<Holiday> holidayService,
             [Service] AttendanceService attendanceService,
             [Service] AuthenticationDbContext dbContext,
             [Service] MonthlyAttendanceReport monthlyAttendanceReportService,
@@ -1061,7 +1054,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
                     var coachResults = GetPractitionerNotificationsForCoach(
                         attendanceRepo,
                         incomeManager,
-                        holidayService,
                         attendanceService,
                         monthlyAttendanceReportService,
                         repoFactory,
@@ -1152,7 +1144,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
         private IEnumerable<NotificationDisplay> GetPractitionerNotificationsForCoach(
             [Service] AttendanceTrackingRepository attendanceRepo,
             [Service] IIncomeExpenseService incomeManager,
-            [Service] IHolidayService<Holiday> holidayService,
             [Service] AttendanceService attendanceService,
             [Service] MonthlyAttendanceReport monthlyAttendanceReportService,
             IGenericRepositoryFactory repoFactory,
@@ -1256,7 +1247,6 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
 
                 #region MISSING ATTENDANCE REGISTERS
                 var missingRegisterDayCount = GetMissingAttendanceReportsAsync(
-                holidayService,
                 attendanceService,
                 previousMonthStart,
                 previousMonthEnd,

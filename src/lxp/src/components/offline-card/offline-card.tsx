@@ -1,6 +1,6 @@
 import { renderIcon, Typography } from '@ecdlink/ui';
 
-export const OfflineCard: React.FC = () => {
+export const OfflineCard: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <div
       className={

@@ -26,7 +26,7 @@ interface Step1Props {
   seNotJoining: (item: boolean) => void;
 }
 
-export const Step1: React.FC<Step1Props> = ({
+export const Step1: React.FC<React.PropsWithChildren<Step1Props>> = ({
   setStep,
   setValue,
   shareContactInfo,

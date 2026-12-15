@@ -46,7 +46,9 @@ const shareContentOptions = [
   { text: 'No', value: 'false' },
 ];
 
-const CreateThemeForm: React.FC<CreateThemeFormProps> = ({
+const CreateThemeForm: React.FC<
+  React.PropsWithChildren<CreateThemeFormProps>
+> = ({
   template,
   handleform,
   setValue,
@@ -154,14 +156,14 @@ const CreateThemeForm: React.FC<CreateThemeFormProps> = ({
               <div key={propName} className={contentWrapper}>
                 {isEdit && !hasUnsharedContent ? (
                   <Alert
-                    className="mt-2 mb-2 rounded-md"
+                    className="mb-2 mt-2 rounded-md"
                     message={`Editing this version will share all translations of this content.`}
                     type="warning"
                   />
                 ) : hasUnsharedContent ? (
                   <Alert
                     title="You cant share this theme! Activities highlighted above are not shared with other organisations."
-                    className="mt-2 mb-4 rounded-md"
+                    className="mb-4 mt-2 rounded-md"
                     list={[
                       'To share the theme, share the activities highlighted.',
                       'You can always save the theme now and share it later.',
@@ -179,7 +181,7 @@ const CreateThemeForm: React.FC<CreateThemeFormProps> = ({
                     text={field?.title}
                   />
                   <div className="sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
-                    <div className="justify-stretch flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4">
+                    <div className="flex flex-col justify-stretch space-y-3 sm:flex-row sm:space-x-4 sm:space-y-0">
                       <button
                         type="button"
                         className={styles.mainButton}
@@ -281,7 +283,7 @@ const CreateThemeForm: React.FC<CreateThemeFormProps> = ({
             <div key={propName} className={contentWrapper}>
               {propName === 'imageUrl' && isEdit && (
                 <Alert
-                  className="mt-2 mb-4 rounded-md"
+                  className="mb-4 mt-2 rounded-md"
                   message={`Editing the image here will update the image for all translations of this page.`}
                   type="warning"
                 />
@@ -399,7 +401,7 @@ const CreateThemeForm: React.FC<CreateThemeFormProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-1">
       {isLoading ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-white">
           <div className="flex flex-col items-center">

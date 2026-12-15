@@ -9,10 +9,9 @@ import {
   editCoachProfileSchema,
 } from '@schemas/coach/edit-profile';
 
-export const EditProfileForm: React.FC<EditProfileFormProps> = ({
-  coachProfileInformation,
-  onSubmit,
-}) => {
+export const EditProfileForm: React.FC<
+  React.PropsWithChildren<EditProfileFormProps>
+> = ({ coachProfileInformation, onSubmit }) => {
   const {
     getValues: getCoachProfileFormValues,
     setValue: setCoachProfileFormValue,

@@ -28,7 +28,7 @@ import { BusinessTabItems } from '../../business.types';
 import { useRemoveNotifications } from '@/hooks/useRemoveNotifications';
 import { notificationTagConfig } from '@/constants/notifications';
 
-export const AddExpense: React.FC = () => {
+export const AddExpense: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

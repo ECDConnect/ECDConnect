@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client';
-import { UseFormRegister } from 'react-hook-form';
+import { UseFormRegister, UseFormTrigger } from 'react-hook-form';
 import { GetAllProvince } from '@ecdlink/graphql';
 import { useEffect, useState } from 'react';
 import { ProvinceDto, TenantDto, WardDto } from '@ecdlink/core';
@@ -20,10 +20,10 @@ export interface MessageFormProps {
   editRoles: MessageRoleDto[];
   wardData: WardDto[];
   isView?: boolean;
-  trigger: (name?: string | string[]) => Promise<boolean>;
+  trigger: UseFormTrigger<any>;
 }
 
-const MessageForm: React.FC<MessageFormProps> = ({
+const MessageForm: React.FC<React.PropsWithChildren<MessageFormProps>> = ({
   formKey,
   errors,
   register,

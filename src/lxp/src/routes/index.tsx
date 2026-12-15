@@ -116,7 +116,7 @@ import { CoachProgressViewReportsSummary } from '@pages/coach/coach-practitioner
 import { Registration } from '@/pages/business/registration/registration';
 import { RegistrationUpdate } from '@/pages/business/registration/maintain-registration/registration-update';
 
-const PublicRoutes: React.FC = () => {
+const PublicRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   const tenant = useTenant();
   const isOpenAccessUrl = tenant?.isOpenAccess;
 
@@ -177,7 +177,7 @@ const PublicRoutes: React.FC = () => {
   );
 };
 
-const AuthRoutes: React.FC = () => {
+const AuthRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { isOnline } = useOnlineStatus();
   const location = useLocation();
   const previousLocation = usePrevious(location) as

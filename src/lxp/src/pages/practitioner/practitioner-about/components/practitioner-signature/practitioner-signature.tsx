@@ -23,7 +23,9 @@ import { useEffect } from 'react';
 import { PractitionerInput } from '@ecdlink/graphql';
 import { useTenant } from '@/hooks/useTenant';
 
-export const PractitionerSignature: React.FC = () => {
+export const PractitionerSignature: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const history = useHistory();

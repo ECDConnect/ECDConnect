@@ -58,7 +58,9 @@ export const businessOptions = [
   { id: 3, label: 'Other', value: 'Other' },
 ];
 
-const CreateResourceForm: React.FC<CreateResourceFormProps> = ({
+const CreateResourceForm: React.FC<
+  React.PropsWithChildren<CreateResourceFormProps>
+> = ({
   template,
   handleform,
   setValue,
@@ -136,7 +138,7 @@ const CreateResourceForm: React.FC<CreateResourceFormProps> = ({
 
                     {isEdit && (
                       <Alert
-                        className="mt-2 mb-2 rounded-md"
+                        className="mb-2 mt-2 rounded-md"
                         message={`Editing this response will update this data free response for all translations of this page`}
                         type="warning"
                       />
@@ -187,7 +189,7 @@ const CreateResourceForm: React.FC<CreateResourceFormProps> = ({
                     </div>
                     {isEdit && (
                       <Alert
-                        className="mt-2 mb-2 rounded-md"
+                        className="mb-2 mt-2 rounded-md"
                         message={`Editing this resource type here will update the resource type for all translations of this page`}
                         type="warning"
                       />
@@ -385,7 +387,7 @@ const CreateResourceForm: React.FC<CreateResourceFormProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-1">
       {isLoading ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-white">
           <div className="flex flex-col items-center">

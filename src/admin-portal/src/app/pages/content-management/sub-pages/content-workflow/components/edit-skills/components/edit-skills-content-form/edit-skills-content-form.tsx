@@ -34,7 +34,9 @@ export interface DynamicSelectorProps {
   cancelEdit?: () => void;
 }
 
-const DynamicSelector: React.FC<DynamicSelectorProps> = ({
+const DynamicSelector: React.FC<
+  React.PropsWithChildren<DynamicSelectorProps>
+> = ({
   contentValue,
   languageId,
   selectedLanguageId,
@@ -352,7 +354,7 @@ const DynamicSelector: React.FC<DynamicSelectorProps> = ({
   const [changedArr, setChangedArr] = useState([]);
 
   const onChange = useCallback(
-    (e, idx, itemIdx, levelType) => {
+    (e: any, idx: any, itemIdx: any, levelType: any) => {
       if (levelType === 'movingOn') {
         let newObj = { ...movingOnState };
         let newSubCategory = newObj?.subCategories[itemIdx]?.skills?.[idx];

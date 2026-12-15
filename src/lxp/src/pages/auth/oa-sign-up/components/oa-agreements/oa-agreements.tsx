@@ -52,7 +52,9 @@ const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
   }
 };
 
-export const OAAgreements: React.FC<OAAgreementsProps> = ({ closeAction }) => {
+export const OAAgreements: React.FC<
+  React.PropsWithChildren<OAAgreementsProps>
+> = ({ closeAction }) => {
   const { isOnline } = useOnlineStatus();
   const { theme } = useTheme();
   const history = useHistory();

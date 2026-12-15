@@ -57,7 +57,7 @@ const mapRegistrationToEnum = (
   }
 };
 
-export const Registration: React.FC = () => {
+export const Registration: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const dispatch = useAppDispatch();
   const practitioner = useSelector(practitionerSelectors.getPractitioner);

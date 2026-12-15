@@ -14,7 +14,7 @@ export interface TabListProps extends ComponentBaseProps {
   tabSelected?: (item: TabItem, tabIndex: number) => void;
 }
 
-export const TabList: React.FC<TabListProps> = ({
+export const TabList: React.FC<React.PropsWithChildren<TabListProps>> = ({
   id,
   tabItems,
   tabSelected,

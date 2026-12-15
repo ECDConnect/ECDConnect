@@ -53,7 +53,9 @@ import {
   notificationsSelectors,
 } from '@/store/notifications';
 
-export const ChildRegistration: React.FC = () => {
+export const ChildRegistration: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { getWorkflowStatusIdByEnum } = useStaticData();

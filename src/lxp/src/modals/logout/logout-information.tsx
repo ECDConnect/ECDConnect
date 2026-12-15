@@ -8,11 +8,9 @@ export type LogoutInformationProps = {
   isOnline: boolean;
 };
 
-export const LogoutInformation: React.FC<LogoutInformationProps> = ({
-  isOnline,
-  onSubmit,
-  onCancel,
-}) => {
+export const LogoutInformation: React.FC<
+  React.PropsWithChildren<LogoutInformationProps>
+> = ({ isOnline, onSubmit, onCancel }) => {
   const actionButtons: ActionModalButton[] = [
     {
       text: 'Yes, log out',

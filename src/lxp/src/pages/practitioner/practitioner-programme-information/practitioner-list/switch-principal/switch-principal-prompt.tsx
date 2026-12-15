@@ -7,12 +7,9 @@ interface SwapPrincipalPromptProps extends ComponentBaseProps {
   onClose?: () => void;
 }
 
-export const SwapPrincipalPrompt: React.FC<SwapPrincipalPromptProps> = ({
-  practitioner,
-  onClose,
-  onProceed,
-  className,
-}) => {
+export const SwapPrincipalPrompt: React.FC<
+  React.PropsWithChildren<SwapPrincipalPromptProps>
+> = ({ practitioner, onClose, onProceed, className }) => {
   return (
     <ActionModal
       icon={'XCircleIcon'}

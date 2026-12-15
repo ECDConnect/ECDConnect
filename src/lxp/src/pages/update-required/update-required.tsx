@@ -14,7 +14,9 @@ const handleUpdate = () => {
   window.location.reload();
 };
 
-export const UpdateRequired: React.FC = () => {
+export const UpdateRequired: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   return (
     <BannerWrapper
       size="small"

@@ -58,7 +58,9 @@ import { parseISO } from 'date-fns';
 import { useAppContext } from '@/walkthrougContext';
 import { useUserPermissions } from '@/hooks/useUserPermissions';
 
-export const ProgrammeRoutine: React.FC = () => {
+export const ProgrammeRoutine: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const { state } = useLocation<ProgrammeRoutineRouteState>();
   const { holidays } = useHolidays();
   const history = useHistory();
@@ -640,7 +642,7 @@ export const ProgrammeRoutine: React.FC = () => {
               color={'primary'}
               textColor={'white'}
               onClick={() => setActiveWeekIndex(activeWeekIndex + 1)}
-              className="mt-2 ml-14"
+              className="ml-14 mt-2"
             />
           </Card>
         )}

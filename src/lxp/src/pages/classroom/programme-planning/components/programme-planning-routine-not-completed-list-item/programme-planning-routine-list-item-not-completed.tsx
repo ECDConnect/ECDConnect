@@ -16,7 +16,7 @@ import {
 import BaseListItemUpdated from '../base-list-item-updated/base-list-item-updated';
 
 export const ProgrammePlanningRoutineListItemNotCompleted: React.FC<
-  ProgrammePlanningRoutineListItemProps
+  React.PropsWithChildren<ProgrammePlanningRoutineListItemProps>
 > = ({ routineItem, onClick, day }) => {
   const routineType = getRoutineItemType(routineItem.name);
   const canLinkActionToType =
@@ -82,7 +82,7 @@ export const ProgrammePlanningRoutineListItemNotCompleted: React.FC<
   const getRoutineItemPostSlotRender = () => {
     if (!activity) {
       return (
-        <Card className="border-secondary w-full rounded-xl border-2 bg-white py-4 px-2">
+        <Card className="border-secondary w-full rounded-xl border-2 bg-white px-2 py-4">
           <div
             className={
               'ml-4 flex w-full flex-row items-center justify-start gap-4'
@@ -101,7 +101,7 @@ export const ProgrammePlanningRoutineListItemNotCompleted: React.FC<
       routineItem.name === DailyRoutineItemType.freePlay
     ) {
       return (
-        <Card className="bg-primaryAccent1 w-full rounded-xl py-4 px-2">
+        <Card className="bg-primaryAccent1 w-full rounded-xl px-2 py-4">
           <div className={'flex w-full flex-row items-center justify-between'}>
             <Typography
               type={'help'}
@@ -122,7 +122,7 @@ export const ProgrammePlanningRoutineListItemNotCompleted: React.FC<
       );
     } else {
       return (
-        <Card className="bg-secondary w-full rounded-xl py-4 px-2">
+        <Card className="bg-secondary w-full rounded-xl px-2 py-4">
           <div className={'flex w-full flex-row items-center justify-between'}>
             <Typography
               type={'help'}

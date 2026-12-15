@@ -47,7 +47,9 @@ export interface iSkills {
   totalChildren: number;
 }
 
-export const ProgrammeDashboard: React.FC = () => {
+export const ProgrammeDashboard: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const [showInitialWalkthrough, setShowInitialWalkthrough] = useState(false);
   const [isProgrammeWalkthroughComplete] = useUserFlag(
     UserFlagKeys.programmeWalkthroughComplete

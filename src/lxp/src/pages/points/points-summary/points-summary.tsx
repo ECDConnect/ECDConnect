@@ -50,7 +50,7 @@ import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 import { usePoints } from '@/hooks/usePoints';
 import { usePointsToDoEmoji } from '@/hooks/usePointsToDoEmoji';
 
-export const PointsSummary: React.FC = () => {
+export const PointsSummary: React.FC<React.PropsWithChildren<unknown>> = () => {
   const isTrialPeriod = useIsTrialPeriod();
 
   const history = useHistory();

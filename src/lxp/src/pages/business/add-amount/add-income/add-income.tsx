@@ -30,7 +30,7 @@ import { childrenSelectors } from '@/store/children';
 import { staticDataSelectors } from '@/store/static-data';
 import { WorkflowStatusEnum } from '@ecdlink/graphql';
 
-export const AddIncome: React.FC = () => {
+export const AddIncome: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

@@ -1,9 +1,11 @@
 import { Typography } from '@ecdlink/ui';
 import Emoji4Icon from '@/assets/ECD_Connect_emoji4.svg?react';
 
-export const ProgressTabNoReportPeriodAndPractitioner: React.FC<{
-  principalName: string;
-}> = ({ principalName }) => {
+export const ProgressTabNoReportPeriodAndPractitioner: React.FC<
+  React.PropsWithChildren<{
+    principalName: string;
+  }>
+> = ({ principalName }) => {
   return (
     <div className="mt-2 flex flex-col justify-center p-8">
       <div className="flex w-full justify-center">

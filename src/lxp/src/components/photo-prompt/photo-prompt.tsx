@@ -37,7 +37,9 @@ export interface PhotoPromptProps extends ComponentBaseProps {
   resolutionLimit?: number;
 }
 
-export const PhotoPrompt: React.FC<PhotoPromptProps> = ({
+export const PhotoPrompt: React.FC<
+  React.PropsWithChildren<PhotoPromptProps>
+> = ({
   title,
   onClose,
   onAction,
@@ -197,7 +199,7 @@ export const PhotoPrompt: React.FC<PhotoPromptProps> = ({
             text={'Choose your emoji'}
           />
           <XIcon
-            className="text-textMid mt-6 mr-2 h-8 w-8"
+            className="text-textMid mr-2 mt-6 h-8 w-8"
             onClick={() => setEmojisSection(false)}
           />
         </div>
@@ -224,7 +226,7 @@ export const PhotoPrompt: React.FC<PhotoPromptProps> = ({
               ))
             )}
           </div>
-          <div className="mt-14 mb-20 flex w-full justify-center">
+          <div className="mb-20 mt-14 flex w-full justify-center">
             <div className="flex w-full justify-center ">
               <Button
                 type={'filled'}

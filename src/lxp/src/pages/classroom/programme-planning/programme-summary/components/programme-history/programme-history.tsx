@@ -5,10 +5,9 @@ import { useSelector } from 'react-redux';
 import { getDateRangeText } from '@utils/classroom/programme-planning/programmes.utils';
 import { ProgrammeHistoryProps } from './programme-history.types';
 
-export const ProgrammeHistory: React.FC<ProgrammeHistoryProps> = ({
-  date,
-  onViewItem,
-}) => {
+export const ProgrammeHistory: React.FC<
+  React.PropsWithChildren<ProgrammeHistoryProps>
+> = ({ date, onViewItem }) => {
   const historicalProgrammes: ProgrammeDto[] = useSelector(
     programmeSelectors.getProgrammesBeforeDate(date || new Date())
   );
@@ -33,7 +32,7 @@ export const ProgrammeHistory: React.FC<ProgrammeHistoryProps> = ({
   if (historicalProgrammes.length === 0) return <></>;
 
   return (
-    <div className={'w-full flex flex-col'}>
+    <div className={'flex w-full flex-col'}>
       <Typography
         text={'Previous programmes'}
         type={'body'}

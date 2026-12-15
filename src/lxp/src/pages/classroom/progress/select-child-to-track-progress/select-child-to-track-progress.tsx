@@ -20,7 +20,9 @@ import SearchHeader from '@/components/search-header/search-header';
 import { ChildData } from '../../child-list/child-list.types';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
-export const SelectChildToTrack: React.FC = () => {
+export const SelectChildToTrack: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const [searchTextActive, setSearchTextActive] = useState(false);
   const [selectedClasses, setSelectedClasses] = useState<
     SearchDropDownOption<ClassroomGroupDto>[]

@@ -21,7 +21,7 @@ const defaultInputStyle =
 const adminDefaultInputStyle =
   ' bg-adminPortalBg flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-r-md focus:ring-primary focus:border-primary sm:text-sm border-gray-300';
 
-const FormColorField: React.FC<FormFieldProps> = ({
+const FormColorField: React.FC<React.PropsWithChildren<FormFieldProps>> = ({
   label,
   nameProp,
   currentColor = '#222222',

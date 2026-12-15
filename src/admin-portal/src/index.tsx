@@ -1,5 +1,5 @@
 import { ConfigProvider, SnackbarProvider } from '@ecdlink/core';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import ConfigWrapper from './app/config-wrapper';
 import './app/i18n';
 import './styles.css';
@@ -8,7 +8,7 @@ import { clearMigratedLocalStorageKeys } from './app/utils/legacy-storage-cleanu
 
 clearMigratedLocalStorageKeys();
 
-ReactDOM.render(
+createRoot(document.getElementById('root')!).render(
   <ConfigProvider
     config={{
       authApi: import.meta.env.REACT_APP_API || '',
@@ -24,6 +24,5 @@ ReactDOM.render(
         <ConfigWrapper />
       </TenantContextProvider>
     </SnackbarProvider>
-  </ConfigProvider>,
-  document.getElementById('root')
+  </ConfigProvider>
 );

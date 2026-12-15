@@ -6,9 +6,9 @@ import {
   DailyRoutineItemInfoProps,
 } from './daily-routine-item-info.types';
 
-export const DailyRoutineItemInfo: React.FC<DailyRoutineItemInfoProps> = ({
-  routineItem,
-}) => {
+export const DailyRoutineItemInfo: React.FC<
+  React.PropsWithChildren<DailyRoutineItemInfoProps>
+> = ({ routineItem }) => {
   return (
     <div className={'mt-4 flex w-full flex-col'}>
       <div
@@ -39,7 +39,7 @@ export const DailyRoutineItemInfo: React.FC<DailyRoutineItemInfoProps> = ({
 };
 
 export const DailyRoutineItemInfoHeader: React.FC<
-  DailyRoutineItemInfoHeaderProps
+  React.PropsWithChildren<DailyRoutineItemInfoHeaderProps>
 > = ({ routineItem }) => {
   return (
     <div className={'mt-2 flex flex-row items-center justify-start'}>

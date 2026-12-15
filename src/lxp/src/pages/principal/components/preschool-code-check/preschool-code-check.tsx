@@ -30,11 +30,13 @@ import { MutationAddPractitionerToPrincipalArgs } from '@ecdlink/graphql';
 import { ShareSomeDetails } from '../share-some-detail/share-some-detail';
 import { classroomsThunkActions } from '@/store/classroom';
 
-export const PreschoolCodeCheck: React.FC<{
-  onNext: OnNext;
-  onPreschoolNext: any;
-  setPrincipalNumberDetails: any;
-}> = ({ onNext, onPreschoolNext, setPrincipalNumberDetails }) => {
+export const PreschoolCodeCheck: React.FC<
+  React.PropsWithChildren<{
+    onNext: OnNext;
+    onPreschoolNext: any;
+    setPrincipalNumberDetails: any;
+  }>
+> = ({ onNext, onPreschoolNext, setPrincipalNumberDetails }) => {
   const appDispatch = useAppDispatch();
   const user = useSelector(userSelectors.getUser);
   const tenant = useTenant();

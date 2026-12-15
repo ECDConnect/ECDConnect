@@ -50,10 +50,12 @@ import {
 } from '../calendar.utils';
 import { useThunkFetchCall } from '@/hooks/useThunkFetchCall';
 import { CalendarActions } from '@/store/calendar/calendar.actions';
-import { useWindowSize } from '@reach/window-size';
+import { useWindowSize } from 'react-use';
 import FormField from '@/components/form-field/form-field';
 
-export const CalendarAddEvent: React.FC<CalendarAddEventProps> = ({
+export const CalendarAddEvent: React.FC<
+  React.PropsWithChildren<CalendarAddEventProps>
+> = ({
   event: eventProps,
   guests,
   optionsToHide,
@@ -570,7 +572,7 @@ export const CalendarAddEvent: React.FC<CalendarAddEventProps> = ({
               textColor="white"
               text="Add participants"
               icon="PlusIcon"
-              className={'mt-4 mb-4 mr-4 rounded-xl'}
+              className={'mb-4 mr-4 mt-4 rounded-xl'}
               onClick={() => {
                 onAddParticipant();
               }}

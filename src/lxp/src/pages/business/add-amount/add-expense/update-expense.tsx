@@ -20,7 +20,7 @@ export type UpdateExpenseState = {
   expenseItem: ExpenseItemDto;
 };
 
-export const UpdateExpense: React.FC = () => {
+export const UpdateExpense: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

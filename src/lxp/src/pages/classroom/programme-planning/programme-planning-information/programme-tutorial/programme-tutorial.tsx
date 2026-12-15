@@ -39,10 +39,9 @@ interface ProgrammeTutorialProps extends ComponentBaseProps {
   notification?: Notification;
 }
 
-export const ProgrammeTutorial: React.FC<ProgrammeTutorialProps> = ({
-  listItems,
-  notification,
-}) => {
+export const ProgrammeTutorial: React.FC<
+  React.PropsWithChildren<ProgrammeTutorialProps>
+> = ({ listItems, notification }) => {
   const { tenant } = useTenant();
   const { classroomGroupId } = useParams<ProgrammeDashboardRouteParams>();
 

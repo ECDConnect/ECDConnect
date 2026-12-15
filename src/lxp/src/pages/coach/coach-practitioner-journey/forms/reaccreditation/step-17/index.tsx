@@ -137,7 +137,7 @@ export const Step17ReAccreditation = ({
   const isAllCompleted = wasAssistant ? isAllQuestions : is3Questions;
 
   const onOptionSelected = useCallback(
-    (value, index) => {
+    (value: any, index: any) => {
       const currentQuestion = questions[index];
 
       const updatedQuestions = questions.map((question) => {
@@ -342,7 +342,7 @@ export const Step17ReAccreditation = ({
             type="body"
             text="hours"
             color="textDark"
-            className="mt-4 ml-1"
+            className="ml-1 mt-4"
           />
         </div>
       </div>

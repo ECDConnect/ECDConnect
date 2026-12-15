@@ -45,7 +45,9 @@ export const filterInfo: FilterInfo = {
   filterHint: 'You can select multiple classes',
 };
 
-export const AttendanceList: React.FC<AttendanceListProps> = ({
+export const AttendanceList: React.FC<
+  React.PropsWithChildren<AttendanceListProps>
+> = ({
   attendanceDate = new Date(),
   onSubmitSuccess,
   editAttendanceRegisterVisible,

@@ -57,7 +57,9 @@ import { usePractitionerAbsentees } from '@/hooks/usePractitionerAbsentees';
 import { PractitionerListRouteState } from './practitioner-list/practitioner-list.types';
 import { EditLogo } from './edit-logo/edit-logo';
 
-export const PractitionerProgrammeInformation: React.FC = () => {
+export const PractitionerProgrammeInformation: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const dialog = useDialog();
   const { showMessage } = useSnackbar();
@@ -577,24 +579,24 @@ export const PractitionerProgrammeInformation: React.FC = () => {
           <Card
             className={'bg-adminBackground mt-4	 w-11/12 rounded-xl shadow-lg'}
           >
-            <div className={'mt-6 ml-4'}>
+            <div className={'ml-4 mt-6'}>
               <Typography
                 type={'h1'}
                 color="textDark"
                 text={`Copy the code to invite practitioners`}
-                className={'mt-6 ml-4'}
+                className={'ml-4 mt-6'}
               />
               <Typography
                 type={'body'}
                 color="textMid"
                 text={`You can invite new practitioners to your preschool by sharing the code: ${classroom?.preschoolCode}`}
-                className={'mt-4 ml-4'}
+                className={'ml-4 mt-4'}
               />
               <div className="flex justify-center">
                 <Button
                   type="filled"
                   color="quatenary"
-                  className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                  className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                   onClick={() => {
                     //TODO: what if copy fails?
                     navigator?.clipboard?.writeText &&

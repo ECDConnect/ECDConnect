@@ -14,7 +14,7 @@ export type ProgressReportsSummaryPdfProps = {
 };
 
 export const ProgresseportsSummaryPdf: React.FC<
-  ProgressReportsSummaryPdfProps
+  React.PropsWithChildren<ProgressReportsSummaryPdfProps>
 > = ({
   reportSummaries,
   classroomGroupName,
@@ -51,7 +51,7 @@ export const ProgresseportsSummaryPdf: React.FC<
           } Progress Summary`}
         />
         <div
-          className={`bg-quatenary mt-3 ml-auto flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1`}
+          className={`bg-quatenary ml-auto mt-3 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1`}
           style={{ height: 'fit-content', width: 'fit-content' }}
         >
           <Typography
@@ -130,7 +130,7 @@ export const ProgresseportsSummaryPdf: React.FC<
                 />
               </div>
               <div
-                className="mb-4 rounded-sm rounded-2xl border-2 p-4 shadow-sm"
+                className="mb-4 rounded-2xl rounded-sm border-2 p-4 shadow-sm"
                 style={{
                   backgroundColor: getCategoryBg(reportSummaries[0].name),
                   borderColor: reportSummaries[0].color,
@@ -186,7 +186,7 @@ export const ProgresseportsSummaryPdf: React.FC<
                   />
                 </div>
                 <div
-                  className="mb-4 rounded-sm rounded-2xl border-2 p-4 shadow-sm"
+                  className="mb-4 rounded-2xl rounded-sm border-2 p-4 shadow-sm"
                   style={{
                     backgroundColor: getCategoryBg(reportSummaries[1].name),
                     borderColor: reportSummaries[1].color,
@@ -245,7 +245,7 @@ export const ProgresseportsSummaryPdf: React.FC<
                   />
                 </div>
                 <div
-                  className="mb-4 rounded-sm rounded-2xl border-2 p-4 shadow-sm"
+                  className="mb-4 rounded-2xl rounded-sm border-2 p-4 shadow-sm"
                   style={{
                     backgroundColor: getCategoryBg(reportSummaries[2].name),
                     borderColor: reportSummaries[2].color,
@@ -301,7 +301,7 @@ export const ProgresseportsSummaryPdf: React.FC<
                     />
                   </div>
                   <div
-                    className="mb-4 rounded-sm rounded-2xl border-2 p-4 shadow-sm"
+                    className="mb-4 rounded-2xl rounded-sm border-2 p-4 shadow-sm"
                     style={{
                       backgroundColor: getCategoryBg(reportSummaries[3].name),
                       borderColor: reportSummaries[3].color,

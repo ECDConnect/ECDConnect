@@ -34,7 +34,7 @@ import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 import { practitionerSelectors } from '@/store/practitioner';
 
 export const ProgrammePlanningHeaderUpdated: React.FC<
-  ProgrammePlanningHeaderProps
+  React.PropsWithChildren<ProgrammePlanningHeaderProps>
 > = ({
   themeName,
   headerText,

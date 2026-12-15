@@ -10,7 +10,11 @@ export interface CoachFormProps {
   register: UseFormRegister<any>;
 }
 
-const CoachForm: React.FC<CoachFormProps> = ({ formKey, errors, register }) => {
+const CoachForm: React.FC<React.PropsWithChildren<CoachFormProps>> = ({
+  formKey,
+  errors,
+  register,
+}) => {
   const { data: practiData } = useQuery(GetAllPractitioner, {
     fetchPolicy: 'cache-and-network',
   });
@@ -18,7 +22,7 @@ const CoachForm: React.FC<CoachFormProps> = ({ formKey, errors, register }) => {
   return (
     <form key={formKey} className="space-y-8 divide-y divide-gray-200">
       <div className="space-y-8 divide-y divide-gray-200">
-        <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-6">
           <div className="sm:col-span-3">
             <FormField
               label={'Area Of Operation'}

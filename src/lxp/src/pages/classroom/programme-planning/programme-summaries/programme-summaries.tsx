@@ -10,7 +10,9 @@ import { ProgrammeSummaryRouteState } from '../programme-summary/programme-summa
 import ROUTES from '@routes/routes';
 import { TabsItemForPrincipal } from '../../class-dashboard/class-dashboard.types';
 
-export const ProgrammeSummaries: React.FC = () => {
+export const ProgrammeSummaries: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const { state } = useLocation<ProgrammeSummaryRouteState>();

@@ -20,7 +20,9 @@ export type OfflineSyncModalProps = {
   recommendationTextOveride?: string;
 };
 
-const OfflineSyncModal: React.FC<OfflineSyncModalProps> = ({
+const OfflineSyncModal: React.FC<
+  React.PropsWithChildren<OfflineSyncModalProps>
+> = ({
   onSubmit,
   onCancel,
   isManual = false,

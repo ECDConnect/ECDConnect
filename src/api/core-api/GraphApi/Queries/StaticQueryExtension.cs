@@ -73,14 +73,12 @@ namespace EcdLink.Api.CoreApi.GraphApi.Queries
         {
 
             var cmsSyncStatus = await contentRepo.GetCmsSyncStatus(lastSync);
-            
-            // update holiday count
-            var holidayCount = await dbContext.Holidays.FromSql($@"
-            SELECT h.""Id""
-            FROM ""Holidays"" h 
-            ").CountAsync();
-            
-            cmsSyncStatus.SyncHolidays = holidayCount > 12;
+
+            var latestHolidayChange = await dbContext.Holidays
+                .Select(holiday => (DateTime?)holiday.CheckedDate)
+                .MaxAsync();
+
+            cmsSyncStatus.SyncHolidays = !latestHolidayChange.HasValue || latestHolidayChange.Value > lastSync;
 
             return cmsSyncStatus;
         }

@@ -40,7 +40,9 @@ const storyActivitiesTypes = [
   },
 ];
 
-const DynamicSelector: React.FC<DynamicSelectorProps> = ({
+const DynamicSelector: React.FC<
+  React.PropsWithChildren<DynamicSelectorProps>
+> = ({
   contentValue,
   languageId,
   title,

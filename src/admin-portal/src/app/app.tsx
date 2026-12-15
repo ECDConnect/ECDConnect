@@ -27,7 +27,7 @@ interface RouteParams {
   userId: string;
 }
 
-const App: React.FC = () => {
+const App: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { authenticatedUser, getAccessTokenPromise, logout } = useAuth();
   const { setNotification } = useNotifications();
   const [client, setClient] = useState<ApolloClient<any>>();

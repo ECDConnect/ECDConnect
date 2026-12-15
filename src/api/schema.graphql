@@ -1784,6 +1784,8 @@ type Query {
 }
 
 type Mutation {
+  addHoliday(day: DateTime!, locale: String): Holiday @permission(objectType: "Static", methodType: CREATE)
+  deleteHoliday(id: UUID!): Boolean @permission(objectType: "Static", methodType: DELETE)
   updateEcdRegistration(input: EcdRegistrationUpdateInputModelInput, id: UUID): EcdRegistration
     @permission(objectType: "Registration", methodType: UPDATE)
     @permission(objectType: "Registration", methodType: UPDATE)

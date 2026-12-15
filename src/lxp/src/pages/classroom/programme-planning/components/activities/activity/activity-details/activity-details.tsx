@@ -17,7 +17,9 @@ import { LanguageCode } from '@/i18n/types';
 import { ActivityDto, LanguageDto } from '@ecdlink/core';
 import { useAppDispatch } from '@/store';
 
-const ActivityDetails: React.FC<ActivityDetailsProps> = ({
+const ActivityDetails: React.FC<
+  React.PropsWithChildren<ActivityDetailsProps>
+> = ({
   activityId,
   isSelected,
   disabled,
@@ -145,7 +147,7 @@ const ActivityDetails: React.FC<ActivityDetailsProps> = ({
               <Button
                 type={'filled'}
                 color={'quatenary'}
-                className={'mt-2 mb-4 w-full'}
+                className={'mb-4 mt-2 w-full'}
                 textColor={'white'}
                 text={`Change activity`}
                 icon={'RefreshIcon'}
@@ -156,7 +158,7 @@ const ActivityDetails: React.FC<ActivityDetailsProps> = ({
               <Button
                 type={'filled'}
                 color={'quatenary'}
-                className={'mt-2 mb-4 w-full'}
+                className={'mb-4 mt-2 w-full'}
                 textColor={'white'}
                 text={'Choose this activity'}
                 icon={'CheckCircleIcon'}

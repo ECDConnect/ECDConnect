@@ -17,7 +17,7 @@ export type UpdateIncomeState = {
   incomeItem: IncomeItemDto;
 };
 
-export const UpdateIncome: React.FC = () => {
+export const UpdateIncome: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

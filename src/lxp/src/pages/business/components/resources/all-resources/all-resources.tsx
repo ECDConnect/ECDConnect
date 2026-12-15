@@ -72,7 +72,9 @@ const FilterByUserLiked: SearchDropDownOption<string>[] = [
   value: item,
 }));
 
-export const AllResources: React.FC<AllResourcesprops> = ({
+export const AllResources: React.FC<
+  React.PropsWithChildren<AllResourcesprops>
+> = ({
   resources,
   resourcesLikedByUser,
   setViewAllResources,

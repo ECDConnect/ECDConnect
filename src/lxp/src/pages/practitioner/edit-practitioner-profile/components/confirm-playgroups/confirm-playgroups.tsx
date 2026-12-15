@@ -29,7 +29,9 @@ interface ConfirmPlayGroupsProps extends FormComponentProps<any | void> {
   isLoading?: boolean;
 }
 
-export const ConfirmPlayGroups: React.FC<ConfirmPlayGroupsProps> = ({
+export const ConfirmPlayGroups: React.FC<
+  React.PropsWithChildren<ConfirmPlayGroupsProps>
+> = ({
   defaultPlayGroups,
   onSubmit,
   onEditPlaygroup,
@@ -99,7 +101,7 @@ export const ConfirmPlayGroups: React.FC<ConfirmPlayGroupsProps> = ({
         })
       )}
 
-      <Divider className="mt-4 mb-1" dividerType="dashed" />
+      <Divider className="mb-1 mt-4" dividerType="dashed" />
 
       {(isPrincipal || isTrialPeriod) && (
         <Button

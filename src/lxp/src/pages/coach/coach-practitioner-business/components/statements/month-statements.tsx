@@ -10,7 +10,9 @@ import { MonthStatementsDetailsState } from '@/pages/business/money/monthly-stat
 import { MonthStatementsDetails } from '@/pages/business/components/month-statements-details';
 import { practitionerForCoachSelectors } from '@/store/practitionerForCoach';
 
-export const PractitionerMonthStatements: React.FC = () => {
+export const PractitionerMonthStatements: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const location = useLocation<MonthStatementsDetailsState>();

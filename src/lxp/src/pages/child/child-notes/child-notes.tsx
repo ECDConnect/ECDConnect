@@ -20,7 +20,7 @@ import { ChildNotesRouteState } from './child-notes.types';
 import NotesList from './components/notes-list/notes-list';
 import { ViewNote } from './components/view-note/view-note';
 
-export const ChildNotes: React.FC = () => {
+export const ChildNotes: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const location = useLocation<ChildNotesRouteState>();
   const [createChildNoteVisible, setCreateChildNoteVisible] =

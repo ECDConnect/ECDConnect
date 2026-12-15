@@ -41,7 +41,7 @@ export interface DatePickerRangeProps extends BaseDatePickerProps {
 
 export type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps;
 
-export const DatePicker: React.FC<DatePickerProps> = ({
+export const DatePicker: React.FC<React.PropsWithChildren<DatePickerProps>> = ({
   label,
   hint,
   hideCalendarIcon,

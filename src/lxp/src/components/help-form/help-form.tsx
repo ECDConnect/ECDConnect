@@ -29,7 +29,10 @@ interface HelpFormProps {
   userId?: string;
 }
 
-export const HelpForm: React.FC<HelpFormProps> = ({ closeAction, userId }) => {
+export const HelpForm: React.FC<React.PropsWithChildren<HelpFormProps>> = ({
+  closeAction,
+  userId,
+}) => {
   const { isOnline } = useOnlineStatus();
   const { setNotification } = useNotifications();
   const [helpType, setHelpType] = useState('');

@@ -54,7 +54,9 @@ import TransparentLayer from '../../../../../assets/TransparentLayer.png';
 import { useAppDispatch } from '@/store';
 import OnlineOnlyModal from '@/modals/offline-sync/online-only-modal';
 
-export const PrincipalPractitionerProfileInfo: React.FC = () => {
+export const PrincipalPractitionerProfileInfo: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();
@@ -456,8 +458,8 @@ export const PrincipalPractitionerProfileInfo: React.FC = () => {
         <div className="flex flex-wrap justify-center">
           {existingRemoval && (
             <Card className={styles.removalCard}>
-              <div className="mt-2 mr-4 mb-2 flex items-center">
-                <div className="mx-4 mt-2 mb-4 flex w-full items-center">
+              <div className="mb-2 mr-4 mt-2 flex items-center">
+                <div className="mx-4 mb-4 mt-2 flex w-full items-center">
                   <XCircleIcon
                     className="text-errorMain mt-2 h-12 w-12"
                     aria-hidden="true"
@@ -528,8 +530,8 @@ export const PrincipalPractitionerProfileInfo: React.FC = () => {
                 text={'App Rules'}
                 className={styles.absentCardTitle}
               />
-              <div className="mt-2 mr-4 flex items-center">
-                <div className="mx-4 mt-2 mb-4 w-full flex-col items-center">
+              <div className="mr-4 mt-2 flex items-center">
+                <div className="mx-4 mb-4 mt-2 w-full flex-col items-center">
                   <p>
                     <Typography
                       type={'span'}
@@ -730,7 +732,7 @@ export const PrincipalPractitionerProfileInfo: React.FC = () => {
             <Button
               type="filled"
               color="quatenary"
-              className={'mt-6 mb-6 w-11/12'}
+              className={'mb-6 mt-6 w-11/12'}
               onClick={() =>
                 isOnline
                   ? history.push(

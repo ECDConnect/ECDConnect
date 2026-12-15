@@ -7,10 +7,9 @@ export type OnlineOnlyModalProps = {
   overrideText?: string;
 };
 
-export const OnlineOnlyModal: React.FC<OnlineOnlyModalProps> = ({
-  onSubmit,
-  overrideText,
-}) => {
+export const OnlineOnlyModal: React.FC<
+  React.PropsWithChildren<OnlineOnlyModalProps>
+> = ({ onSubmit, overrideText }) => {
   return (
     <ActionModal
       className="bg-white"

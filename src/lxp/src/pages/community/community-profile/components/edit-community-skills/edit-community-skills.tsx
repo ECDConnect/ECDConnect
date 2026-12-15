@@ -20,9 +20,9 @@ interface AboutDescriptionProps {
   onClose?: (item: boolean) => void;
 }
 
-export const EditCommunitySkills: React.FC<AboutDescriptionProps> = ({
-  onClose,
-}) => {
+export const EditCommunitySkills: React.FC<
+  React.PropsWithChildren<AboutDescriptionProps>
+> = ({ onClose }) => {
   const { isOnline } = useOnlineStatus();
   const dispatch = useAppDispatch();
   const { showMessage } = useSnackbar();

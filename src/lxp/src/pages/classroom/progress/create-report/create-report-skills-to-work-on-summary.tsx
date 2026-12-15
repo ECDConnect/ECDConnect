@@ -7,7 +7,7 @@ export type ProgressCreateReportSkillsToWorkOnSummaryProps = {
 };
 
 export const ProgressCreateReportSkillsToWorkOnSummary: React.FC<
-  ProgressCreateReportSkillsToWorkOnSummaryProps
+  React.PropsWithChildren<ProgressCreateReportSkillsToWorkOnSummaryProps>
 > = ({ childFirstname, skillsToWorkOn }) => {
   return (
     <>

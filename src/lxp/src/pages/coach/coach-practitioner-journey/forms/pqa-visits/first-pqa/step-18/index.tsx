@@ -127,7 +127,7 @@ export const Step18 = ({
     .map((item) => numberToDayOfWeek(item, 'short'));
 
   const onOptionSelected = useCallback(
-    (value, index) => {
+    (value: any, index: any) => {
       const currentQuestion = questions[index];
 
       const updatedQuestions = questions.map((question) => {
@@ -345,7 +345,7 @@ export const Step18 = ({
             type="body"
             text="hours"
             color="textDark"
-            className="mt-4 ml-1"
+            className="ml-1 mt-4"
           />
         </div>
       </div>

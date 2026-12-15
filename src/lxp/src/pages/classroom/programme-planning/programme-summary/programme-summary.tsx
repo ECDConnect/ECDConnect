@@ -24,11 +24,9 @@ import { ProgrammeSummaryProps } from './programme-summary.types';
 import ROUTES from '@routes/routes';
 import { TabsItemForPrincipal } from '../../class-dashboard/class-dashboard.types';
 
-const ProgrammeSummary: React.FC<ProgrammeSummaryProps> = ({
-  programme,
-  noPlan,
-  variation,
-}) => {
+const ProgrammeSummary: React.FC<
+  React.PropsWithChildren<ProgrammeSummaryProps>
+> = ({ programme, noPlan, variation }) => {
   const history = useHistory();
 
   const { isOnline } = useOnlineStatus();

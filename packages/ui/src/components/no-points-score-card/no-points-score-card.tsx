@@ -5,7 +5,9 @@ import * as styles from './no-points-score-card.styles';
 import { ScoreCardProps } from './no-points-score-card.types';
 import { ChevronRightIcon } from '@heroicons/react/solid';
 
-export const NoPointsScoreCard: React.FC<ScoreCardProps> = ({
+export const NoPointsScoreCard: React.FC<
+  React.PropsWithChildren<ScoreCardProps>
+> = ({
   image,
   mainText,
   secondaryText,

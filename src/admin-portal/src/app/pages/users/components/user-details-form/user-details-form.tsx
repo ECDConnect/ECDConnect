@@ -25,7 +25,9 @@ export interface UserDetailsFormProps {
   typeofUser?: string;
 }
 
-const UserDetailsForm: React.FC<UserDetailsFormProps> = ({
+const UserDetailsForm: React.FC<
+  React.PropsWithChildren<UserDetailsFormProps>
+> = ({
   formKey,
   user,
   errors,
@@ -120,7 +122,7 @@ const UserDetailsForm: React.FC<UserDetailsFormProps> = ({
             />
             <div className=" mb-4 flex flex-row">
               <Button
-                className={'mt-3 mr-1 w-full rounded-md '}
+                className={'mr-1 mt-3 w-full rounded-md '}
                 type={'filled'}
                 color={idType === 'idNumber' ? 'tertiary' : 'errorBg'}
                 onClick={() => {
@@ -136,7 +138,7 @@ const UserDetailsForm: React.FC<UserDetailsFormProps> = ({
               </Button>
 
               <Button
-                className={'mt-3 mr-1 w-full rounded-md '}
+                className={'mr-1 mt-3 w-full rounded-md '}
                 type={'filled'}
                 color={idType === 'idNumber' ? 'errorBg' : 'tertiary'}
                 onClick={() => {

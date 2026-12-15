@@ -20,7 +20,7 @@ import { practitionerSelectors } from '@/store/practitioner';
 import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 import { useAppContext } from '@/walkthrougContext';
 
-const ActivityCard: React.FC<ActivityCardProps> = ({
+const ActivityCard: React.FC<React.PropsWithChildren<ActivityCardProps>> = ({
   activity,
   recommended,
   recommendedText,
@@ -79,7 +79,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
       >
         {recommended && (
           <StatusChip
-            className="absolute top-0 right-2 z-10 -translate-y-1/2 transform"
+            className="absolute right-2 top-0 z-10 -translate-y-1/2 transform"
             backgroundColour="infoDark"
             borderColour="transparent"
             textColour="white"

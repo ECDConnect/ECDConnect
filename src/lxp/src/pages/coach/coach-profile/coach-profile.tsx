@@ -22,7 +22,7 @@ import {
 import { NavigationNames } from '@/pages/navigation';
 import { triggerBackgroundSync } from '@/store/sync/sync.actions';
 
-export const CoachProfile: React.FC = () => {
+export const CoachProfile: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { resetAuth, resetAppStore } = useStoreSetup();
   const user = useSelector(userSelectors.getUser);
   const { userProfilePicture } = useDocuments();

@@ -9,7 +9,7 @@ import StoryActivityCard from '../../../story-activity-card/story-activity-card'
 import { StoryActivitySelectViewProps } from './story-activity-select.types';
 
 export const StoryActivitySelectView: React.FC<
-  StoryActivitySelectViewProps
+  React.PropsWithChildren<StoryActivitySelectViewProps>
 > = ({
   story,
   programmeId,
@@ -53,7 +53,7 @@ export const StoryActivitySelectView: React.FC<
         iconPosition={'start'}
         onClick={() => onClearStory()}
       />
-      <Divider className={'mt-4 mb-6'} dividerType="dashed" />
+      <Divider className={'mb-6 mt-4'} dividerType="dashed" />
       <Typography
         text={'Choose a story activity'}
         color={'textDark'}

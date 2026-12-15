@@ -11,7 +11,7 @@ import { useThunkFetchCall } from '@/hooks/useThunkFetchCall';
 import { ChildrenActions } from '@/store/children/children.actions';
 
 export const ChildHealthInformationForm: React.FC<
-  ChildHealthInformationFormProps
+  React.PropsWithChildren<ChildHealthInformationFormProps>
 > = ({
   childHealthInformation,
   childName = 'Child',
@@ -63,14 +63,14 @@ export const ChildHealthInformationForm: React.FC<
   }, [enableReadOnlyMode, readonly]);
 
   return (
-    <div className={'flex h-full flex-col bg-white px-4 pt-2 pb-4'}>
+    <div className={'flex h-full flex-col bg-white px-4 pb-4 pt-2'}>
       <Typography type={'h2'} text={childName} color={'primary'} />
       <Typography type={'h4'} text={'Health information'} color={'textMid'} />
       <FormInput<ChildHealthInformationFormModel>
         readonly={readonly}
         label={'List any allergies'}
         hint={readonly ? undefined : 'Optional'}
-        className={'mt-3 mb-4'}
+        className={'mb-4 mt-3'}
         register={childHealthInformationFormRegister}
         nameProp={'allergies'}
         placeholder={readonly ? 'None' : 'E.g. peanuts'}

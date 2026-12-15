@@ -11,7 +11,9 @@ interface ConnectionsCardProps {
   isConnectedScreen?: boolean;
 }
 
-export const ConnectionsCard: React.FC<ConnectionsCardProps> = ({
+export const ConnectionsCard: React.FC<
+  React.PropsWithChildren<ConnectionsCardProps>
+> = ({
   title,
   subtitle,
   icon,

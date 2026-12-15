@@ -28,7 +28,7 @@ import AuthService from '@services/AuthService/AuthService';
 import { useStoreSetup } from '@hooks/useStoreSetup';
 import ROUTES from '@/routes/routes';
 
-export const NewPassword: React.FC = () => {
+export const NewPassword: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { resetAppStore, resetAuth } = useStoreSetup();
   const dialog = useDialog();
   const history = useHistory();

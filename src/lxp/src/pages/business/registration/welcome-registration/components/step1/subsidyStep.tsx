@@ -29,12 +29,9 @@ const registrationOptions = [
   { id: '5', text: `I'm not sure` },
 ];
 
-export const SubsidyStep: React.FC<SubsidyStepProps> = ({
-  onNext,
-  setValue,
-  subsidy,
-  registration,
-}) => {
+export const SubsidyStep: React.FC<
+  React.PropsWithChildren<SubsidyStepProps>
+> = ({ onNext, setValue, subsidy, registration }) => {
   const [selectedOption, setSelectedOption] = useState(registration ?? '');
 
   useEffect(() => {

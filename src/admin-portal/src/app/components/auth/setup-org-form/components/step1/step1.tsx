@@ -17,7 +17,7 @@ interface StepProps {
   setDisableButton?: (item: boolean) => void;
 }
 
-export const Step1: React.FC<StepProps> = ({
+export const Step1: React.FC<React.PropsWithChildren<StepProps>> = ({
   setValue,
   register,
   errors,

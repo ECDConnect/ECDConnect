@@ -32,11 +32,9 @@ const CURRENT_YEAR = new Date().getFullYear();
 const YEARS = getArrayRange(CURRENT_YEAR - 10, CURRENT_YEAR);
 const DAYS = getArrayRange(1, 31);
 
-export const ChildInformationForm: React.FC<ChildInformationFormProps> = ({
-  childInformation,
-  onSubmit,
-  variation,
-}) => {
+export const ChildInformationForm: React.FC<
+  React.PropsWithChildren<ChildInformationFormProps>
+> = ({ childInformation, onSubmit, variation }) => {
   const schema =
     variation === 'practitioner'
       ? childInformationFormSchema

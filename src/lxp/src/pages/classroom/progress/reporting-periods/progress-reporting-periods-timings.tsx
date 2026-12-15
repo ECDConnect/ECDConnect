@@ -9,7 +9,7 @@ export type ProgressReportingPeriodsTimingsProps = {
 };
 
 export const ProgressReportingPeriodsTimings: React.FC<
-  ProgressReportingPeriodsTimingsProps
+  React.PropsWithChildren<ProgressReportingPeriodsTimingsProps>
 > = ({ reportingPeriods, setReportingPeriods }) => {
   // Logic to get min/max date for each is bascially to loop back/forward through other dates
   // until we get the first one with a value, otherwise it's the beginning or end of the year
@@ -88,7 +88,7 @@ export const ProgressReportingPeriodsTimings: React.FC<
               type={'h4'}
             />
             <Typography
-              className="mt-2 mb-2"
+              className="mb-2 mt-2"
               color="textMid"
               text={
                 'What is the first day that progress reports can be created?'
@@ -98,7 +98,7 @@ export const ProgressReportingPeriodsTimings: React.FC<
             <DatePicker
               placeholderText={`Please select a date`}
               wrapperClassName="text-left"
-              className="text-textMid bg-uiBg mt-2 mr-4"
+              className="text-textMid bg-uiBg mr-4 mt-2"
               selected={
                 !!reportingPeriod.startDate
                   ? new Date(reportingPeriod.startDate)
@@ -135,7 +135,7 @@ export const ProgressReportingPeriodsTimings: React.FC<
               type={'h4'}
             />
             <Typography
-              className="mt-2 mb-2"
+              className="mb-2 mt-2"
               color="textMid"
               text={'Choose the deadline'}
               type={'body'}
@@ -143,7 +143,7 @@ export const ProgressReportingPeriodsTimings: React.FC<
             <DatePicker
               placeholderText={`Please select a date`}
               wrapperClassName="text-left"
-              className="text-textMid bg-uiBg mt-2 mr-4"
+              className="text-textMid bg-uiBg mr-4 mt-2"
               selected={
                 !!reportingPeriod.endDate
                   ? new Date(reportingPeriod.endDate)

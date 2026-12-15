@@ -10,7 +10,7 @@ export type PointsMonthSummaryProps = {
 };
 
 export const CoachPractitionerPointsMonthSummary: React.FC<
-  PointsMonthSummaryProps
+  React.PropsWithChildren<PointsMonthSummaryProps>
 > = ({ userId: practitionerId, month }) => {
   const date = new Date(new Date().getFullYear(), month, 1);
   const pointsEarnedForMonth = useSelector(

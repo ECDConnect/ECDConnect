@@ -21,7 +21,9 @@ import { getPreviousMonth } from '@ecdlink/core';
 import { IncomeStatementDates } from '@/constants/Dates';
 import { BusinessTabItems } from '@/pages/business/business.types';
 
-export const SubmitIncomeStatementsList: React.FC = () => {
+export const SubmitIncomeStatementsList: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
 

@@ -9,7 +9,9 @@ export type ObservationsForChildNotesState = {
   childId: string;
 };
 
-export const ObservationsForChildNotes: React.FC = () => {
+export const ObservationsForChildNotes: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
 
   const { state: routeState } = useLocation<ObservationsForChildNotesState>();
@@ -48,7 +50,7 @@ export const ObservationsForChildNotes: React.FC = () => {
               childId: routeState.childId,
             });
           }}
-          className="mt-auto mb-4 w-full"
+          className="mb-4 mt-auto w-full"
           size="normal"
           color="quatenary"
           type="filled"

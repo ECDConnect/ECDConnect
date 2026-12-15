@@ -60,7 +60,7 @@ interface AddressMapProps {
   onSubmit: (address: SiteAddressDto) => void;
 }
 
-export const AddressMap: React.FC<AddressMapProps> = ({
+export const AddressMap: React.FC<React.PropsWithChildren<AddressMapProps>> = ({
   componentHeight,
   buttonColor,
   address: propAddress,

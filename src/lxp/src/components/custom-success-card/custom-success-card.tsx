@@ -2,7 +2,9 @@ import { Button, classNames, renderIcon, Typography } from '@ecdlink/ui';
 import { CustomSuccessCardProps } from './custom-success-card.types';
 import * as styles from './custom-success-card.styles';
 import { useTheme } from '@ecdlink/core';
-export const CustomSuccessCard: React.FC<CustomSuccessCardProps> = ({
+export const CustomSuccessCard: React.FC<
+  React.PropsWithChildren<CustomSuccessCardProps>
+> = ({
   icon,
   customIcon,
   text,

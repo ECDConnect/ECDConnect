@@ -3,13 +3,13 @@ import { TitleStatusChip } from '../TitleStatusChip/title-status-chip';
 import { ProgrammeRoutineSubItemProps } from './daily-routine-sub-item-info.types';
 
 export const DailyRoutineSubItemInfo: React.FC<
-  ProgrammeRoutineSubItemProps
+  React.PropsWithChildren<ProgrammeRoutineSubItemProps>
 > = ({ routineSubItem }) => {
   return (
-    <div className={'flex flex-col mt-4'}>
+    <div className={'mt-4 flex flex-col'}>
       <div className={'flex flex-row items-center justify-start'}>
         <div
-          className={'rounded-md flex flex-col items-center justify-center'}
+          className={'flex flex-col items-center justify-center rounded-md'}
           style={{ backgroundColor: routineSubItem.imageBackgroundColor }}
         >
           <img src={routineSubItem.image} alt="routine item" />

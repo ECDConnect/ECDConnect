@@ -12,7 +12,9 @@ interface PointsInfoPageProps {
   onClose: () => void;
 }
 
-export const PointsInfoPage: React.FC<PointsInfoPageProps> = ({ onClose }) => {
+export const PointsInfoPage: React.FC<
+  React.PropsWithChildren<PointsInfoPageProps>
+> = ({ onClose }) => {
   const userAuth = useSelector(authSelectors.getAuthUser);
   const [data, setData] = useState<MoreInformation[]>();
   const languages = useSelector(staticDataSelectors.getLanguages);

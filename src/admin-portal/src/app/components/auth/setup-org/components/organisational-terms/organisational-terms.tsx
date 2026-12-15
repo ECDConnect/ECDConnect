@@ -24,9 +24,9 @@ interface OrganisationalTermsProps {
   setViewOrganisationalTerms: (item: boolean) => void;
 }
 
-export const OrganisationalTerms: React.FC<OrganisationalTermsProps> = ({
-  setViewOrganisationalTerms,
-}) => {
+export const OrganisationalTerms: React.FC<
+  React.PropsWithChildren<OrganisationalTermsProps>
+> = ({ setViewOrganisationalTerms }) => {
   const { theme } = useTheme();
   const [availableLanguages, setAvailableLanguages] = useState<LanguageDto[]>();
   const [locale, setLocale] = useState<string>('en-za'); // SET DEFAULT LOCALE
@@ -56,7 +56,7 @@ export const OrganisationalTerms: React.FC<OrganisationalTermsProps> = ({
   };
 
   const getConsentDataForPortal = useCallback(
-    async (currentLocale) => {
+    async (currentLocale: any) => {
       const consentData = await GetConsentForPortal(Config.authApi, {
         locale: currentLocale,
         name: ContentConsentTypeEnum.OrganisationalTermsAndConditions,

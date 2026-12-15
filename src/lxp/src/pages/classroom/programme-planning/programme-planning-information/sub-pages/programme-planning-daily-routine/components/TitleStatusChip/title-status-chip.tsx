@@ -1,11 +1,9 @@
 import { StatusChip, Typography, classNames } from '@ecdlink/ui';
 import { TitleStatusChipProps } from './title-status-chip.types';
 
-export const TitleStatusChip: React.FC<TitleStatusChipProps> = ({
-  timeSpan,
-  titleTypographyProps,
-  className,
-}) => {
+export const TitleStatusChip: React.FC<
+  React.PropsWithChildren<TitleStatusChipProps>
+> = ({ timeSpan, titleTypographyProps, className }) => {
   return (
     <div className={classNames(className, 'flex flex-col')}>
       <Typography {...titleTypographyProps} />

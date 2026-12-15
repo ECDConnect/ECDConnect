@@ -41,7 +41,9 @@ import { practitionerSelectors } from '@/store/practitioner';
 import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 import { useAppDispatch } from '@/store';
 
-const StoryActivityDetails: React.FC<StoryActivityDetailsProps> = ({
+const StoryActivityDetails: React.FC<
+  React.PropsWithChildren<StoryActivityDetailsProps>
+> = ({
   storyBookId,
   activityId: activityIdFromProp,
   viewType,
@@ -144,7 +146,9 @@ type StoryBookDetailsProps = {
   isSelected?: boolean;
 };
 
-const StoryBookDetails: React.FC<StoryBookDetailsProps> = ({
+const StoryBookDetails: React.FC<
+  React.PropsWithChildren<StoryBookDetailsProps>
+> = ({
   storyBook,
   onStorySelected,
   onStorySwitched,
@@ -276,7 +280,7 @@ const StoryBookDetails: React.FC<StoryBookDetailsProps> = ({
                 onClick={onStorySelected}
               />
             ))}
-          <Divider dividerType="dashed" className={'mt-4 mb-2'} />
+          <Divider dividerType="dashed" className={'mb-2 mt-4'} />
           {linkedActivity && (
             <>
               <Typography type={'h3'} text={'Story activity chosen'} />
@@ -321,8 +325,8 @@ const StoryBookDetails: React.FC<StoryBookDetailsProps> = ({
                     fontSize={'14'}
                     className={
                       stripPTag(currentStoryBook.bookLocationLink).match(URL)
-                        ? `decoration-2 decoration-blue-500 cursor-pointer text-blue-600 underline`
-                        : `decoration-2 primary cursor-pointer underline`
+                        ? `cursor-pointer text-blue-600 underline decoration-blue-500 decoration-2`
+                        : `primary cursor-pointer underline decoration-2`
                     }
                   />
                 </div>
@@ -375,7 +379,7 @@ const StoryBookDetails: React.FC<StoryBookDetailsProps> = ({
                   }
                   type={'unspecified'}
                 />
-                <div className="pt-2 pb-3">
+                <div className="pb-3 pt-2">
                   <Typography
                     text={currentStoryBook.bookLocation}
                     type="span"
@@ -387,8 +391,8 @@ const StoryBookDetails: React.FC<StoryBookDetailsProps> = ({
                     fontSize={'14'}
                     className={
                       stripPTag(currentStoryBook.bookLocationLink).match(URL)
-                        ? `decoration-2 decoration-blue-500 cursor-pointer text-blue-600 underline`
-                        : `decoration-2 primary cursor-pointer underline`
+                        ? `cursor-pointer text-blue-600 underline decoration-blue-500 decoration-2`
+                        : `primary cursor-pointer underline decoration-2`
                     }
                   />
                 </div>
@@ -641,7 +645,9 @@ type StorybookActivityDetailsProps = {
   onStorySwitched?: () => void;
 };
 
-const StorybookActivityDetails: React.FC<StorybookActivityDetailsProps> = ({
+const StorybookActivityDetails: React.FC<
+  React.PropsWithChildren<StorybookActivityDetailsProps>
+> = ({
   activity,
   linkedStory,
   isSelected,

@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { ThunkActionStatuses } from '../types';
 import {
   syncOfflineData,
+  syncOfflineDataForCoach,
   syncOfflineDataForPractitioner,
 } from './sync.actions';
 import { SyncStates } from './sync.types';
@@ -55,6 +56,16 @@ const syncSlice = createSlice({
         state.status = ThunkActionStatuses.Rejected;
       }
     );
+
+    builder.addCase(syncOfflineDataForCoach.fulfilled, (state) => {
+      state.status = ThunkActionStatuses.Fulfilled;
+    });
+    builder.addCase(syncOfflineDataForCoach.pending, (state) => {
+      state.status = ThunkActionStatuses.Pending;
+    });
+    builder.addCase(syncOfflineDataForCoach.rejected, (state) => {
+      state.status = ThunkActionStatuses.Rejected;
+    });
   },
 });
 

@@ -11,10 +11,9 @@ interface InvalidTokenProps {
   username: string;
 }
 
-export const InvalidToken: React.FC<InvalidTokenProps> = ({
-  closeAction,
-  username,
-}) => {
+export const InvalidToken: React.FC<
+  React.PropsWithChildren<InvalidTokenProps>
+> = ({ closeAction, username }) => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

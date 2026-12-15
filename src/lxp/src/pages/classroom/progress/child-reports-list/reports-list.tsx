@@ -9,10 +9,9 @@ export type ProgressReportsListProps = {
   reports: ChildProgressDetailedReport[];
 };
 
-export const ProgressReportsList: React.FC<ProgressReportsListProps> = ({
-  childId,
-  reports,
-}) => {
+export const ProgressReportsList: React.FC<
+  React.PropsWithChildren<ProgressReportsListProps>
+> = ({ childId, reports }) => {
   const history = useHistory();
 
   return (

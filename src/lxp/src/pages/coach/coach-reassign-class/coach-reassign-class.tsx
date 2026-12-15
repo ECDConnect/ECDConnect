@@ -63,7 +63,9 @@ interface reassignedClassroomGroupProps {
   absenteeId?: string;
 }
 
-export const CoachReassignClass: React.FC<ComponentBaseProps> = () => {
+export const CoachReassignClass: React.FC<
+  React.PropsWithChildren<ComponentBaseProps>
+> = () => {
   const { isOnline } = useOnlineStatus();
   const dispatch = useAppDispatch();
   const { refreshClassroom } = useStoreSetup();
@@ -386,7 +388,7 @@ export const CoachReassignClass: React.FC<ComponentBaseProps> = () => {
           />
         )}
         <>
-          <label className="text-md text-textDark mt-2 mb-1 block w-full font-medium">
+          <label className="text-md text-textDark mb-1 mt-2 block w-full font-medium">
             First day of leave
           </label>
           <DatePicker
@@ -401,7 +403,7 @@ export const CoachReassignClass: React.FC<ComponentBaseProps> = () => {
             minDate={new Date()}
           />
           <>
-            <label className="text-md text-textDark mt-2 mb-1 block w-full font-medium">
+            <label className="text-md text-textDark mb-1 mt-2 block w-full font-medium">
               Last day of leave
             </label>
             <DatePicker
@@ -473,7 +475,7 @@ export const CoachReassignClass: React.FC<ComponentBaseProps> = () => {
                     {practitionerPresentName?.user?.fullName &&
                       item?.className && (
                         <Alert
-                          className={'mt-5 mb-3'}
+                          className={'mb-3 mt-5'}
                           title={`You are reassigning ${
                             practitionerAbsentName?.user?.fullName || ''
                           }'s class ${item?.className} to ${
@@ -525,7 +527,7 @@ export const CoachReassignClass: React.FC<ComponentBaseProps> = () => {
                       selectedDate &&
                       endDate && (
                         <Alert
-                          className={'mt-5 mb-3'}
+                          className={'mb-3 mt-5'}
                           title={`You are reassigning ${
                             practitionerAbsentName?.user?.fullName || ''
                           }'s programme and class from ${format(
@@ -551,7 +553,7 @@ export const CoachReassignClass: React.FC<ComponentBaseProps> = () => {
               })}
           {practitionerClassroomGroups?.length === 0 && (
             <Alert
-              className={'mt-5 mb-3'}
+              className={'mb-3 mt-5'}
               title="No class reassignment needed."
               list={[
                 `${practitionerAbsentName?.user?.firstName} is not currently assigned to a class.`,

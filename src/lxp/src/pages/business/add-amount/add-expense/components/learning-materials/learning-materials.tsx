@@ -29,11 +29,9 @@ import { useSelector } from 'react-redux';
 import { statementsSelectors } from '@/store/statements';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const LearningMaterials: React.FC<AddExpenseState> = ({
-  onBack,
-  onSubmit,
-  expenseItem,
-}) => {
+export const LearningMaterials: React.FC<
+  React.PropsWithChildren<AddExpenseState>
+> = ({ onBack, onSubmit, expenseItem }) => {
   const {
     trigger,
     control,
@@ -139,9 +137,9 @@ export const LearningMaterials: React.FC<AddExpenseState> = ({
           title={
             'Includes costs of printing and buying books, toys, crayons, or any other supplies used for education activities.'
           }
-          className="mt-4 mb-4"
+          className="mb-4 mt-4"
         />
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you pay?
         </label>
         <DatePicker

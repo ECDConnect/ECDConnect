@@ -27,9 +27,9 @@ interface CommunityCoachProfileProps {
   onClose?: (item: boolean) => void;
 }
 
-export const CommunityCoachProfile: React.FC<CommunityCoachProfileProps> = ({
-  onClose,
-}) => {
+export const CommunityCoachProfile: React.FC<
+  React.PropsWithChildren<CommunityCoachProfileProps>
+> = ({ onClose }) => {
   const { theme } = useTheme();
   const dialog = useDialog();
   const { showMessage } = useSnackbar();

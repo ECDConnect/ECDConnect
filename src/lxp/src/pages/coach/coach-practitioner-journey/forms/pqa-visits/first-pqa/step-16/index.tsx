@@ -101,7 +101,7 @@ export const Step16 = ({
   };
 
   const onOptionSelected = useCallback(
-    (value, index) => {
+    (value: any, index: any) => {
       const currentQuestion = questions[index];
 
       const updatedQuestions = questions.map((question) => {
@@ -181,7 +181,7 @@ export const Step16 = ({
             type="h4"
             text={item.question}
             color="textDark"
-            className="mt-4 mb-2"
+            className="mb-2 mt-4"
           />
           <ButtonGroup<boolean>
             color="secondary"
@@ -194,12 +194,12 @@ export const Step16 = ({
           />
           {index === 0 && (
             <>
-              <Divider className="mt-2 mb-4" dividerType="dashed" />
+              <Divider className="mb-4 mt-2" dividerType="dashed" />
               <Typography
                 type="h4"
                 text="Rating for “3. A stable and nurturing environment where children feel save & loved”:"
                 color="textDark"
-                className="mt-4 mb-2"
+                className="mb-2 mt-4"
               />
               <span
                 className={`p-1 text-sm font-semibold text-white bg-${
@@ -208,7 +208,7 @@ export const Step16 = ({
               >
                 {getScore().score}/{step5TotalScore}
               </span>
-              <Divider className="mt-2 mb-4" dividerType="dashed" />
+              <Divider className="mb-4 mt-2" dividerType="dashed" />
             </>
           )}
         </Fragment>

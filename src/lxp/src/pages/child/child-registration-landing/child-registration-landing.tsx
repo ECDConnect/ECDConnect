@@ -10,7 +10,9 @@ import { CaregiverChildRegistration } from '../caregiver-child-registration/care
 import { PractitionerChildRegistration } from '../practitioner-child-registration/practitioner-child-registration';
 import ROUTES from '@routes/routes';
 
-export const ChildRegistrationLanding: React.FC = () => {
+export const ChildRegistrationLanding: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const location = useLocation();
   const { resetAppStore, resetAuth } = useStoreSetup();
   const queryParams = useQueryParams(location.search);

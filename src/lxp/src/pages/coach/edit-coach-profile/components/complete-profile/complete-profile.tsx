@@ -3,7 +3,9 @@ import ROUTES from '@routes/routes';
 import { useHistory } from 'react-router-dom';
 import * as styles from './complete-profile.styles';
 
-export const CompleteProfile: React.FC = () => {
+export const CompleteProfile: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   return (
     <div className={styles.wrapper}>

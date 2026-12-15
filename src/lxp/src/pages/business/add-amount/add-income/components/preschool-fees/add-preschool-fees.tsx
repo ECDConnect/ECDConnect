@@ -20,9 +20,9 @@ import PreschoolFees from './preschool-fees';
 import { useAppDispatch } from '@/store';
 import { BusinessTabItems } from '@/pages/business/business.types';
 
-export const AddPreschoolFees: React.FC<AddPreschoolFeesProps> = ({
-  onBack,
-}) => {
+export const AddPreschoolFees: React.FC<
+  React.PropsWithChildren<AddPreschoolFeesProps>
+> = ({ onBack }) => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

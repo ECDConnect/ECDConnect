@@ -15,7 +15,7 @@ export type ObservationsForChildSupportLearningProps = {
 };
 
 export const ObservationsForChildSupportLearning: React.FC<
-  ObservationsForChildSupportLearningProps
+  React.PropsWithChildren<ObservationsForChildSupportLearningProps>
 > = ({
   child,
   howToSupport,

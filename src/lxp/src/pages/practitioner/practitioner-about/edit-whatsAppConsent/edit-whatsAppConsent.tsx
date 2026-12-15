@@ -23,10 +23,9 @@ export interface EditWhatsAppConsentProps {
   user?: UserDto;
 }
 
-export const EditWhatsAppConsent: React.FC<EditWhatsAppConsentProps> = ({
-  setEditWhatsAppConsent,
-  user,
-}) => {
+export const EditWhatsAppConsent: React.FC<
+  React.PropsWithChildren<EditWhatsAppConsentProps>
+> = ({ setEditWhatsAppConsent, user }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const [whatsAppConsent, setWhatsAppConsent] = useState<boolean>(

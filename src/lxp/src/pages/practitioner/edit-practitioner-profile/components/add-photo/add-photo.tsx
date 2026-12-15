@@ -20,7 +20,7 @@ import { AddPhotoProps } from './add-photo.types';
 import { cloneDeep } from 'lodash';
 import Cebisa from '@/assets/icon_cebisa.svg?react';
 
-export const AddPhoto: React.FC<AddPhotoProps> = ({
+export const AddPhoto: React.FC<React.PropsWithChildren<AddPhotoProps>> = ({
   onSubmit,
   isLoading,
   stepIndex = 1,

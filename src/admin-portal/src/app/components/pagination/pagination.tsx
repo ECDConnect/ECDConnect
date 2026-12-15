@@ -8,7 +8,7 @@ export interface PaginationProps {
   responseData: (values: any[]) => void;
 }
 
-const Pagination: React.FC<PaginationProps> = ({
+const Pagination: React.FC<React.PropsWithChildren<PaginationProps>> = ({
   recordsPerPage,
   items,
   responseData,

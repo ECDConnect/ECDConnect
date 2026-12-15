@@ -37,7 +37,9 @@ import { StatementsWalkthroughStart } from './components/walkthrough-statements-
 import { practitionerSelectors } from '@/store/practitioner';
 import { useAppDispatch } from '@/store';
 
-export const SubmitIncomeStatements: React.FC = () => {
+export const SubmitIncomeStatements: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const [showInitialWalkthrough, setShowInitialWalkthrough] = useState(false);
   const [isStatementsWalkthroughComplete] = useUserFlag(
     UserFlagKeys.incomeStatementsWalkthroughComplete

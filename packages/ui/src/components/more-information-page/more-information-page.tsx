@@ -4,7 +4,7 @@ import Divider from '../divider/divider';
 import BannerWrapper from '../banner-wrapper/banner-wrapper';
 import Button from '../button/button';
 import LanguageSelector from '../language-selector/language-selector';
-import { useWindowSize } from '@reach/window-size';
+import { useWindowSize } from 'react-use';
 import LoadingSpinner from '../loading-spinner/loading-spinner';
 
 // This is a copy paste from the text.utils, since this project doesn't have access
@@ -255,7 +255,7 @@ export const MoreInformationPage = ({
           {childrenPosition === 'bottom' && children}
           {moreInformation && footer}
           <Button
-            className="mt-auto mb-4"
+            className="mb-4 mt-auto"
             type="filled"
             color="quatenary"
             textColor="white"

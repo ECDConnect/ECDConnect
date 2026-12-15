@@ -25,9 +25,9 @@ export interface SignupSignatureProps
   isLoading?: boolean;
 }
 
-export const PractitionerSignature: React.FC<SignupSignatureProps> = ({
-  onSubmit,
-}) => {
+export const PractitionerSignature: React.FC<
+  React.PropsWithChildren<SignupSignatureProps>
+> = ({ onSubmit }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const tenant = useTenant();

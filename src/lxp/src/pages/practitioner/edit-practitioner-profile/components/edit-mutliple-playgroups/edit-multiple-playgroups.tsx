@@ -8,7 +8,9 @@ import { useSelector } from 'react-redux';
 import { notificationsSelectors } from '@/store/notifications';
 import { useAppDispatch } from '@/store';
 
-export const EditMultiplePlayGroups: React.FC<EditMultiplePlayGroupsProps> = ({
+export const EditMultiplePlayGroups: React.FC<
+  React.PropsWithChildren<EditMultiplePlayGroupsProps>
+> = ({
   numberOfPlaygroups,
   defaultPlayGroups,
   editPlaygroupAtIndex,

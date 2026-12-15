@@ -29,11 +29,9 @@ import { useSelector } from 'react-redux';
 import { statementsSelectors } from '@/store/statements';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const OtherExpense: React.FC<AddExpenseState> = ({
-  onBack,
-  onSubmit,
-  expenseItem,
-}) => {
+export const OtherExpense: React.FC<
+  React.PropsWithChildren<AddExpenseState>
+> = ({ onBack, onSubmit, expenseItem }) => {
   const {
     trigger,
     control,
@@ -134,7 +132,7 @@ export const OtherExpense: React.FC<AddExpenseState> = ({
             className="mt-6"
           />
         )}
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you pay?
         </label>
         <DatePicker

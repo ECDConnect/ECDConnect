@@ -17,7 +17,9 @@ export type ChildProgressReportsListRouteState = {
   childId: string;
 };
 
-export const ChildProgressReportsList: React.FC = () => {
+export const ChildProgressReportsList: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();

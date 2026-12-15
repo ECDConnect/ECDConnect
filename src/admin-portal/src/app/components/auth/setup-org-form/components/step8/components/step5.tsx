@@ -8,7 +8,9 @@ interface StepProps {
   getValues?: UseFormGetValues<SetupOrgModel>;
 }
 
-export const Step5: React.FC<StepProps> = ({ getValues }) => {
+export const Step5: React.FC<React.PropsWithChildren<StepProps>> = ({
+  getValues,
+}) => {
   const renderSMSProviderInfo = useMemo(() => {
     if (getValues().smsProvider === SmsProviders.BulkSMS) {
       return (

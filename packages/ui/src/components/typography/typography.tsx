@@ -35,7 +35,7 @@ const linkifyText = (text: string): string => {
   );
 };
 
-export const Typography: React.FC<TypographyProps> = ({
+export const Typography: React.FC<React.PropsWithChildren<TypographyProps>> = ({
   type,
   text,
   color = 'black',

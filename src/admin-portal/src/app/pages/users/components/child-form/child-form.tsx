@@ -17,7 +17,11 @@ export interface ChildFormProps {
   register: UseFormRegister<any>;
 }
 
-const ChildForm: React.FC<ChildFormProps> = ({ formKey, errors, register }) => {
+const ChildForm: React.FC<React.PropsWithChildren<ChildFormProps>> = ({
+  formKey,
+  errors,
+  register,
+}) => {
   const { data } = useQuery(GetAllLanguage, {
     fetchPolicy: 'cache-and-network',
   });
@@ -70,7 +74,7 @@ const ChildForm: React.FC<ChildFormProps> = ({ formKey, errors, register }) => {
 
   return (
     <form key={formKey} className="space-y-8 divide-y divide-gray-200">
-      <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-6">
         {getFormFields()}
       </div>
     </form>

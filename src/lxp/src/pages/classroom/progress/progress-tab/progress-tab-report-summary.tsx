@@ -6,7 +6,9 @@ import { Button, StackedList, Typography } from '@ecdlink/ui';
 import { useMemo, useState } from 'react';
 import { useHistory } from 'react-router';
 
-export const ProgressTabReportSummary: React.FC = () => {
+export const ProgressTabReportSummary: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
 
   const [showDetails, setShowDetails] = useState(false);

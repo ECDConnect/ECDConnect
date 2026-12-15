@@ -29,7 +29,9 @@ import OnlineOnlyModal from '../../../modals/offline-sync/online-only-modal';
 import TransparentLayer from '../../../assets/TransparentLayer.png';
 import { useAppDispatch } from '@/store';
 
-export const CoachProgrammeInformation: React.FC = () => {
+export const CoachProgrammeInformation: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const { isOnline } = useOnlineStatus();

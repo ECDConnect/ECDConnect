@@ -12,10 +12,9 @@ import { useAppDispatch } from '@store';
 import { userActions, userThunkActions } from '@store/user';
 import { cloneDeep } from 'lodash';
 
-export const NextOfKin: React.FC<EditCellPhoneNumberProps> = ({
-  setAddNextOfKin: setAddNextToKin,
-  user,
-}) => {
+export const NextOfKin: React.FC<
+  React.PropsWithChildren<EditCellPhoneNumberProps>
+> = ({ setAddNextOfKin: setAddNextToKin, user }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
 
@@ -115,7 +114,7 @@ export const NextOfKin: React.FC<EditCellPhoneNumberProps> = ({
                 register={nextOfKinInfoFormRegister}
               />
             </div>
-            <div className="mt-4 -mb-4 h-full w-full self-end">
+            <div className="-mb-4 mt-4 h-full w-full self-end">
               <Button
                 size="normal"
                 className="mb-4 w-full"

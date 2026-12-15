@@ -20,12 +20,14 @@ import {
 import { ClassroomDto } from '@/models/classroom/classroom.dto';
 import Cebisa from '@/assets/icon_cebisa.svg?react';
 
-export const AddProgrammeForm: React.FC<{
-  onNext: OnNext;
-  setIsNotPrincipal: (item: boolean) => void;
-  isNotPrincipal: boolean;
-  onChangeIsPrincipal: (value: boolean) => void;
-}> = ({ onNext, setIsNotPrincipal }) => {
+export const AddProgrammeForm: React.FC<
+  React.PropsWithChildren<{
+    onNext: OnNext;
+    setIsNotPrincipal: (item: boolean) => void;
+    isNotPrincipal: boolean;
+    onChangeIsPrincipal: (value: boolean) => void;
+  }>
+> = ({ onNext, setIsNotPrincipal }) => {
   const user = useSelector(userSelectors.getUser);
   const appDispatch = useAppDispatch();
   const classroom = useSelector(classroomsSelectors.getClassroom);

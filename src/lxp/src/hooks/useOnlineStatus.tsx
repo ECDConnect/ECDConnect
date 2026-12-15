@@ -18,7 +18,9 @@ interface OnlineStatusProviderProps {
   onConnectionLost?: () => void;
 }
 
-export const OnlineStatusProvider: React.FC<OnlineStatusProviderProps> = ({
+export const OnlineStatusProvider: React.FC<
+  React.PropsWithChildren<OnlineStatusProviderProps>
+> = ({
   children,
   pollUrl = 'https://httpbin.org/get',
   interval = 5000,

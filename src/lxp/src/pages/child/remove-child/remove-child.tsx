@@ -42,7 +42,7 @@ import {
 } from '@/pages/classroom/class-dashboard/class-dashboard.types';
 import { ClassDashboardRouteState } from '@/pages/business/business.types';
 
-export const RemoveChild: React.FC = () => {
+export const RemoveChild: React.FC<React.PropsWithChildren<unknown>> = () => {
   const location = useLocation<RemoveChildRouteState>();
   const practitionerId = location.state.practitionerId;
   const userData = useSelector(userSelectors.getUser);

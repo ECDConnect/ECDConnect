@@ -12,7 +12,7 @@ import { useState } from 'react';
 import StoryActivityDetails from '../story-activity-details/story-activity-details';
 import { StoryCardProps } from './story-card.types';
 
-const StoryCard: React.FC<StoryCardProps> = ({
+const StoryCard: React.FC<React.PropsWithChildren<StoryCardProps>> = ({
   storyBookId,
   activityId,
   title,

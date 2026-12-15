@@ -8,7 +8,7 @@ interface CardProps extends ComponentBaseProps {
   shadowSize?: CardShadowSize;
 }
 
-export const Card: React.FC<CardProps> = ({
+export const Card: React.FC<React.PropsWithChildren<CardProps>> = ({
   borderRaduis = 'sm',
   shadowSize = 'sm',
   className,

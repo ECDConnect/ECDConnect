@@ -30,7 +30,9 @@ interface NotificationsMessagesProps {
   refetchNotification: () => void;
 }
 
-export const NotificationsMessages: React.FC<NotificationsMessagesProps> = ({
+export const NotificationsMessages: React.FC<
+  React.PropsWithChildren<NotificationsMessagesProps>
+> = ({
   title,
   date,
   subject,

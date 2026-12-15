@@ -5,11 +5,9 @@ import StoryCard from '../../../story-card/story-card';
 import { StoryCardProps } from '../../../story-card/story-card.types';
 import { StorySelectViewProps } from './story-select-view.types';
 
-export const StorySelectView: React.FC<StorySelectViewProps> = ({
-  stories,
-  onStorySelected,
-  selectedStoryBookId,
-}) => {
+export const StorySelectView: React.FC<
+  React.PropsWithChildren<StorySelectViewProps>
+> = ({ stories, onStorySelected, selectedStoryBookId }) => {
   const storieProps: StoryCardProps[] = stories.map((item) => ({
     storyBookId: item.id,
     title: item.name,

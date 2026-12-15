@@ -36,7 +36,9 @@ export const HelpTypes = {
   chat: 'Chat on WhatsApp',
 };
 
-export const PractitionerHelp: React.FC = () => {
+export const PractitionerHelp: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();
   const history = useHistory();

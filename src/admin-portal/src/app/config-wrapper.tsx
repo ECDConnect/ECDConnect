@@ -11,7 +11,7 @@ import { Helmet } from 'react-helmet';
 
 const history = createBrowserHistory();
 
-const ConfigWrapper: React.FC = () => {
+const ConfigWrapper: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { loading } = useConfig();
   const tenant = useTenant();
 

@@ -54,7 +54,9 @@ export interface PersonalInfoProps {
   refetchGetPractitionerByUserId?: () => void;
 }
 
-export const PersonalInfo: React.FC<PersonalInfoProps> = ({
+export const PersonalInfo: React.FC<
+  React.PropsWithChildren<PersonalInfoProps>
+> = ({
   userData,
   isRegistered,
   component,

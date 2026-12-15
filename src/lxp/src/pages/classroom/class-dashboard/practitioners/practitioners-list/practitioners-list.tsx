@@ -33,7 +33,9 @@ import { formatPhonenumberLocal } from '@utils/common/contact-details.utils';
 import { invitesSelectors } from '@/store/invites';
 import usePractitionerNotifications from '@/hooks/usePractitionerNotifications';
 
-export const PractitionersList: React.FC = () => {
+export const PractitionersList: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const isTrialPeriod = useIsTrialPeriod();
   const history = useHistory();
   const dialog = useDialog();
@@ -273,7 +275,7 @@ export const PractitionersList: React.FC = () => {
               <Button
                 type="filled"
                 color="quatenary"
-                className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                 onClick={() => {
                   isOnline ? handleReassignClass() : showOfflineDialog();
                 }}
@@ -296,7 +298,7 @@ export const PractitionersList: React.FC = () => {
           <Button
             type="outlined"
             color="quatenary"
-            className={'mt-6 mb-6 w-full'}
+            className={'mb-6 mt-6 w-full'}
             onClick={() => history.push(ROUTES.PRINCIPAL.PRACTITIONER_LIST)}
           >
             {renderIcon(

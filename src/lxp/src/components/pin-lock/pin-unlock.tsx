@@ -12,7 +12,7 @@ interface PinUnlockProps {
   onUsePassword: () => void;
 }
 
-export const PinUnlock: React.FC<PinUnlockProps> = ({
+export const PinUnlock: React.FC<React.PropsWithChildren<PinUnlockProps>> = ({
   userId,
   onUnlock,
   onUsePassword,

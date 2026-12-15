@@ -22,12 +22,9 @@ interface AbsencesViewProps {
   absences?: AbsenteeDto[];
 }
 
-export const AbsencesView: React.FC<AbsencesViewProps> = ({
-  practitioner,
-  setShowAbsences,
-  lastMonth,
-  absences,
-}) => {
+export const AbsencesView: React.FC<
+  React.PropsWithChildren<AbsencesViewProps>
+> = ({ practitioner, setShowAbsences, lastMonth, absences }) => {
   const lastMonthAbsences = absences?.filter(
     (item) =>
       item?.absentDate === item?.absentDateEnd &&
@@ -119,7 +116,7 @@ export const AbsencesView: React.FC<AbsencesViewProps> = ({
                 <Button
                   type="filled"
                   color="primary"
-                  className={'mt-4 mb-4 w-11/12 rounded-2xl'}
+                  className={'mb-4 mt-4 w-11/12 rounded-2xl'}
                   onClick={() =>
                     isOnline
                       ? history.push(

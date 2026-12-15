@@ -13,11 +13,9 @@ interface PublicHolidayProps {
   setSelectedDate?: (date: Date) => void;
 }
 
-export const PublicHolidayIndicator: React.FC<PublicHolidayProps> = ({
-  date,
-  nextProgrammeDaysWithoutActivity,
-  setSelectedDate,
-}) => {
+export const PublicHolidayIndicator: React.FC<
+  React.PropsWithChildren<PublicHolidayProps>
+> = ({ date, nextProgrammeDaysWithoutActivity, setSelectedDate }) => {
   const practitioner = useSelector(practitionerSelectors.getPractitioner);
 
   const { hasPermissionToPlanClassroomActivities } = useUserPermissions();
@@ -72,7 +70,7 @@ export const PublicHolidayIndicator: React.FC<PublicHolidayProps> = ({
                   )
                 : setSelectedDate && setSelectedDate(nextMonday(new Date(date)))
             }
-            className={'mt-4 mb-4 w-full'}
+            className={'mb-4 mt-4 w-full'}
           >
             {renderIcon('ClipboardListIcon', `w-5 h-5 text-secondary`)}
             <Typography

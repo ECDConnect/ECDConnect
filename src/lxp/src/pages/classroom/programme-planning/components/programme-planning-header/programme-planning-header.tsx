@@ -2,7 +2,7 @@ import { StatusChip, Typography, classNames } from '@ecdlink/ui/';
 import { ProgrammePlanningHeaderProps } from './programme-planning-header.types';
 
 export const ProgrammePlanningHeader: React.FC<
-  ProgrammePlanningHeaderProps
+  React.PropsWithChildren<ProgrammePlanningHeaderProps>
 > = ({
   themeName,
   headerText,

@@ -86,7 +86,10 @@ export const Step6ReAccreditation = ({
   )?.find((item) => item.question === step5ReAccreditationQuestion)?.answer;
 
   const onOptionSelected = useCallback(
-    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index) => {
+    (
+      event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+      index: any
+    ) => {
       const value = event.target.value;
       const currentQuestion = questions[index];
 

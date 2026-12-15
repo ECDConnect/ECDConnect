@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import UiTable from '../../components/ui-table';
-import { usePanel } from '@ecdlink/core';
+import { PermissionEnum, usePanel } from '@ecdlink/core';
 import { EditStaticData } from './sub-pages/edit-static-data/edit-static-data';
+import HolidaysView from './sub-pages/holidays/holidays';
 import { SearchIcon } from '@heroicons/react/solid';
 import debounce from 'lodash.debounce';
 import { useTenant } from '../../hooks/useTenant';
+import { useUser } from '../../hooks/useUser';
 
 export declare enum SiteDataSections {
   //Sex = 'Sex',
@@ -44,6 +46,12 @@ const navigation = [
     href: '/data/languages',
     query: 'GetAllLanguage',
   },
+  {
+    name: 'Holidays',
+    section: 'Classroom',
+    href: '/data/holidays',
+    query: 'HolidaysByYear',
+  },
   // {
   //   name: 'Provinces',
   //   href: '/data/provinces',
@@ -79,6 +87,7 @@ export function StaticData() {
   const history = useHistory();
   const tenant = useTenant();
   const panel = usePanel();
+  const { hasPermission } = useUser();
   const [sectionName, setSectionName] = useState('');
   useEffect(() => {
     // GO TO DEFAULT ROUTE
@@ -92,6 +101,13 @@ export function StaticData() {
 
   const renderSection = (section: any, onCancel: () => void) => {
     switch (section?.name) {
+      case 'Holidays':
+        return (
+          <HolidaysView
+            canCreate={hasPermission(PermissionEnum.create_static)}
+            canDelete={hasPermission(PermissionEnum.delete_static)}
+          />
+        );
       default:
         return (
           <EditStaticData

@@ -28,7 +28,9 @@ export interface MonthStatementsDetailsState {
   statementId: string;
 }
 
-export const MonthStatements: React.FC = () => {
+export const MonthStatements: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const dialog = useDialog();
   const history = useHistory();
   const location = useLocation<MonthStatementsDetailsState>();

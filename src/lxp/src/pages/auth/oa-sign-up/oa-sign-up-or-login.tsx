@@ -36,7 +36,9 @@ interface OASignUpOrLoginRouteState {
   signup?: boolean;
 }
 
-export const OASignUpOrLogin: React.FC = () => {
+export const OASignUpOrLogin: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const tenant = useTenant();
   const appDispatch = useAppDispatch();
   const { resetAppStore, resetAuth, resetUser } = useStoreSetup();

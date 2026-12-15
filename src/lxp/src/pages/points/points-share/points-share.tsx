@@ -18,7 +18,9 @@ export type PointsShareProps = {
   messageNr?: number;
 };
 
-export const PointsShare: React.FC<PointsShareProps> = ({
+export const PointsShare: React.FC<
+  React.PropsWithChildren<PointsShareProps>
+> = ({
   viewMode,
   pointsSummaries,
   userFullName,

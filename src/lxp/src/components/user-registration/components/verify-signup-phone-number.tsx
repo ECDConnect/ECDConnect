@@ -28,7 +28,7 @@ interface VerifyPhoneNumberProps {
 }
 
 export const VerifySignupPhoneNumberAuthCode: React.FC<
-  VerifyPhoneNumberProps
+  React.PropsWithChildren<VerifyPhoneNumberProps>
 > = ({ closeAction, phoneNumber, verifyToken }) => {
   const { isOnline } = useOnlineStatus();
   const { theme } = useTheme();

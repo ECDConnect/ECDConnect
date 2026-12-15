@@ -24,7 +24,7 @@ import pwa from '@/utils/pwa';
 import { userSelectors } from '@/store/user';
 import { RoleSystemNameEnum } from '@ecdlink/core';
 
-export const Messages: React.FC = () => {
+export const Messages: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
