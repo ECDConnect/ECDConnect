@@ -644,9 +644,13 @@ namespace ECDLink.Api.CoreApi.Services
                 daysAbsent.AddRange(leaveStart.DaysBetween(leaveEnd));
             }
 
-            // Remove holidays
-            var holidays = _holidayService.GetHolidays(startDate, endDate, "en-za").Select(x => x.Day).ToList();
-            daysAbsent.Except(holidays);
+            var holidayDates = _holidayService
+                .GetHolidays(startDate, endDate, HolidayLocale.SouthAfrica)
+                .Select(x => x.Day.Date)
+                .ToHashSet();
+            daysAbsent = daysAbsent
+                .Where(day => !holidayDates.Contains(day.Date))
+                .ToList();
 
             var count = daysAbsent
                 .Where(x => x.DayOfWeek != DayOfWeek.Saturday && x.DayOfWeek != DayOfWeek.Sunday) // Remove weekends

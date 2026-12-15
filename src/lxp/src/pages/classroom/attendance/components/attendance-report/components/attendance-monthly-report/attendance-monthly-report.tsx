@@ -19,7 +19,7 @@ interface AttendanceMonthlyReportProps extends ComponentBaseProps {
 }
 
 export const AttendanceMonthlyReport: React.FC<
-  AttendanceMonthlyReportProps
+  React.PropsWithChildren<AttendanceMonthlyReportProps>
 > = ({ attendanceSummary }) => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();

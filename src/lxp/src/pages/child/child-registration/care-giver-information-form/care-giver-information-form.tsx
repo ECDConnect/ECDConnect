@@ -18,7 +18,7 @@ import {
 import { CareGiverInformationFormProps } from './care-giver-information-form.types';
 
 export const CareGiverInformationForm: React.FC<
-  CareGiverInformationFormProps
+  React.PropsWithChildren<CareGiverInformationFormProps>
 > = ({ careGiverInformation, childName, onSubmit }) => {
   const relations = useSelector(staticDataSelectors.getRelations);
 

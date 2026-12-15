@@ -27,7 +27,9 @@ export type ProgressViewReportsSummaryState = {
   reportPeriodId: string;
 };
 
-export const ProgressViewReportsSummary: React.FC = () => {
+export const ProgressViewReportsSummary: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();
@@ -237,7 +239,7 @@ export const ProgressViewReportsSummary: React.FC = () => {
             );
             addPoints();
           }}
-          className="mt-4 mb-4 w-full"
+          className="mb-4 mt-4 w-full"
           size="normal"
           color="quatenary"
           type="filled"

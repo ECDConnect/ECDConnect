@@ -23,7 +23,7 @@ export type ProgressCaregiverReportPageProps = {
 };
 
 export const ProgressCaregiverReportSummaryPage: React.FC<
-  ProgressCaregiverReportPageProps
+  React.PropsWithChildren<ProgressCaregiverReportPageProps>
 > = ({
   childFirstName,
   childFullName,

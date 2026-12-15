@@ -16,7 +16,7 @@ export interface CompletedCaregiverChildRegistrationProps
 }
 
 export const CompletedCaregiverChildRegistration: React.FC<
-  CompletedCaregiverChildRegistrationProps
+  React.PropsWithChildren<CompletedCaregiverChildRegistrationProps>
 > = ({ childDetails }) => {
   return (
     <BannerWrapper

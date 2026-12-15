@@ -24,7 +24,9 @@ const TenantContext = React.createContext<TenantContextType>({
   refresh: () => {},
 });
 
-export const TenantContextProvider: React.FC<{}> = ({ children }) => {
+export const TenantContextProvider: React.FC<React.PropsWithChildren<{}>> = ({
+  children,
+}) => {
   const [tenant, setTenant] = useState<TenantContextType>({
     tenant: null,
     isWhiteLabel: false,
@@ -85,9 +87,9 @@ type TenantThemeProviderProps = {
   defaultThemeUrl: string;
 };
 
-export const TenantThemeProvider: React.FC<TenantThemeProviderProps> = (
-  props
-) => {
+export const TenantThemeProvider: React.FC<
+  React.PropsWithChildren<TenantThemeProviderProps>
+> = (props) => {
   // alwyas use default theme url and not client specific
   return (
     <ThemeProvider themeEndPoint={props.defaultThemeUrl} overRideCache={true}>

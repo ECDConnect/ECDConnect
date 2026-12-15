@@ -24,7 +24,7 @@ import { useAppDispatch } from '@/store';
 import { practitionerThunkActions } from '@/store/practitioner';
 
 export const CoachPractitionerNotRegistered: React.FC<
-  PractitionerNotRegisterProps
+  React.PropsWithChildren<PractitionerNotRegisterProps>
 > = ({ practitioner, classroom }) => {
   const appDispatch = useAppDispatch();
   const history = useHistory();

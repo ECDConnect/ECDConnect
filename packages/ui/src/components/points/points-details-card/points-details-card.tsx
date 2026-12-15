@@ -2,7 +2,9 @@ import { classNames } from '../../../utils';
 import Typography from '../../typography/typography';
 import { PointsDetailsCardProps } from './points-details-card.types';
 
-export const PointsDetailsCard: React.FC<PointsDetailsCardProps> = ({
+export const PointsDetailsCard: React.FC<
+  React.PropsWithChildren<PointsDetailsCardProps>
+> = ({
   id,
   pointsEarned,
   activityCount,

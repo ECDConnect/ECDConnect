@@ -20,7 +20,7 @@ import { staticDataSelectors } from '@store/static-data';
 import { CareGiverExtraInformationFormProps } from './care-giver-extra-information.types';
 
 export const CareGiverExtraInformationForm: React.FC<
-  CareGiverExtraInformationFormProps
+  React.PropsWithChildren<CareGiverExtraInformationFormProps>
 > = ({ careGiverExtraInformation, caregiverFirstName, onSubmit }) => {
   const [selectedFamilyGrants, setSelectedFamilyGrants] = useState<string[]>(
     careGiverExtraInformation?.familyGrants || []
@@ -83,7 +83,7 @@ export const CareGiverExtraInformationForm: React.FC<
   }, []);
 
   return (
-    <div className={'flex h-full flex-col bg-white px-4 pt-2 pb-4'}>
+    <div className={'flex h-full flex-col bg-white px-4 pb-4 pt-2'}>
       <Typography type={'h2'} text={'Primary caregiver'} color={'primary'} />
       <Typography
         type={'h4'}

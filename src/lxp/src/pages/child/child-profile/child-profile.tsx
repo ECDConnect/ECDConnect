@@ -98,7 +98,7 @@ const baseNotificationListItem: ListItemProps = {
   iconBackgroundColor: 'primary',
 };
 
-export const ChildProfile: React.FC = () => {
+export const ChildProfile: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { isOnline } = useOnlineStatus();
   const history = useHistory();
   const appDispatch = useAppDispatch();

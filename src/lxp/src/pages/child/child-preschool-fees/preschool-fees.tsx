@@ -55,7 +55,9 @@ const formatValue = (amount: number) => {
   return new Intl.NumberFormat('en-ZA', options).format(amount);
 };
 
-export const PreschoolFees: React.FC<PreschoolFeesStep> = ({}) => {
+export const PreschoolFees: React.FC<
+  React.PropsWithChildren<PreschoolFeesStep>
+> = ({}) => {
   const history = useHistory();
   const location = useLocation<PreschoolFeesStep>();
   const childId = location.state.childId;
@@ -173,7 +175,7 @@ export const PreschoolFees: React.FC<PreschoolFeesStep> = ({}) => {
       <Button
         icon="PlusCircleIcon"
         text="Add preschool fee"
-        className="mt-auto mt-10 w-full"
+        className="mt-10 mt-auto w-full"
         color="quatenary"
         textColor="white"
         type="filled"

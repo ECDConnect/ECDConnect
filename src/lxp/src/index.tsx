@@ -1,6 +1,7 @@
 import { ConfigProvider } from '@ecdlink/core';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
-import ReactDOM from 'react-dom';
+import { setupIonicReact } from '@ionic/react';
+import { createRoot } from 'react-dom/client';
 import ConfigWrapper from './config-wrapper';
 import reportWebVitals from './reportWebVitals';
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
@@ -14,6 +15,9 @@ if (import.meta.env.DEV && import.meta.env.REACT_APP_RUN_MOCKS === 'run_msw') {
 }
 
 clearMigratedLocalStorageKeys();
+
+// Ionic 6+ must be initialised before the first render.
+setupIonicReact();
 
 const updateHandler = (registration: ServiceWorkerRegistration) => {
   window.dispatchEvent(
@@ -31,7 +35,7 @@ serviceWorkerRegistration.register({
 pwa.addInstallEventListeners();
 
 console.log('[REACT] render app');
-ReactDOM.render(
+createRoot(document.getElementById('root')!).render(
   <ConfigProvider
     config={{
       authApi: import.meta.env.REACT_APP_API || '',
@@ -45,8 +49,7 @@ ReactDOM.render(
     }}
   >
     <ConfigWrapper />
-  </ConfigProvider>,
-  document.getElementById('root')
+  </ConfigProvider>
 );
 
 defineCustomElements(window);

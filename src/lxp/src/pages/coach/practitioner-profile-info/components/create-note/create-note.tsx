@@ -29,7 +29,7 @@ import { notesActions, notesThunkActions } from '@store/notes';
 import { useStaticData } from '@hooks/useStaticData';
 import { useOnlineStatus } from '@hooks/useOnlineStatus';
 
-export const CreateNote: React.FC<CreateNoteProps> = ({
+export const CreateNote: React.FC<React.PropsWithChildren<CreateNoteProps>> = ({
   noteType,
   userId,
   titleText = 'Add a note',

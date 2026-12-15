@@ -20,7 +20,7 @@ import { useThunkFetchCall } from '@/hooks/useThunkFetchCall';
 import { ChildrenActions } from '@/store/children/children.actions';
 
 export const ChildEmergencyContactForm: React.FC<
-  ChildEmergencyContactFormProps
+  React.PropsWithChildren<ChildEmergencyContactFormProps>
 > = ({
   enableReadOnlyMode,
   childEmergencyContactForm,
@@ -86,7 +86,7 @@ export const ChildEmergencyContactForm: React.FC<
   }, [readonly]);
 
   return (
-    <div className="mb-4 flex h-full flex-col bg-white px-4 pt-2 pb-4">
+    <div className="mb-4 flex h-full flex-col bg-white px-4 pb-4 pt-2">
       <Typography
         type={'h2'}
         text={'Additional person to contact in an emergency'}
@@ -141,7 +141,7 @@ export const ChildEmergencyContactForm: React.FC<
           variation === 'caregiver' ? 'your' : 'the caregiver’s'
         } place?`}
       />
-      <div className="mt-2 mb-4">
+      <div className="mb-4 mt-2">
         {readonly ? (
           <Typography
             type={'body'}

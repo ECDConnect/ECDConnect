@@ -35,7 +35,7 @@ export type PublishedFormCertificateProps = {
 };
 
 export const PublishedFormCertificate: React.FC<
-  PublishedFormCertificateProps
+  React.PropsWithChildren<PublishedFormCertificateProps>
 > = ({
   completedVisitId,
   certificateName,

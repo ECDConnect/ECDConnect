@@ -13,9 +13,9 @@ export type StatementNotSubmittedProps = {
   onBack: () => void;
 };
 
-export const StatementNotSubmitted: React.FC<StatementNotSubmittedProps> = ({
-  onBack,
-}) => {
+export const StatementNotSubmitted: React.FC<
+  React.PropsWithChildren<StatementNotSubmittedProps>
+> = ({ onBack }) => {
   const { isOnline } = useOnlineStatus();
   const history = useHistory();
   const { userId } = useParams<PractitionerBusinessParams>();

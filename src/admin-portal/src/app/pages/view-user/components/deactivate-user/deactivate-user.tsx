@@ -16,11 +16,9 @@ interface DeactivateUserProps {
   isSuperAdmin?: boolean;
 }
 
-export const DeactivateUser: React.FC<DeactivateUserProps> = ({
-  userData,
-  refetchUserData,
-  isSuperAdmin,
-}) => {
+export const DeactivateUser: React.FC<
+  React.PropsWithChildren<DeactivateUserProps>
+> = ({ userData, refetchUserData, isSuperAdmin }) => {
   const dialog = useDialog();
   const { setNotification } = useNotifications();
   const [deactivateUser] = useMutation(DeleteUser);

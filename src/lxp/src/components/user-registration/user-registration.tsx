@@ -33,7 +33,9 @@ export interface UserRegistrationRouteState {
   phoneNumber?: string;
 }
 
-export const UserRegistration: React.FC<UserRegistrationProps> = ({}) => {
+export const UserRegistration: React.FC<
+  React.PropsWithChildren<UserRegistrationProps>
+> = ({}) => {
   const { isOnline } = useOnlineStatus();
   const { setNotification } = useNotifications();
   const tenant = useTenant();

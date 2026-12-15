@@ -58,7 +58,9 @@ import {
 } from '@/store/progress-tracking';
 import TransparentLayer from '../../../assets/TransparentLayer.png';
 
-export const CoachChildProfile: React.FC = () => {
+export const CoachChildProfile: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const { isOnline } = useOnlineStatus();
   const { theme } = useTheme();
   const history = useHistory();

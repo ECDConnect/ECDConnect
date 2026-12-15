@@ -15,7 +15,9 @@ import ROUTES from '@/routes/routes';
 import { useProgressForChildren } from '@/hooks/useProgressForChildren';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
-export const SelectCategoryToTrack: React.FC = () => {
+export const SelectCategoryToTrack: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
 
   const { isOnline } = useOnlineStatus();

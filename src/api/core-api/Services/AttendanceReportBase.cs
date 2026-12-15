@@ -23,7 +23,7 @@ namespace ECDLink.Api.CoreApi.Services
 
         public virtual IEnumerable<DateTime> GetDayRangeWithoutHolidays(DateTime startMonth, DateTime endMonth)
         {
-            var holidays = _holidayService.GetHolidays(startMonth, endMonth, "en-za").ToList();
+            var holidays = _holidayService.GetHolidays(startMonth, endMonth, HolidayLocale.SouthAfrica).ToList();
 
             //if current month, do not project as per business rules and use current date as enddate - if its the 1st of the month and dates match, then add 1 day
             //endMonth = (endMonth.Month == DateTime.Now.Month ? (startMonth.Date == DateTime.Now.Date ? DateTime.Now.AddDays(1) : DateTime.Now) : endMonth);
@@ -35,9 +35,9 @@ namespace ECDLink.Api.CoreApi.Services
 
         public virtual IEnumerable<DateTime> RemoveHolidays(IEnumerable<DateTime> days, List<Holiday> holidays)
         {
-            var holidayDates = holidays.Select(x => x.Day);
+            var holidayDates = new HashSet<DateTime>(holidays.Select(x => x.Day.Date));
 
-            return days.Except(holidayDates);
+            return days.Where(day => !holidayDates.Contains(day.Date));
         }
 
         public virtual List<Attendance> GetAttendanceRecordsForPeriodByProgramme(IEnumerable<Guid> ClassroomProgrammeIds, string userId, DateTime startMonth, DateTime endMonth)

@@ -15,7 +15,7 @@ interface ResourceProblemReportSectionProps {
 }
 
 export const ResourceProblemReportSection: React.FC<
-  ResourceProblemReportSectionProps
+  React.PropsWithChildren<ResourceProblemReportSectionProps>
 > = ({ onReportClick }) => {
   const { isOnline } = useOnlineStatus();
   const dialog = useDialog();

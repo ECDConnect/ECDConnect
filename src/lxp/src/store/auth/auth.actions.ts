@@ -30,7 +30,7 @@ export const login = createAsyncThunk<
   try {
     return await new AuthService().login(Config.authApi, body);
   } catch (err) {
-    if ((err as AxiosError).response?.data?.error) {
+    if ((err as AxiosError<{ error?: unknown }>).response?.data?.error) {
       return rejectWithValue((err as AxiosError).response?.data);
     }
     return rejectWithValue({

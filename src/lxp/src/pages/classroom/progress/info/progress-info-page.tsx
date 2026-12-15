@@ -19,9 +19,9 @@ interface ProgressInfoPageProps {
   onClose: () => void;
 }
 
-export const ProgressInfoPage: React.FC<ProgressInfoPageProps> = ({
-  onClose,
-}) => {
+export const ProgressInfoPage: React.FC<
+  React.PropsWithChildren<ProgressInfoPageProps>
+> = ({ onClose }) => {
   const { tenant } = useTenant();
   const history = useHistory();
   const children = useSelector(childrenSelectors.getChildren);
@@ -65,7 +65,7 @@ export const ProgressInfoPage: React.FC<ProgressInfoPageProps> = ({
         If you would like to see an example of what the report will look like, you can download an example.`}
         />
         <Button
-          className="mt-3 mb-3 w-60"
+          className="mb-3 mt-3 w-60"
           icon="ArrowCircleDownIcon"
           type="outlined"
           color="alertMain"

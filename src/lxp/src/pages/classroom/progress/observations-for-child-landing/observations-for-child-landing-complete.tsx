@@ -44,7 +44,7 @@ export type ObservationsForChildLandingCompleteProps = {
 };
 
 export const ObservationsForChildLandingComplete: React.FC<
-  ObservationsForChildLandingCompleteProps
+  React.PropsWithChildren<ObservationsForChildLandingCompleteProps>
 > = ({
   childId,
   childFirstName,

@@ -14,7 +14,7 @@ interface EditRemovePractitionerFromProgrammePromptProps
 }
 
 export const RemovePractitionerFromProgrammePrompt: React.FC<
-  EditRemovePractitionerFromProgrammePromptProps
+  React.PropsWithChildren<EditRemovePractitionerFromProgrammePromptProps>
 > = ({
   practitioner,
   onCancel,

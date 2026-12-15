@@ -19,7 +19,9 @@ export type ProgressCreateReportState = {
   childId: string;
 };
 
-export const ProgressCreateReport: React.FC = () => {
+export const ProgressCreateReport: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const dialog = useDialog();
   const { isOnline } = useOnlineStatus();
@@ -138,7 +140,7 @@ export const ProgressCreateReport: React.FC = () => {
             placeholder={
               'E.g. Playing with balls. Soccer is his favourite. He is active. He likes playing with other children.'
             }
-            className="mt-6 mb-4"
+            className="mb-4 mt-6"
             onChange={(event) => setChildEnjoys(event.target.value)}
             value={childEnjoys}
             maxCharacters={350}
@@ -153,7 +155,7 @@ export const ProgressCreateReport: React.FC = () => {
               placeholder={
                 'E.g. Sharing his emotions. He can talk about how he is feeling.'
               }
-              className="mt-6 mb-4"
+              className="mb-4 mt-6"
               onChange={(event) => setGoodProgressWith(event.target.value)}
               value={goodProgressWith}
               maxCharacters={250}
@@ -183,7 +185,7 @@ export const ProgressCreateReport: React.FC = () => {
             placeholder={
               'E.g. Asking him how he is feeling every morning and asking him to name items in and around the house.'
             }
-            className="mt-6 mb-4"
+            className="mb-4 mt-6"
             onChange={(event) => setHowCanCaregiverSupport(event.target.value)}
             value={howCanCaregiverSupport}
             maxCharacters={350}
@@ -198,7 +200,7 @@ export const ProgressCreateReport: React.FC = () => {
               confirmCreateReport();
             }
           }}
-          className="mt-auto mb-4 w-full"
+          className="mb-4 mt-auto w-full"
           size="normal"
           color="quatenary"
           type="filled"

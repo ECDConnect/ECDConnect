@@ -25,6 +25,7 @@ import ProvinceView from '../pages/static-data/sub-pages/provinces/provinces';
 import RaceView from '../pages/static-data/sub-pages/race/race';
 import ReasonForLeavingView from '../pages/static-data/sub-pages/reason-for-leaving/reason-for-leaving';
 import RelationsView from '../pages/static-data/sub-pages/relations/relations';
+import HolidaysView from '../pages/static-data/sub-pages/holidays/holidays';
 import ApplicationAdmins from '../pages/users/sub-pages/application-admins/application-admins';
 import Children from '../pages/users/sub-pages/children/children';
 import Coaches from '../pages/users/sub-pages/coaches/coaches';
@@ -46,7 +47,7 @@ import { useTenant } from '../hooks/useTenant';
 import { SetupOrg } from '../components/auth/setup-org/setup-org';
 import { SetupOrgForm } from '../components/auth/setup-org-form/setup-org-form';
 
-const PublicRoutes: React.FC = () => {
+const PublicRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <Switch>
       <Route exact path="/" component={Login} />
@@ -65,7 +66,7 @@ const PublicRoutes: React.FC = () => {
   );
 };
 
-const MainRoutes: React.FC = () => {
+const MainRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <Switch>
       <Route path="/" component={Shell}></Route>
@@ -73,7 +74,7 @@ const MainRoutes: React.FC = () => {
   );
 };
 
-const AuthRoutes: React.FC = () => {
+const AuthRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   const apolloClient = useApolloClient();
   const tenant = useTenant();
 
@@ -98,7 +99,7 @@ const AuthRoutes: React.FC = () => {
   );
 };
 
-const MessageRoutes: React.FC = () => {
+const MessageRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <Switch>
       <Route path={`/messaging/list-messages`} component={MessageList}></Route>
@@ -107,7 +108,7 @@ const MessageRoutes: React.FC = () => {
   );
 };
 
-const SettingsRoutes: React.FC = () => {
+const SettingsRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <Switch>
       <Route path={`/settings/theme`} component={Theme}></Route>
@@ -118,7 +119,7 @@ const SettingsRoutes: React.FC = () => {
   );
 };
 
-const UserRoutes: React.FC = () => {
+const UserRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <Switch>
       <Route path={`/users/roles`} component={Roles}></Route>
@@ -133,12 +134,13 @@ const UserRoutes: React.FC = () => {
   );
 };
 
-const StaticDataRoutes: React.FC = () => {
+const StaticDataRoutes: React.FC<React.PropsWithChildren<unknown>> = () => {
   return (
     <Switch>
       <Route path={`/data/sex`} component={GenderView}></Route>
       <Route path={`/data/race`} component={RaceView}></Route>
       <Route path={`/data/languages`} component={LanguageView}></Route>
+      <Route path={`/data/holidays`} component={HolidaysView}></Route>
       <Route path={`/data/provinces`} component={ProvinceView}></Route>
       <Route path={`/data/grants`} component={GrantView}></Route>
       <Route

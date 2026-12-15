@@ -42,7 +42,7 @@ export type ObservationsForChildLandingIncompleteProps = {
 };
 
 export const ObservationsForChildLandingIncomplete: React.FC<
-  ObservationsForChildLandingIncompleteProps
+  React.PropsWithChildren<ObservationsForChildLandingIncompleteProps>
 > = ({
   childId,
   currentAgeGroup,
@@ -188,7 +188,7 @@ export const ObservationsForChildLandingIncomplete: React.FC<
       ) : (
         <>
           <div
-            className={`mt-4 mb-4 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1 bg-${
+            className={`mb-4 mt-4 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1 bg-${
               currentAgeGroup?.color || 'secondary'
             }`}
             style={{ height: 'fit-content', width: 'fit-content' }}
@@ -253,7 +253,7 @@ export const ObservationsForChildLandingIncomplete: React.FC<
                 childId: childId,
               })
             }
-            className="mt-auto mb-4 w-full"
+            className="mb-4 mt-auto w-full"
             size="normal"
             color="quatenary"
             type="filled"
@@ -275,7 +275,7 @@ export const ObservationsForChildLandingIncomplete: React.FC<
           />
         </>
       ) : (
-        <div id="startObservationsButton" className="mt-auto mb-4">
+        <div id="startObservationsButton" className="mb-4 mt-auto">
           <Button
             onClick={() => {
               if (isWalkthrough) {
@@ -334,7 +334,7 @@ export const ObservationsForChildLandingIncomplete: React.FC<
                     </div>
                     {category.subCategories.map((subCategory) => (
                       <div key={subCategory.id}>
-                        <Divider dividerType="dashed" className="mt-2 mb-2" />
+                        <Divider dividerType="dashed" className="mb-2 mt-2" />
                         <div className="flex flex-row items-center">
                           <ImageWithFallback
                             src={subCategory.imageUrl}

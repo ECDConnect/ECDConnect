@@ -62,7 +62,7 @@ import * as childRegisterUtils from '@utils/child/child-registration.utils';
 import { useStaticData } from '@/hooks/useStaticData';
 
 export const ChildBasicInfo: React.FC<
-  FormComponentProps<ChildBasicInfoModel>
+  React.PropsWithChildren<FormComponentProps<ChildBasicInfoModel>>
 > = ({ onSubmit }) => {
   const {
     getValues,

@@ -38,7 +38,9 @@ interface VerifyPhoneNumberProps {
   verifyToken?: string;
 }
 
-export const VerifyPhoneNumberAuthCode: React.FC<VerifyPhoneNumberProps> = ({
+export const VerifyPhoneNumberAuthCode: React.FC<
+  React.PropsWithChildren<VerifyPhoneNumberProps>
+> = ({
   closeAction,
   phoneNumber,
   username,

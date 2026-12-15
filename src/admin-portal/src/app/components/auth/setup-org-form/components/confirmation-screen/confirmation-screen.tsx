@@ -6,9 +6,9 @@ interface ConfirmationScreenProps {
   orgName?: string;
 }
 
-export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
-  orgName,
-}) => {
+export const ConfirmationScreen: React.FC<
+  React.PropsWithChildren<ConfirmationScreenProps>
+> = ({ orgName }) => {
   const { theme } = useTheme();
 
   return (

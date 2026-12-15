@@ -54,7 +54,9 @@ import { useTenantModules } from '@/hooks/useTenantModules';
 import { useTenant } from '@/hooks/useTenant';
 import TransparentLayer from '../../../assets/TransparentLayer.png';
 
-export const CoachPractitionerProfileInfo: React.FC = () => {
+export const CoachPractitionerProfileInfo: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const dialog = useDialog();
   const appDispatch = useAppDispatch();
   const history = useHistory();
@@ -531,7 +533,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               type={'h1'}
                               color="textDark"
                               text={`Contact ${practitioner?.user?.firstName} to find out if they have returned from leave`}
-                              className={'mt-6 ml-4'}
+                              className={'ml-4 mt-6'}
                             />
                             <div className="flex items-center gap-2">
                               <Typography
@@ -539,7 +541,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`Start date:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -557,7 +559,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`End date:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -579,7 +581,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`Reason:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -600,7 +602,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               <Button
                                 type="filled"
                                 color="primary"
-                                className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                                className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                                 onClick={call}
                               >
                                 {renderIcon(
@@ -630,7 +632,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               type={'h1'}
                               color="textDark"
                               text={`${practitioner?.user?.firstName} is absent today`}
-                              className={'mt-6 ml-4'}
+                              className={'ml-4 mt-6'}
                             />
                             <div className="flex items-center gap-2">
                               <Typography
@@ -638,7 +640,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`Reason:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -653,7 +655,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`${practitioner?.user?.firstName} will be back on:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -674,7 +676,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 <Button
                                   type="filled"
                                   color="primary"
-                                  className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                                  className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                                   onClick={() => handleAbsenceModal(item)}
                                 >
                                   {renderIcon(
@@ -781,7 +783,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 <Button
                                   type="filled"
                                   color="primary"
-                                  className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                                  className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                                   onClick={() => handleAbsenceModal(item)}
                                 >
                                   {renderIcon(
@@ -826,7 +828,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                   'd MMM'
                                 )
                               }`}
-                              className={'mt-6 ml-4'}
+                              className={'ml-4 mt-6'}
                             />
                             <div className="flex items-center gap-2">
                               <Typography
@@ -834,7 +836,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`Reason:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -849,7 +851,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 color="textMid"
                                 weight="bold"
                                 text={`${practitioner?.user?.firstName} will be back on:`}
-                                className={'mt-4 ml-4'}
+                                className={'ml-4 mt-4'}
                               />
                               <Typography
                                 type={'body'}
@@ -873,7 +875,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                 <Button
                                   type="filled"
                                   color="primary"
-                                  className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                                  className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                                   onClick={() => handleAbsenceModal(item)}
                                 >
                                   {renderIcon(
@@ -903,7 +905,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                             type={'h1'}
                             color="textDark"
                             text={`${practitioner?.user?.firstName} will be on leave`}
-                            className={'mt-4 ml-4'}
+                            className={'ml-4 mt-4'}
                           />
                           <div className="flex items-center gap-2">
                             <Typography
@@ -911,7 +913,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               color="textMid"
                               weight="bold"
                               text={`Start date:`}
-                              className={'mt-4 ml-4'}
+                              className={'ml-4 mt-4'}
                             />
                             <Typography
                               type={'body'}
@@ -929,7 +931,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               color="textMid"
                               weight="bold"
                               text={`End date:`}
-                              className={'mt-4 ml-4'}
+                              className={'ml-4 mt-4'}
                             />
                             <Typography
                               type={'body'}
@@ -949,7 +951,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               color="textMid"
                               weight="bold"
                               text={`Reason:`}
-                              className={'mt-4 ml-4'}
+                              className={'ml-4 mt-4'}
                             />
                             <Typography
                               type={'body'}
@@ -970,7 +972,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                                     color="textMid"
                                     weight="bold"
                                     text={`${classroomGroup?.className} class reassigned to:`}
-                                    className={'mt-4 ml-4'}
+                                    className={'ml-4 mt-4'}
                                   />
                                   <Typography
                                     type={'body'}
@@ -986,7 +988,7 @@ export const CoachPractitionerProfileInfo: React.FC = () => {
                               <Button
                                 type="filled"
                                 color="primary"
-                                className={'mt-6 mb-6 w-11/12 rounded-2xl'}
+                                className={'mb-6 mt-6 w-11/12 rounded-2xl'}
                                 onClick={() => handleAbsenceModal(item)}
                               >
                                 {renderIcon(

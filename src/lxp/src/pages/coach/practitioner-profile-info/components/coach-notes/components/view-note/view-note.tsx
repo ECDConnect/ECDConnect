@@ -16,7 +16,7 @@ import { ViewNoteProps } from './view-note.types';
 import { useOnlineStatus } from '@hooks/useOnlineStatus';
 import { useState } from 'react';
 
-export const ViewNote: React.FC<ViewNoteProps> = ({
+export const ViewNote: React.FC<React.PropsWithChildren<ViewNoteProps>> = ({
   note,
   onDelete,
   onBack,

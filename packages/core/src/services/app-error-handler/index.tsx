@@ -11,7 +11,9 @@ export interface AppErrorHandlerProps {
   enabled?: boolean;
 }
 
-export const AppErrorHandler: React.FC<AppErrorHandlerProps> = (props) => {
+export const AppErrorHandler: React.FC<
+  React.PropsWithChildren<AppErrorHandlerProps>
+> = (props) => {
   const history = useHistory();
   const dialog = useDialog();
 

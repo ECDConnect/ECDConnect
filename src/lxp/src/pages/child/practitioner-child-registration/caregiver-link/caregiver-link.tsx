@@ -38,10 +38,9 @@ export interface CaregiverLinkProps extends ComponentBaseProps {
   onNewChild: () => void;
 }
 
-export const CaregiverLink: React.FC<CaregiverLinkProps> = ({
-  childDetails,
-  onNewChild,
-}) => {
+export const CaregiverLink: React.FC<
+  React.PropsWithChildren<CaregiverLinkProps>
+> = ({ childDetails, onNewChild }) => {
   const dialog = useDialog();
   const history = useHistory();
   const location = useLocation<ChildRegistrationRouteState>();

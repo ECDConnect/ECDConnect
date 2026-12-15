@@ -17,7 +17,7 @@ interface SendInviteProps {
   isFromAdministratorTable?: boolean;
 }
 
-export const SendInvite: React.FC<SendInviteProps> = ({
+export const SendInvite: React.FC<React.PropsWithChildren<SendInviteProps>> = ({
   userData,
   refetchUserData,
   isFromAdministratorTable,

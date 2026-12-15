@@ -32,7 +32,9 @@ interface HelpFormProps {
   closeAction?: (item: boolean) => void;
 }
 
-export const CoachFeedback: React.FC<HelpFormProps> = ({ closeAction }) => {
+export const CoachFeedback: React.FC<
+  React.PropsWithChildren<HelpFormProps>
+> = ({ closeAction }) => {
   const { isOnline } = useOnlineStatus();
   const dispatch = useAppDispatch();
   const { showMessage } = useSnackbar();

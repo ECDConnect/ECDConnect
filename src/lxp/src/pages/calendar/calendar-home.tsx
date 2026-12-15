@@ -30,7 +30,7 @@ import { useCalendarViewEvent } from './components/calendar-view-event/calendar-
 import { userSelectors } from '@/store/user';
 import './calendar-home-styles.css';
 
-export const CalendarHome: React.FC = () => {
+export const CalendarHome: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const date = new Date(
@@ -227,7 +227,7 @@ export const CalendarHome: React.FC = () => {
                   textColor="secondary"
                   text="Back"
                   icon="ChevronLeftIcon"
-                  className={'mt-4 mb-4 mr-4 rounded-xl'}
+                  className={'mb-4 mr-4 mt-4 rounded-xl'}
                   onClick={() => {
                     advanceCurrentPeriod(-1);
                   }}
@@ -236,7 +236,7 @@ export const CalendarHome: React.FC = () => {
               <div>
                 <Dropdown<string>
                   list={VIEW_OPTIONS}
-                  className={'w-26 mt-3 mb-4'}
+                  className={'w-26 mb-4 mt-3'}
                   selectedValue={calendarView}
                   onChange={(item: any) => {
                     changeView(item);
@@ -250,7 +250,7 @@ export const CalendarHome: React.FC = () => {
               <div className="w-full"></div>
               <div>
                 <button
-                  className="bg-secondary mt-5 mb-4 ml-4 flex h-8 w-8 items-center justify-center rounded-full"
+                  className="bg-secondary mb-4 ml-4 mt-5 flex h-8 w-8 items-center justify-center rounded-full"
                   onClick={() => {
                     advanceToday();
                   }}
@@ -270,7 +270,7 @@ export const CalendarHome: React.FC = () => {
                   onClick={() => {
                     advanceCurrentPeriod(1);
                   }}
-                  className={'mt-4 mb-4 ml-4 rounded-xl'}
+                  className={'mb-4 ml-4 mt-4 rounded-xl'}
                 />
               </div>
               <div
@@ -288,7 +288,7 @@ export const CalendarHome: React.FC = () => {
                   onClick={() => {
                     addEvent(calendarDate, calendarDate, true);
                   }}
-                  className={'mt-4 mb-4 ml-4 rounded-full'}
+                  className={'mb-4 ml-4 mt-4 rounded-full'}
                 >
                   {renderIcon('PlusIcon', 'h-5 w-5 text-white')}
                   <Typography

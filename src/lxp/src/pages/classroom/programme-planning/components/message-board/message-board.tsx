@@ -19,14 +19,9 @@ import { useForm } from 'react-hook-form';
 import { MessageBoardProps } from './message-board.types';
 import { useOnlineStatus } from '@hooks/useOnlineStatus';
 
-export const MessageBoard: React.FC<MessageBoardProps> = ({
-  message,
-  date,
-  disabled,
-  routineItem,
-  onClose,
-  onSave,
-}) => {
+export const MessageBoard: React.FC<
+  React.PropsWithChildren<MessageBoardProps>
+> = ({ message, date, disabled, routineItem, onClose, onSave }) => {
   const [displayHelp, setDisplayHelp] = useState(false);
   const { isOnline } = useOnlineStatus();
   const { register, getValues, formState } = useForm<MessageBoardModel>({

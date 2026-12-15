@@ -11,11 +11,9 @@ interface FutureProgrammesProps extends ComponentBaseProps {
   noPlan?: boolean;
 }
 
-export const FutureProgrammes: React.FC<FutureProgrammesProps> = ({
-  programme,
-  onSummarySelected,
-  noPlan,
-}) => {
+export const FutureProgrammes: React.FC<
+  React.PropsWithChildren<FutureProgrammesProps>
+> = ({ programme, onSummarySelected, noPlan }) => {
   const todaysProgramme = useSelector(programmeSelectors.getTodaysProgramme());
 
   const futureProgrammes: ProgrammeDto[] = useSelector(
@@ -25,12 +23,12 @@ export const FutureProgrammes: React.FC<FutureProgrammesProps> = ({
   return (
     <div
       className={
-        'flex flex-row w-full overflow-x-scroll py-2 border-b border-uiLight'
+        'border-uiLight flex w-full flex-row overflow-x-scroll border-b py-2'
       }
     >
       {noPlan ? (
         <StatusChip
-          className="ml-2 px-3 py-2 flex-nowrap"
+          className="ml-2 flex-nowrap px-3 py-2"
           borderColour="infoDark"
           textColour="white"
           backgroundColour="infoDark"
@@ -42,7 +40,7 @@ export const FutureProgrammes: React.FC<FutureProgrammesProps> = ({
       ) : (
         <StatusChip
           key={todaysProgramme?.id}
-          className="ml-2 px-3 py-2 flex-nowrap"
+          className="ml-2 flex-nowrap px-3 py-2"
           borderColour={
             todaysProgramme?.id === programme?.id ? 'infoDark' : 'textLight'
           }

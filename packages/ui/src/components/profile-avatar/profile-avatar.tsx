@@ -16,7 +16,9 @@ export interface ProfileAvatarProps extends ComponentBaseProps {
   isPreschoolImage?: boolean;
 }
 
-export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
+export const ProfileAvatar: React.FC<
+  React.PropsWithChildren<ProfileAvatarProps>
+> = ({
   dataUrl,
   size,
   userAvatarText = '',

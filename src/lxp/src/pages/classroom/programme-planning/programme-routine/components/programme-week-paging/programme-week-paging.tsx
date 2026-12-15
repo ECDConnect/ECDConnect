@@ -1,17 +1,14 @@
 import { Button, Typography } from '@ecdlink/ui';
 import { ProgrammeWeekPagingProps } from './programme-week-paging.types';
 
-export const ProgrammeWeekPaging: React.FC<ProgrammeWeekPagingProps> = ({
-  activeIndex = 0,
-  onBack,
-  onNext,
-  maxIndex,
-}) => {
+export const ProgrammeWeekPaging: React.FC<
+  React.PropsWithChildren<ProgrammeWeekPagingProps>
+> = ({ activeIndex = 0, onBack, onNext, maxIndex }) => {
   const displayIndex = activeIndex + 1;
 
   return (
-    <div className={'w-full p-4 flex flex-row items-center justify-between'}>
-      <div className={'w-1/3 flex flex-row justify-center'}>
+    <div className={'flex w-full flex-row items-center justify-between p-4'}>
+      <div className={'flex w-1/3 flex-row justify-center'}>
         {activeIndex - 1 > -1 && (
           <Button
             type={'outlined'}
@@ -25,13 +22,13 @@ export const ProgrammeWeekPaging: React.FC<ProgrammeWeekPagingProps> = ({
           />
         )}
       </div>
-      <div className={'w-1/3 flex flex-row justify-center'}>
+      <div className={'flex w-1/3 flex-row justify-center'}>
         <Typography
           text={`Week ${displayIndex} of ${maxIndex + 1}`}
           type={'small'}
         />
       </div>
-      <div className={'w-1/3 flex flex-row justify-center'}>
+      <div className={'flex w-1/3 flex-row justify-center'}>
         {activeIndex < maxIndex && (
           <Button
             type={'outlined'}

@@ -73,7 +73,7 @@ export interface DashboardRouteState {
   isFromCompleteProfile?: boolean;
 }
 
-export const Dashboard: React.FC = () => {
+export const Dashboard: React.FC<React.PropsWithChildren<unknown>> = () => {
   const location = useLocation<DashboardRouteState>();
   const isFromLogin = location?.state?.isFromLogin;
   const isFromCompleteProfile = location?.state?.isFromCompleteProfile;
@@ -1210,7 +1210,7 @@ export const Dashboard: React.FC = () => {
                   />
                 );
               }
-            : () => {}
+            : () => null
         }
         notificationRender={() => {
           return (

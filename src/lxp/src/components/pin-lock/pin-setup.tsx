@@ -13,7 +13,7 @@ interface PinSetupProps {
   onSkip: () => void;
 }
 
-export const PinSetup: React.FC<PinSetupProps> = ({
+export const PinSetup: React.FC<React.PropsWithChildren<PinSetupProps>> = ({
   userId,
   onComplete,
   onSkip,

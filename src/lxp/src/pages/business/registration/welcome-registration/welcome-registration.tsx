@@ -27,9 +27,9 @@ interface WelcomeRegistrationProps extends ComponentBaseProps {
   onSubmit: (value: WelcomeMessageModel) => void;
 }
 
-export const WelcomeRegistration: React.FC<WelcomeRegistrationProps> = ({
-  onSubmit,
-}) => {
+export const WelcomeRegistration: React.FC<
+  React.PropsWithChildren<WelcomeRegistrationProps>
+> = ({ onSubmit }) => {
   const dialog = useDialog();
   const { isOnline } = useOnlineStatus();
   const history = useHistory();

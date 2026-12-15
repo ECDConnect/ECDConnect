@@ -17,10 +17,11 @@ export type Scalars = {
   Boolean: boolean;
   Int: number;
   Float: number;
-  /** The `DateTime` scalar represents an ISO-8601 compliant date time type. */
+  /** The `DateTime` scalar type represents a date and time with time zone offset information. */
   DateTime: any;
-  /** The built-in `Decimal` scalar type. */
+  /** The `Decimal` scalar type represents a decimal floating-point number with high precision. */
   Decimal: any;
+  /** The `UUID` scalar type represents a Universally Unique Identifier (UUID) as defined by RFC 9562. */
   UUID: any;
   /** The `Upload` scalar type represents a file upload. */
   Upload: any;
@@ -62,13 +63,13 @@ export type Absentees = {
 };
 
 export type AbsenteesFilterInput = {
-  absentDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  absentDateEnd?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  absentDate?: InputMaybe<DateTimeOperationFilterInput>;
+  absentDateEnd?: InputMaybe<DateTimeOperationFilterInput>;
   and?: InputMaybe<Array<AbsenteesFilterInput>>;
-  assignedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  completedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  assignedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  completedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isRoleAssign?: InputMaybe<BooleanOperationFilterInput>;
   loggedBy?: InputMaybe<StringOperationFilterInput>;
@@ -78,9 +79,9 @@ export type AbsenteesFilterInput = {
   reassignedClass?: InputMaybe<StringOperationFilterInput>;
   reassignedToPractitioner?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type AbsenteesInput = {
@@ -312,6 +313,7 @@ export type ApplicationIdentityRole = {
 
 export type ApplicationUser = {
   __typename?: 'ApplicationUser';
+  acquisitionUrl?: Maybe<Scalars['String']>;
   coachObjectData?: Maybe<Coach>;
   contactPreference?: Maybe<Scalars['String']>;
   dateOfBirth: Scalars['DateTime'];
@@ -359,10 +361,6 @@ export type ApplicationUser = {
   reasonForLeaving?: Maybe<Scalars['String']>;
   reasonForLeavingComments?: Maybe<Scalars['String']>;
   registerType?: Maybe<Scalars['String']>;
-  acquisitionUrl?: Maybe<Scalars['String']>;
-  utmSource?: Maybe<Scalars['String']>;
-  utmMedium?: Maybe<Scalars['String']>;
-  utmCampaign?: Maybe<Scalars['String']>;
   resetData?: Maybe<Scalars['Boolean']>;
   roles?: Maybe<Array<Maybe<ApplicationIdentityRole>>>;
   shareInfoPartners?: Maybe<Scalars['Boolean']>;
@@ -374,16 +372,20 @@ export type ApplicationUser = {
   userLanguages?: Maybe<Array<Maybe<UserLanguage>>>;
   userName?: Maybe<Scalars['String']>;
   userPermissions?: Maybe<Array<Maybe<UserPermission>>>;
+  utmCampaign?: Maybe<Scalars['String']>;
+  utmMedium?: Maybe<Scalars['String']>;
+  utmSource?: Maybe<Scalars['String']>;
   verifiedByHomeAffairs: Scalars['Boolean'];
   whatsAppConsent?: Maybe<Scalars['Boolean']>;
   whatsAppNumber?: Maybe<Scalars['String']>;
 };
 
 export type ApplicationUserFilterInput = {
+  acquisitionUrl?: InputMaybe<StringOperationFilterInput>;
   and?: InputMaybe<Array<ApplicationUserFilterInput>>;
   coachObjectData?: InputMaybe<CoachFilterInput>;
   contactPreference?: InputMaybe<StringOperationFilterInput>;
-  dateOfBirth?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  dateOfBirth?: InputMaybe<DateTimeOperationFilterInput>;
   documents?: InputMaybe<ListFilterInputTypeOfDocumentFilterInput>;
   email?: InputMaybe<StringOperationFilterInput>;
   emailConfirmed?: InputMaybe<BooleanOperationFilterInput>;
@@ -394,18 +396,18 @@ export type ApplicationUserFilterInput = {
   firstName?: InputMaybe<StringOperationFilterInput>;
   fullName?: InputMaybe<StringOperationFilterInput>;
   gender?: InputMaybe<GenderFilterInput>;
-  genderId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  genderId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   idNumber?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isAdminRegistered?: InputMaybe<BooleanOperationFilterInput>;
   isImported?: InputMaybe<BooleanOperationFilterInput>;
   isSouthAfricanCitizen?: InputMaybe<BooleanOperationFilterInput>;
   language?: InputMaybe<LanguageFilterInput>;
-  languageId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  lastSeen?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  lockoutEnd?: InputMaybe<ComparableNullableOfDateTimeOffsetOperationFilterInput>;
+  languageId?: InputMaybe<UuidOperationFilterInput>;
+  lastSeen?: InputMaybe<DateTimeOperationFilterInput>;
+  lockoutEnd?: InputMaybe<DateTimeOperationFilterInput>;
   nextOfKinContactNumber?: InputMaybe<StringOperationFilterInput>;
   nextOfKinFirstName?: InputMaybe<StringOperationFilterInput>;
   nextOfKinSurname?: InputMaybe<StringOperationFilterInput>;
@@ -425,30 +427,30 @@ export type ApplicationUserFilterInput = {
   principalObjectData?: InputMaybe<PractitionerFilterInput>;
   profileImageUrl?: InputMaybe<StringOperationFilterInput>;
   race?: InputMaybe<RaceFilterInput>;
-  raceId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  raceId?: InputMaybe<UuidOperationFilterInput>;
   reasonForLeaving?: InputMaybe<StringOperationFilterInput>;
   reasonForLeavingComments?: InputMaybe<StringOperationFilterInput>;
   registerType?: InputMaybe<StringOperationFilterInput>;
-  acquisitionUrl?: InputMaybe<StringOperationFilterInput>;
-  utmSource?: InputMaybe<StringOperationFilterInput>;
-  utmMedium?: InputMaybe<StringOperationFilterInput>;
-  utmCampaign?: InputMaybe<StringOperationFilterInput>;
   resetData?: InputMaybe<BooleanOperationFilterInput>;
   shareInfoPartners?: InputMaybe<BooleanOperationFilterInput>;
   surname?: InputMaybe<StringOperationFilterInput>;
-  tenantId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  tenantId?: InputMaybe<UuidOperationFilterInput>;
   trainingCourses?: InputMaybe<ListFilterInputTypeOfUserTrainingCourseFilterInput>;
   twoFactorEnabled?: InputMaybe<BooleanOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   userLanguages?: InputMaybe<ListFilterInputTypeOfUserLanguageFilterInput>;
   userName?: InputMaybe<StringOperationFilterInput>;
   userPermissions?: InputMaybe<ListFilterInputTypeOfUserPermissionFilterInput>;
+  utmCampaign?: InputMaybe<StringOperationFilterInput>;
+  utmMedium?: InputMaybe<StringOperationFilterInput>;
+  utmSource?: InputMaybe<StringOperationFilterInput>;
   verifiedByHomeAffairs?: InputMaybe<BooleanOperationFilterInput>;
   whatsAppConsent?: InputMaybe<BooleanOperationFilterInput>;
   whatsAppNumber?: InputMaybe<StringOperationFilterInput>;
 };
 
 export type ApplicationUserInput = {
+  acquisitionUrl?: InputMaybe<Scalars['String']>;
   coachObjectData?: InputMaybe<CoachInput>;
   contactPreference?: InputMaybe<Scalars['String']>;
   dateOfBirth: Scalars['DateTime'];
@@ -496,10 +498,6 @@ export type ApplicationUserInput = {
   reasonForLeaving?: InputMaybe<Scalars['String']>;
   reasonForLeavingComments?: InputMaybe<Scalars['String']>;
   registerType?: InputMaybe<Scalars['String']>;
-  acquisitionUrl?: InputMaybe<Scalars['String']>;
-  utmSource?: InputMaybe<Scalars['String']>;
-  utmMedium?: InputMaybe<Scalars['String']>;
-  utmCampaign?: InputMaybe<Scalars['String']>;
   resetData?: InputMaybe<Scalars['Boolean']>;
   shareInfoPartners?: InputMaybe<Scalars['Boolean']>;
   surname?: InputMaybe<Scalars['String']>;
@@ -510,12 +508,16 @@ export type ApplicationUserInput = {
   userLanguages?: InputMaybe<Array<InputMaybe<UserLanguageInput>>>;
   userName?: InputMaybe<Scalars['String']>;
   userPermissions?: InputMaybe<Array<InputMaybe<UserPermissionInput>>>;
+  utmCampaign?: InputMaybe<Scalars['String']>;
+  utmMedium?: InputMaybe<Scalars['String']>;
+  utmSource?: InputMaybe<Scalars['String']>;
   verifiedByHomeAffairs: Scalars['Boolean'];
   whatsAppConsent?: InputMaybe<Scalars['Boolean']>;
   whatsAppNumber?: InputMaybe<Scalars['String']>;
 };
 
 export type ApplicationUserSortInput = {
+  acquisitionUrl?: InputMaybe<SortEnumType>;
   coachObjectData?: InputMaybe<CoachSortInput>;
   contactPreference?: InputMaybe<SortEnumType>;
   dateOfBirth?: InputMaybe<SortEnumType>;
@@ -561,10 +563,6 @@ export type ApplicationUserSortInput = {
   reasonForLeaving?: InputMaybe<SortEnumType>;
   reasonForLeavingComments?: InputMaybe<SortEnumType>;
   registerType?: InputMaybe<SortEnumType>;
-  acquisitionUrl?: InputMaybe<SortEnumType>;
-  utmSource?: InputMaybe<SortEnumType>;
-  utmMedium?: InputMaybe<SortEnumType>;
-  utmCampaign?: InputMaybe<SortEnumType>;
   resetData?: InputMaybe<SortEnumType>;
   shareInfoPartners?: InputMaybe<SortEnumType>;
   surname?: InputMaybe<SortEnumType>;
@@ -572,14 +570,22 @@ export type ApplicationUserSortInput = {
   twoFactorEnabled?: InputMaybe<SortEnumType>;
   updatedDate?: InputMaybe<SortEnumType>;
   userName?: InputMaybe<SortEnumType>;
+  utmCampaign?: InputMaybe<SortEnumType>;
+  utmMedium?: InputMaybe<SortEnumType>;
+  utmSource?: InputMaybe<SortEnumType>;
   verifiedByHomeAffairs?: InputMaybe<SortEnumType>;
   whatsAppConsent?: InputMaybe<SortEnumType>;
   whatsAppNumber?: InputMaybe<SortEnumType>;
 };
 
+/** Defines when a policy shall be executed. */
 export enum ApplyPolicy {
+  /** After the resolver was executed. */
   AfterResolver = 'AFTER_RESOLVER',
+  /** Before the resolver was executed. */
   BeforeResolver = 'BEFORE_RESOLVER',
+  /** The policy is applied in the validation step before the execution. */
+  Validation = 'VALIDATION',
 }
 
 export type AssessmentForm = {
@@ -682,20 +688,20 @@ export type Attendance = {
 
 export type AttendanceFilterInput = {
   and?: InputMaybe<Array<AttendanceFilterInput>>;
-  attendanceDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  attendanceDate?: InputMaybe<DateTimeOperationFilterInput>;
   attended?: InputMaybe<BooleanOperationFilterInput>;
   classroomProgramme?: InputMaybe<ClassProgrammeFilterInput>;
-  classroomProgrammeId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  monthOfYear?: InputMaybe<ComparableInt32OperationFilterInput>;
+  classroomProgrammeId?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  monthOfYear?: InputMaybe<IntOperationFilterInput>;
   or?: InputMaybe<Array<AttendanceFilterInput>>;
   parentRecordId?: InputMaybe<StringOperationFilterInput>;
-  tenantId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  tenantId?: InputMaybe<UuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  weekOfYear?: InputMaybe<ComparableInt32OperationFilterInput>;
-  year?: InputMaybe<ComparableInt32OperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
+  weekOfYear?: InputMaybe<IntOperationFilterInput>;
+  year?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type AuditLogType = {
@@ -725,12 +731,12 @@ export type AuditLogTypeFilterInput = {
   and?: InputMaybe<Array<AuditLogTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
   enumId?: InputMaybe<AuditLogTypeEnumOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<AuditLogTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type AuditLogTypeInput = {
@@ -899,19 +905,19 @@ export type CalendarEventFilterInput = {
   allDay?: InputMaybe<BooleanOperationFilterInput>;
   and?: InputMaybe<Array<CalendarEventFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  end?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  end?: InputMaybe<DateTimeOperationFilterInput>;
   eventType?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<CalendarEventFilterInput>>;
   participants?: InputMaybe<ListFilterInputTypeOfCalendarEventParticipantFilterInput>;
-  start?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  start?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
   visit?: InputMaybe<VisitFilterInput>;
 };
 
@@ -961,16 +967,16 @@ export type CalendarEventParticipant = {
 
 export type CalendarEventParticipantFilterInput = {
   and?: InputMaybe<Array<CalendarEventParticipantFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CalendarEventParticipantFilterInput>>;
   participantUser?: InputMaybe<ApplicationUserFilterInput>;
-  participantUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  participantUserId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type CalendarEventParticipantInput = {
@@ -1072,30 +1078,30 @@ export type CaregiverFilterInput = {
   and?: InputMaybe<Array<CaregiverFilterInput>>;
   contribution?: InputMaybe<BooleanOperationFilterInput>;
   education?: InputMaybe<EducationFilterInput>;
-  educationId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  educationId?: InputMaybe<UuidOperationFilterInput>;
   emergencyContactFirstName?: InputMaybe<StringOperationFilterInput>;
   emergencyContactPhoneNumber?: InputMaybe<StringOperationFilterInput>;
   emergencyContactSurname?: InputMaybe<StringOperationFilterInput>;
   firstName?: InputMaybe<StringOperationFilterInput>;
   fullName?: InputMaybe<StringOperationFilterInput>;
   grants?: InputMaybe<ListFilterInputTypeOfGrantFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   idNumber?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isAllowedCustody?: InputMaybe<BooleanOperationFilterInput>;
   joinReferencePanel?: InputMaybe<BooleanOperationFilterInput>;
   language?: InputMaybe<LanguageFilterInput>;
-  languageId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  languageId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<CaregiverFilterInput>>;
   phoneNumber?: InputMaybe<StringOperationFilterInput>;
   relation?: InputMaybe<RelationFilterInput>;
-  relationId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  relationId?: InputMaybe<UuidOperationFilterInput>;
   siteAddress?: InputMaybe<SiteAddressFilterInput>;
-  siteAddressId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  siteAddressId?: InputMaybe<UuidOperationFilterInput>;
   surname?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   whatsAppNumber?: InputMaybe<StringOperationFilterInput>;
 };
 
@@ -1273,15 +1279,15 @@ export type ChildFilterInput = {
   allergies?: InputMaybe<StringOperationFilterInput>;
   and?: InputMaybe<Array<ChildFilterInput>>;
   caregiver?: InputMaybe<CaregiverFilterInput>;
-  caregiverId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  caregiverId?: InputMaybe<UuidOperationFilterInput>;
   disabilities?: InputMaybe<StringOperationFilterInput>;
   documents?: InputMaybe<ListFilterInputTypeOfDocumentFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  inactiveDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  inactiveDate?: InputMaybe<DateTimeOperationFilterInput>;
   inactiveReason?: InputMaybe<StringOperationFilterInput>;
   inactivityComments?: InputMaybe<StringOperationFilterInput>;
   insertedBy?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isAddedByCaregiver?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ChildFilterInput>>;
@@ -1289,14 +1295,14 @@ export type ChildFilterInput = {
   otherLanguages?: InputMaybe<StringOperationFilterInput>;
   playgroupGroup?: InputMaybe<StringOperationFilterInput>;
   reasonForLeaving?: InputMaybe<ReasonForLeavingFilterInput>;
-  reasonForLeavingId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  startDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  reasonForLeavingId?: InputMaybe<UuidOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
   workflowStatus?: InputMaybe<WorkflowStatusFilterInput>;
-  workflowStatusId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  workflowStatusId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type ChildGroupingAttendanceReportModel = {
@@ -1374,20 +1380,20 @@ export type ChildProgressReport = {
 export type ChildProgressReportFilterInput = {
   and?: InputMaybe<Array<ChildProgressReportFilterInput>>;
   child?: InputMaybe<ChildFilterInput>;
-  childId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  childId?: InputMaybe<UuidOperationFilterInput>;
   childProgressReportPeriod?: InputMaybe<ChildProgressReportPeriodFilterInput>;
-  childProgressReportPeriodId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  dateCompleted?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  childProgressReportPeriodId?: InputMaybe<UuidOperationFilterInput>;
+  dateCompleted?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  observationsCompleteDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  observationsCompleteDate?: InputMaybe<DateTimeOperationFilterInput>;
   or?: InputMaybe<Array<ChildProgressReportFilterInput>>;
   reportContent?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type ChildProgressReportInput = {
@@ -1462,15 +1468,15 @@ export type ChildProgressReportPeriod = {
 export type ChildProgressReportPeriodFilterInput = {
   and?: InputMaybe<Array<ChildProgressReportPeriodFilterInput>>;
   classroom?: InputMaybe<ClassroomFilterInput>;
-  classroomId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  endDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  classroomId?: InputMaybe<UuidOperationFilterInput>;
+  endDate?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ChildProgressReportPeriodFilterInput>>;
-  startDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ChildProgressReportPeriodInput = {
@@ -1613,16 +1619,16 @@ export type ClassProgrammeAttendanceArgs = {
 export type ClassProgrammeFilterInput = {
   and?: InputMaybe<Array<ClassProgrammeFilterInput>>;
   classroomGroup?: InputMaybe<ClassroomGroupFilterInput>;
-  classroomGroupId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  classroomGroupId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isFullDay?: InputMaybe<BooleanOperationFilterInput>;
-  meetingDay?: InputMaybe<ComparableInt32OperationFilterInput>;
+  meetingDay?: InputMaybe<IntOperationFilterInput>;
   or?: InputMaybe<Array<ClassProgrammeFilterInput>>;
-  programmeStartDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  programmeStartDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ClassProgrammeInput = {
@@ -1697,32 +1703,32 @@ export type ClassReassignmentHistory = {
 export type ClassReassignmentHistoryFilterInput = {
   and?: InputMaybe<Array<ClassReassignmentHistoryFilterInput>>;
   assignedRole?: InputMaybe<StringOperationFilterInput>;
-  assignedRoleDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  assignedToDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  assignedRoleDate?: InputMaybe<DateTimeOperationFilterInput>;
+  assignedToDate?: InputMaybe<DateTimeOperationFilterInput>;
   hierarchyBackToUser?: InputMaybe<StringOperationFilterInput>;
   hierarchyToUser?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  loggedBy?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  loggedBy?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<ClassReassignmentHistoryFilterInput>>;
   reason?: InputMaybe<StringOperationFilterInput>;
-  reassignedBackToDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  reassignedBackToUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  reassignedBackToDate?: InputMaybe<DateTimeOperationFilterInput>;
+  reassignedBackToUserId?: InputMaybe<UuidOperationFilterInput>;
   reassignedChildrenUserIds?: InputMaybe<StringOperationFilterInput>;
   reassignedClassProgrammes?: InputMaybe<StringOperationFilterInput>;
   reassignedClassroomGroups?: InputMaybe<StringOperationFilterInput>;
   reassignedClassrooms?: InputMaybe<StringOperationFilterInput>;
   reassignedLearners?: InputMaybe<StringOperationFilterInput>;
   reassignedRoleBack?: InputMaybe<StringOperationFilterInput>;
-  reassignedRoleBackDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  reassignedToDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  reassignedToUser?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  reassignedRoleBackDate?: InputMaybe<DateTimeOperationFilterInput>;
+  reassignedToDate?: InputMaybe<DateTimeOperationFilterInput>;
+  reassignedToUser?: InputMaybe<UuidOperationFilterInput>;
   roleAssignedToUser?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type ClassReassignmentHistoryInput = {
@@ -1836,8 +1842,8 @@ export type ClassroomFilterInput = {
   childProgressReportPeriods?: InputMaybe<ListFilterInputTypeOfChildProgressReportPeriodFilterInput>;
   classroomGroups?: InputMaybe<ListFilterInputTypeOfClassroomGroupFilterInput>;
   classroomImageUrl?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isDummySchool?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
@@ -1845,11 +1851,11 @@ export type ClassroomFilterInput = {
   preschoolCode?: InputMaybe<StringOperationFilterInput>;
   programmes?: InputMaybe<ListFilterInputTypeOfProgrammeFilterInput>;
   siteAddress?: InputMaybe<SiteAddressFilterInput>;
-  siteAddressId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  siteAddressId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type ClassroomGroup = {
@@ -1871,7 +1877,7 @@ export type ClassroomGroup = {
 
 export type ClassroomGroupChildAttendanceReportModel = {
   __typename?: 'ClassroomGroupChildAttendanceReportModel';
-  attendance?: Maybe<Array<KeyValuePairOfInt32AndNullableOfInt32>>;
+  attendance?: Maybe<Array<KeyValuePairOfInt32AndNullableInt32>>;
   attendancePercentage: Scalars['Int'];
   childFullName?: Maybe<Scalars['String']>;
   childIdNumber?: Maybe<Scalars['String']>;
@@ -1888,7 +1894,7 @@ export type ClassroomGroupChildAttendanceReportOverviewModel = {
   classroomAttendanceReport?: Maybe<
     Array<Maybe<ClassroomGroupChildAttendanceReportModel>>
   >;
-  totalAttendance?: Maybe<Array<KeyValuePairOfInt32AndNullableOfInt32>>;
+  totalAttendance?: Maybe<Array<KeyValuePairOfInt32AndNullableInt32>>;
   totalAttendanceStatsReport?: Maybe<TotalAttendanceStatsReport>;
 };
 
@@ -1896,18 +1902,18 @@ export type ClassroomGroupFilterInput = {
   and?: InputMaybe<Array<ClassroomGroupFilterInput>>;
   classProgrammes?: InputMaybe<ListFilterInputTypeOfClassProgrammeFilterInput>;
   classroom?: InputMaybe<ClassroomFilterInput>;
-  classroomId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  classroomId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   learners?: InputMaybe<ListFilterInputTypeOfLearnerFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<ClassroomGroupFilterInput>>;
   programmeType?: InputMaybe<ProgrammeTypeFilterInput>;
-  programmeTypeId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  programmeTypeId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type ClassroomGroupInput = {
@@ -2073,18 +2079,18 @@ export type CoachContactFilterInput = {
   actionItemType?: InputMaybe<ActionItemTypeOperationFilterInput>;
   and?: InputMaybe<Array<CoachContactFilterInput>>;
   coach?: InputMaybe<CoachFilterInput>;
-  coachId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  contactedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  coachId?: InputMaybe<UuidOperationFilterInput>;
+  contactedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CoachContactFilterInput>>;
-  period?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  period?: InputMaybe<DateTimeOperationFilterInput>;
   practitioner?: InputMaybe<PractitionerFilterInput>;
-  practitionerId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  practitionerId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type CoachContactInput = {
@@ -2135,15 +2141,15 @@ export type CoachFeedbackFilterInput = {
   and?: InputMaybe<Array<CoachFeedbackFilterInput>>;
   coachFeedbackTypes?: InputMaybe<ListFilterInputTypeOfCoachFeedbackTypeFilterInput>;
   feedbackDetails?: InputMaybe<StringOperationFilterInput>;
-  fromUserId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  fromUserId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CoachFeedbackFilterInput>>;
-  supportRatingId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  toUserId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  supportRatingId?: InputMaybe<UuidOperationFilterInput>;
+  toUserId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type CoachFeedbackInput = {
@@ -2191,15 +2197,15 @@ export type CoachFeedbackType = {
 
 export type CoachFeedbackTypeFilterInput = {
   and?: InputMaybe<Array<CoachFeedbackTypeFilterInput>>;
-  coachFeedbackId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  coachFeedbackId?: InputMaybe<UuidOperationFilterInput>;
   feedbackType?: InputMaybe<FeedbackTypeFilterInput>;
-  feedbackTypeId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  feedbackTypeId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CoachFeedbackTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type CoachFeedbackTypeInput = {
@@ -2227,8 +2233,8 @@ export type CoachFilterInput = {
   and?: InputMaybe<Array<CoachFilterInput>>;
   areaOfOperation?: InputMaybe<StringOperationFilterInput>;
   clickedCommunityTab?: InputMaybe<BooleanOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isRegistered?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CoachFilterInput>>;
@@ -2237,12 +2243,12 @@ export type CoachFilterInput = {
   shareInfo?: InputMaybe<BooleanOperationFilterInput>;
   signingSignature?: InputMaybe<StringOperationFilterInput>;
   siteAddress?: InputMaybe<SiteAddressFilterInput>;
-  siteAddressId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  startDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  siteAddressId?: InputMaybe<UuidOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type CoachInput = {
@@ -2387,17 +2393,17 @@ export type CommunityProfileConnection = {
 
 export type CommunityProfileConnectionFilterInput = {
   and?: InputMaybe<Array<CommunityProfileConnectionFilterInput>>;
-  fromCommunityProfileId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  fromCommunityProfileId?: InputMaybe<UuidOperationFilterInput>;
   fromProfile?: InputMaybe<CommunityProfileFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   inviteAccepted?: InputMaybe<BooleanOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CommunityProfileConnectionFilterInput>>;
-  toCommunityProfileId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  toCommunityProfileId?: InputMaybe<UuidOperationFilterInput>;
   toProfile?: InputMaybe<CommunityProfileFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type CommunityProfileConnectionInput = {
@@ -2429,13 +2435,13 @@ export type CommunityProfileFilterInput = {
   aboutShort?: InputMaybe<StringOperationFilterInput>;
   and?: InputMaybe<Array<CommunityProfileFilterInput>>;
   clickedECDHeros?: InputMaybe<BooleanOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CommunityProfileFilterInput>>;
   profileSkills?: InputMaybe<ListFilterInputTypeOfCommunityProfileSkillFilterInput>;
   province?: InputMaybe<ProvinceFilterInput>;
-  provinceId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  provinceId?: InputMaybe<UuidOperationFilterInput>;
   shareContactInfo?: InputMaybe<BooleanOperationFilterInput>;
   shareEmail?: InputMaybe<BooleanOperationFilterInput>;
   sharePhoneNumber?: InputMaybe<BooleanOperationFilterInput>;
@@ -2443,9 +2449,9 @@ export type CommunityProfileFilterInput = {
   shareProvince?: InputMaybe<BooleanOperationFilterInput>;
   shareRole?: InputMaybe<BooleanOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type CommunityProfileInput = {
@@ -2526,16 +2532,16 @@ export type CommunityProfileSkill = {
 
 export type CommunityProfileSkillFilterInput = {
   and?: InputMaybe<Array<CommunityProfileSkillFilterInput>>;
-  communityProfileId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  communityProfileId?: InputMaybe<UuidOperationFilterInput>;
   communitySkill?: InputMaybe<CommunitySkillFilterInput>;
-  communitySkillId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  communitySkillId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<CommunityProfileSkillFilterInput>>;
   profile?: InputMaybe<CommunityProfileFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type CommunityProfileSkillInput = {
@@ -2607,15 +2613,15 @@ export type CommunitySkill = {
 export type CommunitySkillFilterInput = {
   and?: InputMaybe<Array<CommunitySkillFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   imageName?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<CommunitySkillFilterInput>>;
-  ordering?: InputMaybe<ComparableInt32OperationFilterInput>;
+  ordering?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type CommunitySkillInput = {
@@ -2660,156 +2666,6 @@ export type CommunityUserModel = {
   roleName?: Maybe<Scalars['String']>;
   userName?: Maybe<Scalars['String']>;
   whatsAppNumber?: Maybe<Scalars['String']>;
-};
-
-export type ComparableDateTimeOperationFilterInput = {
-  eq?: InputMaybe<Scalars['DateTime']>;
-  gt?: InputMaybe<Scalars['DateTime']>;
-  gte?: InputMaybe<Scalars['DateTime']>;
-  in?: InputMaybe<Array<Scalars['DateTime']>>;
-  lt?: InputMaybe<Scalars['DateTime']>;
-  lte?: InputMaybe<Scalars['DateTime']>;
-  neq?: InputMaybe<Scalars['DateTime']>;
-  ngt?: InputMaybe<Scalars['DateTime']>;
-  ngte?: InputMaybe<Scalars['DateTime']>;
-  nin?: InputMaybe<Array<Scalars['DateTime']>>;
-  nlt?: InputMaybe<Scalars['DateTime']>;
-  nlte?: InputMaybe<Scalars['DateTime']>;
-};
-
-export type ComparableDecimalOperationFilterInput = {
-  eq?: InputMaybe<Scalars['Decimal']>;
-  gt?: InputMaybe<Scalars['Decimal']>;
-  gte?: InputMaybe<Scalars['Decimal']>;
-  in?: InputMaybe<Array<Scalars['Decimal']>>;
-  lt?: InputMaybe<Scalars['Decimal']>;
-  lte?: InputMaybe<Scalars['Decimal']>;
-  neq?: InputMaybe<Scalars['Decimal']>;
-  ngt?: InputMaybe<Scalars['Decimal']>;
-  ngte?: InputMaybe<Scalars['Decimal']>;
-  nin?: InputMaybe<Array<Scalars['Decimal']>>;
-  nlt?: InputMaybe<Scalars['Decimal']>;
-  nlte?: InputMaybe<Scalars['Decimal']>;
-};
-
-export type ComparableDoubleOperationFilterInput = {
-  eq?: InputMaybe<Scalars['Float']>;
-  gt?: InputMaybe<Scalars['Float']>;
-  gte?: InputMaybe<Scalars['Float']>;
-  in?: InputMaybe<Array<Scalars['Float']>>;
-  lt?: InputMaybe<Scalars['Float']>;
-  lte?: InputMaybe<Scalars['Float']>;
-  neq?: InputMaybe<Scalars['Float']>;
-  ngt?: InputMaybe<Scalars['Float']>;
-  ngte?: InputMaybe<Scalars['Float']>;
-  nin?: InputMaybe<Array<Scalars['Float']>>;
-  nlt?: InputMaybe<Scalars['Float']>;
-  nlte?: InputMaybe<Scalars['Float']>;
-};
-
-export type ComparableGuidOperationFilterInput = {
-  eq?: InputMaybe<Scalars['UUID']>;
-  gt?: InputMaybe<Scalars['UUID']>;
-  gte?: InputMaybe<Scalars['UUID']>;
-  in?: InputMaybe<Array<Scalars['UUID']>>;
-  lt?: InputMaybe<Scalars['UUID']>;
-  lte?: InputMaybe<Scalars['UUID']>;
-  neq?: InputMaybe<Scalars['UUID']>;
-  ngt?: InputMaybe<Scalars['UUID']>;
-  ngte?: InputMaybe<Scalars['UUID']>;
-  nin?: InputMaybe<Array<Scalars['UUID']>>;
-  nlt?: InputMaybe<Scalars['UUID']>;
-  nlte?: InputMaybe<Scalars['UUID']>;
-};
-
-export type ComparableInt32OperationFilterInput = {
-  eq?: InputMaybe<Scalars['Int']>;
-  gt?: InputMaybe<Scalars['Int']>;
-  gte?: InputMaybe<Scalars['Int']>;
-  in?: InputMaybe<Array<Scalars['Int']>>;
-  lt?: InputMaybe<Scalars['Int']>;
-  lte?: InputMaybe<Scalars['Int']>;
-  neq?: InputMaybe<Scalars['Int']>;
-  ngt?: InputMaybe<Scalars['Int']>;
-  ngte?: InputMaybe<Scalars['Int']>;
-  nin?: InputMaybe<Array<Scalars['Int']>>;
-  nlt?: InputMaybe<Scalars['Int']>;
-  nlte?: InputMaybe<Scalars['Int']>;
-};
-
-export type ComparableNullableOfDateTimeOffsetOperationFilterInput = {
-  eq?: InputMaybe<Scalars['DateTime']>;
-  gt?: InputMaybe<Scalars['DateTime']>;
-  gte?: InputMaybe<Scalars['DateTime']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
-  lt?: InputMaybe<Scalars['DateTime']>;
-  lte?: InputMaybe<Scalars['DateTime']>;
-  neq?: InputMaybe<Scalars['DateTime']>;
-  ngt?: InputMaybe<Scalars['DateTime']>;
-  ngte?: InputMaybe<Scalars['DateTime']>;
-  nin?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
-  nlt?: InputMaybe<Scalars['DateTime']>;
-  nlte?: InputMaybe<Scalars['DateTime']>;
-};
-
-export type ComparableNullableOfDateTimeOperationFilterInput = {
-  eq?: InputMaybe<Scalars['DateTime']>;
-  gt?: InputMaybe<Scalars['DateTime']>;
-  gte?: InputMaybe<Scalars['DateTime']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
-  lt?: InputMaybe<Scalars['DateTime']>;
-  lte?: InputMaybe<Scalars['DateTime']>;
-  neq?: InputMaybe<Scalars['DateTime']>;
-  ngt?: InputMaybe<Scalars['DateTime']>;
-  ngte?: InputMaybe<Scalars['DateTime']>;
-  nin?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
-  nlt?: InputMaybe<Scalars['DateTime']>;
-  nlte?: InputMaybe<Scalars['DateTime']>;
-};
-
-export type ComparableNullableOfDecimalOperationFilterInput = {
-  eq?: InputMaybe<Scalars['Decimal']>;
-  gt?: InputMaybe<Scalars['Decimal']>;
-  gte?: InputMaybe<Scalars['Decimal']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['Decimal']>>>;
-  lt?: InputMaybe<Scalars['Decimal']>;
-  lte?: InputMaybe<Scalars['Decimal']>;
-  neq?: InputMaybe<Scalars['Decimal']>;
-  ngt?: InputMaybe<Scalars['Decimal']>;
-  ngte?: InputMaybe<Scalars['Decimal']>;
-  nin?: InputMaybe<Array<InputMaybe<Scalars['Decimal']>>>;
-  nlt?: InputMaybe<Scalars['Decimal']>;
-  nlte?: InputMaybe<Scalars['Decimal']>;
-};
-
-export type ComparableNullableOfGuidOperationFilterInput = {
-  eq?: InputMaybe<Scalars['UUID']>;
-  gt?: InputMaybe<Scalars['UUID']>;
-  gte?: InputMaybe<Scalars['UUID']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['UUID']>>>;
-  lt?: InputMaybe<Scalars['UUID']>;
-  lte?: InputMaybe<Scalars['UUID']>;
-  neq?: InputMaybe<Scalars['UUID']>;
-  ngt?: InputMaybe<Scalars['UUID']>;
-  ngte?: InputMaybe<Scalars['UUID']>;
-  nin?: InputMaybe<Array<InputMaybe<Scalars['UUID']>>>;
-  nlt?: InputMaybe<Scalars['UUID']>;
-  nlte?: InputMaybe<Scalars['UUID']>;
-};
-
-export type ComparableNullableOfInt32OperationFilterInput = {
-  eq?: InputMaybe<Scalars['Int']>;
-  gt?: InputMaybe<Scalars['Int']>;
-  gte?: InputMaybe<Scalars['Int']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
-  lt?: InputMaybe<Scalars['Int']>;
-  lte?: InputMaybe<Scalars['Int']>;
-  neq?: InputMaybe<Scalars['Int']>;
-  ngt?: InputMaybe<Scalars['Int']>;
-  ngte?: InputMaybe<Scalars['Int']>;
-  nin?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
-  nlt?: InputMaybe<Scalars['Int']>;
-  nlte?: InputMaybe<Scalars['Int']>;
 };
 
 export type Connect = {
@@ -3021,22 +2877,22 @@ export type DailyProgramme = {
 
 export type DailyProgrammeFilterInput = {
   and?: InputMaybe<Array<DailyProgrammeFilterInput>>;
-  dateCompleted?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  day?: InputMaybe<ComparableInt32OperationFilterInput>;
-  dayDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  dateCompleted?: InputMaybe<DateTimeOperationFilterInput>;
+  day?: InputMaybe<IntOperationFilterInput>;
+  dayDate?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  largeGroupActivityId?: InputMaybe<ComparableInt32OperationFilterInput>;
+  largeGroupActivityId?: InputMaybe<IntOperationFilterInput>;
   messageBoardText?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<DailyProgrammeFilterInput>>;
   programme?: InputMaybe<ProgrammeFilterInput>;
-  programmeId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  smallGroupActivityId?: InputMaybe<ComparableInt32OperationFilterInput>;
-  storyActivityId?: InputMaybe<ComparableInt32OperationFilterInput>;
-  storyBookId?: InputMaybe<ComparableInt32OperationFilterInput>;
+  programmeId?: InputMaybe<UuidOperationFilterInput>;
+  smallGroupActivityId?: InputMaybe<IntOperationFilterInput>;
+  storyActivityId?: InputMaybe<IntOperationFilterInput>;
+  storyBookId?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type DailyProgrammeInput = {
@@ -3091,6 +2947,36 @@ export type DangerSignTranslation = {
   translation?: Maybe<Scalars['String']>;
 };
 
+export type DateTimeOperationFilterInput = {
+  eq?: InputMaybe<Scalars['DateTime']>;
+  gt?: InputMaybe<Scalars['DateTime']>;
+  gte?: InputMaybe<Scalars['DateTime']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  lt?: InputMaybe<Scalars['DateTime']>;
+  lte?: InputMaybe<Scalars['DateTime']>;
+  neq?: InputMaybe<Scalars['DateTime']>;
+  ngt?: InputMaybe<Scalars['DateTime']>;
+  ngte?: InputMaybe<Scalars['DateTime']>;
+  nin?: InputMaybe<Array<InputMaybe<Scalars['DateTime']>>>;
+  nlt?: InputMaybe<Scalars['DateTime']>;
+  nlte?: InputMaybe<Scalars['DateTime']>;
+};
+
+export type DecimalOperationFilterInput = {
+  eq?: InputMaybe<Scalars['Decimal']>;
+  gt?: InputMaybe<Scalars['Decimal']>;
+  gte?: InputMaybe<Scalars['Decimal']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['Decimal']>>>;
+  lt?: InputMaybe<Scalars['Decimal']>;
+  lte?: InputMaybe<Scalars['Decimal']>;
+  neq?: InputMaybe<Scalars['Decimal']>;
+  ngt?: InputMaybe<Scalars['Decimal']>;
+  ngte?: InputMaybe<Scalars['Decimal']>;
+  nin?: InputMaybe<Array<InputMaybe<Scalars['Decimal']>>>;
+  nlt?: InputMaybe<Scalars['Decimal']>;
+  nlte?: InputMaybe<Scalars['Decimal']>;
+};
+
 export type Document = {
   __typename?: 'Document';
   clientName?: Maybe<Scalars['String']>;
@@ -3120,22 +3006,22 @@ export type DocumentFilterInput = {
   clientStatus?: InputMaybe<StringOperationFilterInput>;
   createdByName?: InputMaybe<StringOperationFilterInput>;
   createdUser?: InputMaybe<ApplicationUserFilterInput>;
-  createdUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  createdUserId?: InputMaybe<UuidOperationFilterInput>;
   documentType?: InputMaybe<DocumentTypeFilterInput>;
-  documentTypeId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  documentTypeId?: InputMaybe<UuidOperationFilterInput>;
   hierarchy?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<DocumentFilterInput>>;
   reference?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
   workflowStatus?: InputMaybe<WorkflowStatusFilterInput>;
-  workflowStatusId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  workflowStatusId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type DocumentInput = {
@@ -3202,13 +3088,13 @@ export type DocumentTypeFilterInput = {
   and?: InputMaybe<Array<DocumentTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
   enumId?: InputMaybe<FileTypeEnumOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<DocumentTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type DocumentTypeInput = {
@@ -3264,20 +3150,20 @@ export type EcdRegistrationFilterInput = {
   hasGoldCertificate?: InputMaybe<BooleanOperationFilterInput>;
   hasSilverCertificate?: InputMaybe<BooleanOperationFilterInput>;
   history?: InputMaybe<ListFilterInputTypeOfEcdRegistrationHistoryFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   initialCertificates?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<EcdRegistrationFilterInput>>;
   practitioner?: InputMaybe<PractitionerFilterInput>;
-  practitionerId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  practitionerId?: InputMaybe<UuidOperationFilterInput>;
   problemDescription?: InputMaybe<StringOperationFilterInput>;
   registrationType?: InputMaybe<NullableOfNonSubsidyRegistrationTypeOperationFilterInput>;
   subsidy?: InputMaybe<SubsidyStatusOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type EcdRegistrationHistory = {
@@ -3299,16 +3185,16 @@ export type EcdRegistrationHistoryFilterInput = {
   and?: InputMaybe<Array<EcdRegistrationHistoryFilterInput>>;
   changeReason?: InputMaybe<StringOperationFilterInput>;
   ecdRegistration?: InputMaybe<EcdRegistrationFilterInput>;
-  ecdRegistrationId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  ecdRegistrationId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<EcdRegistrationHistoryFilterInput>>;
   propertyName?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type EcdRegistrationHistoryInput = {
@@ -3419,12 +3305,12 @@ export type Education = {
 export type EducationFilterInput = {
   and?: InputMaybe<Array<EducationFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<EducationFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type EducationInput = {
@@ -3477,14 +3363,14 @@ export type FeedbackType = {
 
 export type FeedbackTypeFilterInput = {
   and?: InputMaybe<Array<FeedbackTypeFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<FeedbackTypeFilterInput>>;
-  ordering?: InputMaybe<ComparableInt32OperationFilterInput>;
+  ordering?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type FeedbackTypeInput = {
@@ -3586,6 +3472,21 @@ export type FilterByFieldInput = {
   fieldName?: InputMaybe<Scalars['String']>;
   filterType?: InputMaybe<InputFilterComparer>;
   value?: InputMaybe<Scalars['String']>;
+};
+
+export type FloatOperationFilterInput = {
+  eq?: InputMaybe<Scalars['Float']>;
+  gt?: InputMaybe<Scalars['Float']>;
+  gte?: InputMaybe<Scalars['Float']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['Float']>>>;
+  lt?: InputMaybe<Scalars['Float']>;
+  lte?: InputMaybe<Scalars['Float']>;
+  neq?: InputMaybe<Scalars['Float']>;
+  ngt?: InputMaybe<Scalars['Float']>;
+  ngte?: InputMaybe<Scalars['Float']>;
+  nin?: InputMaybe<Array<InputMaybe<Scalars['Float']>>>;
+  nlt?: InputMaybe<Scalars['Float']>;
+  nlte?: InputMaybe<Scalars['Float']>;
 };
 
 export type FollowUpVisitModelInput = {
@@ -3705,12 +3606,12 @@ export type Gender = {
 export type GenderFilterInput = {
   and?: InputMaybe<Array<GenderFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<GenderFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type GenderInput = {
@@ -3742,12 +3643,12 @@ export type Grant = {
 export type GrantFilterInput = {
   and?: InputMaybe<Array<GrantFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<GrantFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type GrantInput = {
@@ -3825,15 +3726,15 @@ export type HierarchyEntity = {
 
 export type HierarchyEntityFilterInput = {
   and?: InputMaybe<Array<HierarchyEntityFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<HierarchyEntityFilterInput>>;
-  parentId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  parentId?: InputMaybe<UuidOperationFilterInput>;
   systemType?: InputMaybe<StringOperationFilterInput>;
   type?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type HierarchyEntityInput = {
@@ -3938,7 +3839,7 @@ export type IncomeStatementModel = {
 };
 
 export type IncomeStatementModelInput = {
-  contactedByCoach: Scalars['Boolean'];
+  contactedByCoach?: Scalars['Boolean'];
   downloaded: Scalars['Boolean'];
   expenseItems?: InputMaybe<Array<InputMaybe<ExpenseItemModelInput>>>;
   id: Scalars['UUID'];
@@ -4024,6 +3925,21 @@ export type InputValidationError = {
   row: Scalars['Int'];
 };
 
+export type IntOperationFilterInput = {
+  eq?: InputMaybe<Scalars['Int']>;
+  gt?: InputMaybe<Scalars['Int']>;
+  gte?: InputMaybe<Scalars['Int']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
+  lt?: InputMaybe<Scalars['Int']>;
+  lte?: InputMaybe<Scalars['Int']>;
+  neq?: InputMaybe<Scalars['Int']>;
+  ngt?: InputMaybe<Scalars['Int']>;
+  ngte?: InputMaybe<Scalars['Int']>;
+  nin?: InputMaybe<Array<InputMaybe<Scalars['Int']>>>;
+  nlt?: InputMaybe<Scalars['Int']>;
+  nlte?: InputMaybe<Scalars['Int']>;
+};
+
 export type Invite = {
   __typename?: 'Invite';
   acceptedDate?: Maybe<Scalars['DateTime']>;
@@ -4044,23 +3960,23 @@ export type Invite = {
 };
 
 export type InviteFilterInput = {
-  acceptedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  acceptedDate?: InputMaybe<DateTimeOperationFilterInput>;
   and?: InputMaybe<Array<InviteFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isAccepted?: InputMaybe<BooleanOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<InviteFilterInput>>;
   practitioner?: InputMaybe<PractitionerFilterInput>;
-  practitionerId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  practitionerId?: InputMaybe<UuidOperationFilterInput>;
   principal?: InputMaybe<PractitionerFilterInput>;
-  principalId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  rejectedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  principalId?: InputMaybe<UuidOperationFilterInput>;
+  rejectedDate?: InputMaybe<DateTimeOperationFilterInput>;
   status?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type InviteInput = {
@@ -4110,8 +4026,8 @@ export type JourneyTimeline = {
   visitId?: Maybe<Scalars['UUID']>;
 };
 
-export type KeyValuePairOfInt32AndNullableOfInt32 = {
-  __typename?: 'KeyValuePairOfInt32AndNullableOfInt32';
+export type KeyValuePairOfInt32AndNullableInt32 = {
+  __typename?: 'KeyValuePairOfInt32AndNullableInt32';
   key: Scalars['Int'];
   value?: Maybe<Scalars['Int']>;
 };
@@ -4130,13 +4046,13 @@ export type Language = {
 export type LanguageFilterInput = {
   and?: InputMaybe<Array<LanguageFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   locale?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<LanguageFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type LanguageInput = {
@@ -4178,20 +4094,20 @@ export type Learner = {
 export type LearnerFilterInput = {
   and?: InputMaybe<Array<LearnerFilterInput>>;
   classroomGroup?: InputMaybe<ClassroomGroupFilterInput>;
-  classroomGroupId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  classroomGroupId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<LearnerFilterInput>>;
   otherAttendanceReason?: InputMaybe<StringOperationFilterInput>;
   programmeAttendanceReason?: InputMaybe<ProgrammeAttendanceReasonFilterInput>;
-  programmeAttendanceReasonId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  startedAttendance?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  stoppedAttendance?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  programmeAttendanceReasonId?: InputMaybe<UuidOperationFilterInput>;
+  startedAttendance?: InputMaybe<DateTimeOperationFilterInput>;
+  stoppedAttendance?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type LearnerInput = {
@@ -4415,14 +4331,14 @@ export type MeetingType = {
 export type MeetingTypeFilterInput = {
   and?: InputMaybe<Array<MeetingTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   normalizedName?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<MeetingTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type MeetingTypeInput = {
@@ -4482,30 +4398,30 @@ export type MessageLogFilterInput = {
   cTA?: InputMaybe<StringOperationFilterInput>;
   cTAText?: InputMaybe<StringOperationFilterInput>;
   from?: InputMaybe<StringOperationFilterInput>;
-  fromUserId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  groupingId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  fromUserId?: InputMaybe<UuidOperationFilterInput>;
+  groupingId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   message?: InputMaybe<StringOperationFilterInput>;
-  messageDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  messageEndDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  messageDate?: InputMaybe<DateTimeOperationFilterInput>;
+  messageEndDate?: InputMaybe<DateTimeOperationFilterInput>;
   messageLogRelatedTos?: InputMaybe<ListFilterInputTypeOfMessageLogRelatedToFilterInput>;
   messageProtocol?: InputMaybe<StringOperationFilterInput>;
   messageTemplate?: InputMaybe<MessageTemplateFilterInput>;
   messageTemplateType?: InputMaybe<StringOperationFilterInput>;
-  notificationResult?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  notificationResult?: InputMaybe<IntOperationFilterInput>;
   notificationResultProviderCode?: InputMaybe<StringOperationFilterInput>;
   notificationResultProviderMessage?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<MessageLogFilterInput>>;
-  readDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  sentByUserId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  readDate?: InputMaybe<DateTimeOperationFilterInput>;
+  sentByUserId?: InputMaybe<UuidOperationFilterInput>;
   status?: InputMaybe<StringOperationFilterInput>;
   subject?: InputMaybe<StringOperationFilterInput>;
   to?: InputMaybe<StringOperationFilterInput>;
   toGroups?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type MessageLogInput = {
@@ -4583,9 +4499,9 @@ export type MessageLogRelatedTo = {
 export type MessageLogRelatedToFilterInput = {
   and?: InputMaybe<Array<MessageLogRelatedToFilterInput>>;
   entityType?: InputMaybe<StringOperationFilterInput>;
-  messageLogId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  messageLogId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<MessageLogRelatedToFilterInput>>;
-  relatedEntityId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  relatedEntityId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type MessageLogRelatedToInput = {
@@ -4646,18 +4562,18 @@ export type MessageTemplateFilterInput = {
   and?: InputMaybe<Array<MessageTemplateFilterInput>>;
   cTA?: InputMaybe<StringOperationFilterInput>;
   cTAText?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   message?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<MessageTemplateFilterInput>>;
-  ordering?: InputMaybe<ComparableInt32OperationFilterInput>;
+  ordering?: InputMaybe<IntOperationFilterInput>;
   protocol?: InputMaybe<StringOperationFilterInput>;
   subject?: InputMaybe<StringOperationFilterInput>;
   templateType?: InputMaybe<StringOperationFilterInput>;
-  typeCode?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  typeCode?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type MessageTemplateInput = {
@@ -4811,6 +4727,7 @@ export type Mutation = {
   addCoachVisitData: Scalars['Boolean'];
   addCoachVisitInviteForPractitioner?: Maybe<Visit>;
   addFollowUpVisitForPractitioner?: Maybe<Visit>;
+  addHoliday?: Maybe<Holiday>;
   addPermissionsToNavigation: Scalars['Boolean'];
   addPermissionsToRole: Scalars['Boolean'];
   addPractitionerToCoach?: Maybe<Practitioner>;
@@ -4950,6 +4867,7 @@ export type Mutation = {
   createTopic?: Maybe<Scalars['String']>;
   createUserCertificate?: Maybe<UserCertificate>;
   createUserConsent?: Maybe<UserConsent>;
+  createUserFlag?: Maybe<UserFlag>;
   createUserGrant?: Maybe<UserGrant>;
   createUserHelp?: Maybe<UserHelp>;
   createUserHierarchyEntity?: Maybe<UserHierarchyEntity>;
@@ -5010,6 +4928,7 @@ export type Mutation = {
   deleteGrant?: Maybe<Scalars['Boolean']>;
   deleteHealthPromotion?: Maybe<Scalars['Boolean']>;
   deleteHierarchyEntity?: Maybe<Scalars['Boolean']>;
+  deleteHoliday: Scalars['Boolean'];
   deleteIncomeStatements?: Maybe<Scalars['Boolean']>;
   deleteInfographics?: Maybe<Scalars['Boolean']>;
   deleteInvite?: Maybe<Scalars['Boolean']>;
@@ -5080,6 +4999,7 @@ export type Mutation = {
   deleteUser: Scalars['Boolean'];
   deleteUserCertificate?: Maybe<Scalars['Boolean']>;
   deleteUserConsent?: Maybe<Scalars['Boolean']>;
+  deleteUserFlag?: Maybe<Scalars['Boolean']>;
   deleteUserGrant?: Maybe<Scalars['Boolean']>;
   deleteUserHelp?: Maybe<Scalars['Boolean']>;
   deleteUserHierarchyEntity?: Maybe<Scalars['Boolean']>;
@@ -5132,6 +5052,7 @@ export type Mutation = {
   sendPractitionerInviteToApplication: Scalars['Boolean'];
   sendPractitionerInviteToPreSchool?: Maybe<Scalars['String']>;
   sendPrincipalInviteToApplication?: Maybe<Scalars['String']>;
+  setUserFlag: Scalars['Boolean'];
   submitJourneyAssessmentFormData?: Maybe<AssessmentReport>;
   switchPrincipal: Scalars['Boolean'];
   trackAttendance: Scalars['Boolean'];
@@ -5273,6 +5194,7 @@ export type Mutation = {
   updateUserCertificate?: Maybe<UserCertificate>;
   updateUserConsent?: Maybe<UserConsent>;
   updateUserContactStatusForStatement?: Maybe<StatementsIncomeStatement>;
+  updateUserFlag?: Maybe<UserFlag>;
   updateUserGrant?: Maybe<UserGrant>;
   updateUserHelp?: Maybe<UserHelp>;
   updateUserHierarchyEntity?: Maybe<UserHierarchyEntity>;
@@ -5326,6 +5248,11 @@ export type MutationAddCoachVisitInviteForPractitionerArgs = {
 
 export type MutationAddFollowUpVisitForPractitionerArgs = {
   input?: InputMaybe<FollowUpVisitModelInput>;
+};
+
+export type MutationAddHolidayArgs = {
+  day: Scalars['DateTime'];
+  locale?: InputMaybe<Scalars['String']>;
 };
 
 export type MutationAddPermissionsToNavigationArgs = {
@@ -5983,6 +5910,10 @@ export type MutationCreateUserConsentArgs = {
   input?: InputMaybe<UserConsentInput>;
 };
 
+export type MutationCreateUserFlagArgs = {
+  input?: InputMaybe<UserFlagInput>;
+};
+
 export type MutationCreateUserGrantArgs = {
   input?: InputMaybe<UserGrantInput>;
 };
@@ -6251,6 +6182,10 @@ export type MutationDeleteHealthPromotionArgs = {
 
 export type MutationDeleteHierarchyEntityArgs = {
   id?: InputMaybe<Scalars['UUID']>;
+};
+
+export type MutationDeleteHolidayArgs = {
+  id: Scalars['UUID'];
 };
 
 export type MutationDeleteIncomeStatementsArgs = {
@@ -6570,6 +6505,10 @@ export type MutationDeleteUserConsentArgs = {
   id?: InputMaybe<Scalars['UUID']>;
 };
 
+export type MutationDeleteUserFlagArgs = {
+  id?: InputMaybe<Scalars['UUID']>;
+};
+
 export type MutationDeleteUserGrantArgs = {
   id?: InputMaybe<Scalars['UUID']>;
 };
@@ -6814,6 +6753,11 @@ export type MutationSendPractitionerInviteToPreSchoolArgs = {
 export type MutationSendPrincipalInviteToApplicationArgs = {
   practitionerUserId: Scalars['UUID'];
   principalPhoneNumber?: InputMaybe<Scalars['String']>;
+};
+
+export type MutationSetUserFlagArgs = {
+  key?: InputMaybe<Scalars['String']>;
+  value?: InputMaybe<Scalars['String']>;
 };
 
 export type MutationSubmitJourneyAssessmentFormDataArgs = {
@@ -7578,6 +7522,11 @@ export type MutationUpdateUserContactStatusForStatementArgs = {
   statementId: Scalars['UUID'];
 };
 
+export type MutationUpdateUserFlagArgs = {
+  id?: InputMaybe<Scalars['UUID']>;
+  input?: InputMaybe<UserFlagInput>;
+};
+
 export type MutationUpdateUserGrantArgs = {
   id?: InputMaybe<Scalars['UUID']>;
   input?: InputMaybe<UserGrantInput>;
@@ -7678,15 +7627,15 @@ export type NavigationFilterInput = {
   and?: InputMaybe<Array<NavigationFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
   icon?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<NavigationFilterInput>>;
   route?: InputMaybe<StringOperationFilterInput>;
-  sequence?: InputMaybe<ComparableInt32OperationFilterInput>;
+  sequence?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type NavigationInput = {
@@ -7740,18 +7689,18 @@ export type Note = {
 export type NoteFilterInput = {
   and?: InputMaybe<Array<NoteFilterInput>>;
   bodyText?: InputMaybe<StringOperationFilterInput>;
-  createdUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  createdUserId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   noteType?: InputMaybe<NoteTypeFilterInput>;
-  noteTypeId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  noteTypeId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<NoteFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type NoteInput = {
@@ -7812,14 +7761,14 @@ export type NoteTypeFilterInput = {
   and?: InputMaybe<Array<NoteTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
   enumId?: InputMaybe<NoteTypeEnumOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   normalizedName?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<NoteTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type NoteTypeInput = {
@@ -7941,20 +7890,20 @@ export type PqaRating = {
 
 export type PqaRatingFilterInput = {
   and?: InputMaybe<Array<PqaRatingFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  linkedVisitId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  linkedVisitId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<PqaRatingFilterInput>>;
   overallRating?: InputMaybe<StringOperationFilterInput>;
   overallRatingColor?: InputMaybe<StringOperationFilterInput>;
   overallRatingStars?: InputMaybe<StringOperationFilterInput>;
-  overallScore?: InputMaybe<ComparableDoubleOperationFilterInput>;
+  overallScore?: InputMaybe<FloatOperationFilterInput>;
   sections?: InputMaybe<ListFilterInputTypeOfPqaSectionRatingFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   visit?: InputMaybe<VisitFilterInput>;
-  visitId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  visitId?: InputMaybe<UuidOperationFilterInput>;
   visitName?: InputMaybe<StringOperationFilterInput>;
   visitTypeName?: InputMaybe<StringOperationFilterInput>;
 };
@@ -8009,17 +7958,17 @@ export type PqaSectionRating = {
 
 export type PqaSectionRatingFilterInput = {
   and?: InputMaybe<Array<PqaSectionRatingFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<PqaSectionRatingFilterInput>>;
   pQARating?: InputMaybe<PqaRatingFilterInput>;
-  pQARatingId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  pQARatingId?: InputMaybe<UuidOperationFilterInput>;
   sectionRating?: InputMaybe<StringOperationFilterInput>;
   sectionRatingColor?: InputMaybe<StringOperationFilterInput>;
-  sectionScore?: InputMaybe<ComparableDoubleOperationFilterInput>;
+  sectionScore?: InputMaybe<FloatOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   visitSection?: InputMaybe<StringOperationFilterInput>;
 };
 
@@ -8070,14 +8019,14 @@ export type Permission = {
 export type PermissionFilterInput = {
   and?: InputMaybe<Array<PermissionFilterInput>>;
   grouping?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   normalizedName?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<PermissionFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type PermissionGroupModel = {
@@ -8123,18 +8072,18 @@ export type PointsActivity = {
 
 export type PointsActivityFilterInput = {
   and?: InputMaybe<Array<PointsActivityFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  maxPointsIndividualMonthly?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
-  maxPointsIndividualYearly?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  maxPointsIndividualMonthly?: InputMaybe<IntOperationFilterInput>;
+  maxPointsIndividualYearly?: InputMaybe<IntOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<PointsActivityFilterInput>>;
-  points?: InputMaybe<ComparableInt32OperationFilterInput>;
+  points?: InputMaybe<IntOperationFilterInput>;
   pointsCategory?: InputMaybe<PointsCategoryFilterInput>;
-  pointsCategoryId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  pointsCategoryId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type PointsActivityInput = {
@@ -8175,13 +8124,13 @@ export type PointsCategory = {
 
 export type PointsCategoryFilterInput = {
   and?: InputMaybe<Array<PointsCategoryFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<PointsCategoryFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type PointsCategoryInput = {
@@ -8217,18 +8166,18 @@ export type PointsClinicSummary = {
 
 export type PointsClinicSummaryFilterInput = {
   and?: InputMaybe<Array<PointsClinicSummaryFilterInput>>;
-  clinicId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  dateScored?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  clinicId?: InputMaybe<UuidOperationFilterInput>;
+  dateScored?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<PointsClinicSummaryFilterInput>>;
   pointsCategory?: InputMaybe<PointsCategoryFilterInput>;
-  pointsCategoryId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  pointsTotal?: InputMaybe<ComparableInt32OperationFilterInput>;
-  timesScored?: InputMaybe<ComparableInt32OperationFilterInput>;
+  pointsCategoryId?: InputMaybe<UuidOperationFilterInput>;
+  pointsTotal?: InputMaybe<IntOperationFilterInput>;
+  timesScored?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type PointsClinicSummaryInput = {
@@ -8284,20 +8233,20 @@ export type PointsLibraryFilterInput = {
   calculatedAtMonthEnd?: InputMaybe<BooleanOperationFilterInput>;
   calculatedAtYearEnd?: InputMaybe<BooleanOperationFilterInput>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  maxPointsIndividualMonthly?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
-  maxPointsNonPrincipalMonthly?: InputMaybe<ComparableInt32OperationFilterInput>;
-  maxPointsNonPrincipalYearly?: InputMaybe<ComparableInt32OperationFilterInput>;
-  maxPointsPrincipalMonthly?: InputMaybe<ComparableInt32OperationFilterInput>;
-  maxPointsPrincipalYearly?: InputMaybe<ComparableInt32OperationFilterInput>;
+  maxPointsIndividualMonthly?: InputMaybe<IntOperationFilterInput>;
+  maxPointsNonPrincipalMonthly?: InputMaybe<IntOperationFilterInput>;
+  maxPointsNonPrincipalYearly?: InputMaybe<IntOperationFilterInput>;
+  maxPointsPrincipalMonthly?: InputMaybe<IntOperationFilterInput>;
+  maxPointsPrincipalYearly?: InputMaybe<IntOperationFilterInput>;
   or?: InputMaybe<Array<PointsLibraryFilterInput>>;
-  points?: InputMaybe<ComparableInt32OperationFilterInput>;
+  points?: InputMaybe<IntOperationFilterInput>;
   subActivity?: InputMaybe<StringOperationFilterInput>;
   todoDescription?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type PointsLibraryInput = {
@@ -8378,24 +8327,24 @@ export type PointsUserSummary = {
 
 export type PointsUserSummaryFilterInput = {
   and?: InputMaybe<Array<PointsUserSummaryFilterInput>>;
-  dateScored?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  dateScored?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  month?: InputMaybe<ComparableInt32OperationFilterInput>;
+  month?: InputMaybe<IntOperationFilterInput>;
   or?: InputMaybe<Array<PointsUserSummaryFilterInput>>;
   pointsActivity?: InputMaybe<PointsActivityFilterInput>;
-  pointsActivityId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  pointsActivityId?: InputMaybe<UuidOperationFilterInput>;
   pointsLibrary?: InputMaybe<PointsLibraryFilterInput>;
-  pointsLibraryId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  pointsTotal?: InputMaybe<ComparableInt32OperationFilterInput>;
-  pointsYTD?: InputMaybe<ComparableInt32OperationFilterInput>;
-  timesScored?: InputMaybe<ComparableInt32OperationFilterInput>;
+  pointsLibraryId?: InputMaybe<UuidOperationFilterInput>;
+  pointsTotal?: InputMaybe<IntOperationFilterInput>;
+  pointsYTD?: InputMaybe<IntOperationFilterInput>;
+  timesScored?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  year?: InputMaybe<ComparableInt32OperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
+  year?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type PointsUserSummaryInput = {
@@ -8453,12 +8402,12 @@ export type PortalCoachModel = {
 
 export type PortalCoachModelFilterInput = {
   and?: InputMaybe<Array<PortalCoachModelFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isRegistered?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<PortalCoachModelFilterInput>>;
   user?: InputMaybe<PortalCoachUserModelFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type PortalCoachModelSortInput = {
@@ -8493,11 +8442,11 @@ export type PortalCoachUserModelFilterInput = {
   email?: InputMaybe<StringOperationFilterInput>;
   firstName?: InputMaybe<StringOperationFilterInput>;
   fullName?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   idNumber?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  lastSeen?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  lastSeen?: InputMaybe<DateTimeOperationFilterInput>;
   or?: InputMaybe<Array<PortalCoachUserModelFilterInput>>;
   phoneNumber?: InputMaybe<StringOperationFilterInput>;
   surname?: InputMaybe<StringOperationFilterInput>;
@@ -8532,13 +8481,13 @@ export type PortalPractitionerModel = {
 
 export type PortalPractitionerModelFilterInput = {
   and?: InputMaybe<Array<PortalPractitionerModelFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isPrincipal?: InputMaybe<BooleanOperationFilterInput>;
   isRegistered?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<PortalPractitionerModelFilterInput>>;
   user?: InputMaybe<PortalPractitionerUserModelFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type PortalPractitionerModelSortInput = {
@@ -8574,11 +8523,11 @@ export type PortalPractitionerUserModelFilterInput = {
   email?: InputMaybe<StringOperationFilterInput>;
   firstName?: InputMaybe<StringOperationFilterInput>;
   fullName?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   idNumber?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  lastSeen?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  lastSeen?: InputMaybe<DateTimeOperationFilterInput>;
   or?: InputMaybe<Array<PortalPractitionerUserModelFilterInput>>;
   phoneNumber?: InputMaybe<StringOperationFilterInput>;
   surname?: InputMaybe<StringOperationFilterInput>;
@@ -8706,17 +8655,17 @@ export type PractitionerFilterInput = {
   attendanceRegisterLink?: InputMaybe<StringOperationFilterInput>;
   clickedCommunityTab?: InputMaybe<BooleanOperationFilterInput>;
   coach?: InputMaybe<CoachFilterInput>;
-  coachHierarchy?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  coachLinkDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  communitySectionViewDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  coachHierarchy?: InputMaybe<UuidOperationFilterInput>;
+  coachLinkDate?: InputMaybe<DateTimeOperationFilterInput>;
+  communitySectionViewDate?: InputMaybe<DateTimeOperationFilterInput>;
   consentForPhoto?: InputMaybe<BooleanOperationFilterInput>;
-  dateAccepted?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  dateLinked?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  dateToBeRemoved?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  dateAccepted?: InputMaybe<DateTimeOperationFilterInput>;
+  dateLinked?: InputMaybe<DateTimeOperationFilterInput>;
+  dateToBeRemoved?: InputMaybe<DateTimeOperationFilterInput>;
   documents?: InputMaybe<ListFilterInputTypeOfDocumentFilterInput>;
   ecdRegistration?: InputMaybe<EcdRegistrationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isCompletedBusinessWalkThrough?: InputMaybe<BooleanOperationFilterInput>;
   isLeaving?: InputMaybe<BooleanOperationFilterInput>;
@@ -8725,25 +8674,25 @@ export type PractitionerFilterInput = {
   languageUsedInGroups?: InputMaybe<StringOperationFilterInput>;
   leavingComment?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<PractitionerFilterInput>>;
-  parentFees?: InputMaybe<ComparableNullableOfDecimalOperationFilterInput>;
+  parentFees?: InputMaybe<DecimalOperationFilterInput>;
   principal?: InputMaybe<PractitionerFilterInput>;
-  principalHierarchy?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  principalHierarchy?: InputMaybe<UuidOperationFilterInput>;
   programmeType?: InputMaybe<StringOperationFilterInput>;
-  progress?: InputMaybe<ComparableDecimalOperationFilterInput>;
+  progress?: InputMaybe<DecimalOperationFilterInput>;
   progressWalkthroughComplete?: InputMaybe<BooleanOperationFilterInput>;
   reasonForLeaving?: InputMaybe<ReasonForPractitionerLeavingFilterInput>;
   reasonForLeavingDetails?: InputMaybe<StringOperationFilterInput>;
-  reasonForPractitionerLeavingId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  reasonForPractitionerLeavingId?: InputMaybe<UuidOperationFilterInput>;
   shareInfo?: InputMaybe<BooleanOperationFilterInput>;
   signingSignature?: InputMaybe<StringOperationFilterInput>;
   siteAddress?: InputMaybe<SiteAddressFilterInput>;
-  siteAddressId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  startDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  siteAddressId?: InputMaybe<UuidOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   usePhotoInReport?: InputMaybe<StringOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type PractitionerInput = {
@@ -8881,19 +8830,19 @@ export type PractitionerRemovalHistory = {
 export type PractitionerRemovalHistoryFilterInput = {
   and?: InputMaybe<Array<PractitionerRemovalHistoryFilterInput>>;
   classReassignments?: InputMaybe<ListFilterInputTypeOfAbsenteesFilterInput>;
-  classroomId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  dateOfRemoval?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  classroomId?: InputMaybe<UuidOperationFilterInput>;
+  dateOfRemoval?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<PractitionerRemovalHistoryFilterInput>>;
   reasonDetails?: InputMaybe<StringOperationFilterInput>;
-  reasonForPractitionerLeavingProgrammeId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  removedByUserId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  reasonForPractitionerLeavingProgrammeId?: InputMaybe<UuidOperationFilterInput>;
+  removedByUserId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type PractitionerRemovalHistoryInput = {
@@ -9086,15 +9035,15 @@ export type PrincipalFilterInput = {
   attendanceRegisterLink?: InputMaybe<StringOperationFilterInput>;
   clickedCommunityTab?: InputMaybe<BooleanOperationFilterInput>;
   coach?: InputMaybe<CoachFilterInput>;
-  coachHierarchy?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  communitySectionViewDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  coachHierarchy?: InputMaybe<UuidOperationFilterInput>;
+  communitySectionViewDate?: InputMaybe<DateTimeOperationFilterInput>;
   consentForPhoto?: InputMaybe<BooleanOperationFilterInput>;
-  dateAccepted?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  dateLinked?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  dateToBeRemoved?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  dateAccepted?: InputMaybe<DateTimeOperationFilterInput>;
+  dateLinked?: InputMaybe<DateTimeOperationFilterInput>;
+  dateToBeRemoved?: InputMaybe<DateTimeOperationFilterInput>;
   documents?: InputMaybe<ListFilterInputTypeOfDocumentFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isCompletedBusinessWalkThrough?: InputMaybe<BooleanOperationFilterInput>;
   isLeaving?: InputMaybe<BooleanOperationFilterInput>;
@@ -9103,22 +9052,22 @@ export type PrincipalFilterInput = {
   languageUsedInGroups?: InputMaybe<StringOperationFilterInput>;
   leavingComment?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<PrincipalFilterInput>>;
-  parentFees?: InputMaybe<ComparableNullableOfDecimalOperationFilterInput>;
+  parentFees?: InputMaybe<DecimalOperationFilterInput>;
   programmeType?: InputMaybe<StringOperationFilterInput>;
-  progress?: InputMaybe<ComparableDecimalOperationFilterInput>;
+  progress?: InputMaybe<DecimalOperationFilterInput>;
   reasonForLeaving?: InputMaybe<ReasonForPractitionerLeavingFilterInput>;
   reasonForLeavingDetails?: InputMaybe<StringOperationFilterInput>;
-  reasonForPractitionerLeavingId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  reasonForPractitionerLeavingId?: InputMaybe<UuidOperationFilterInput>;
   shareInfo?: InputMaybe<BooleanOperationFilterInput>;
   signingSignature?: InputMaybe<StringOperationFilterInput>;
   siteAddress?: InputMaybe<SiteAddressFilterInput>;
-  siteAddressId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  startDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  siteAddressId?: InputMaybe<UuidOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   usePhotoInReport?: InputMaybe<StringOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type PrincipalInput = {
@@ -9232,13 +9181,13 @@ export type ProgrammeAttendanceReason = {
 
 export type ProgrammeAttendanceReasonFilterInput = {
   and?: InputMaybe<Array<ProgrammeAttendanceReasonFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ProgrammeAttendanceReasonFilterInput>>;
   reason?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ProgrammeAttendanceReasonInput = {
@@ -9261,19 +9210,19 @@ export type ProgrammeFilterInput = {
   and?: InputMaybe<Array<ProgrammeFilterInput>>;
   classroom?: InputMaybe<ClassroomFilterInput>;
   classroomGroup?: InputMaybe<ClassroomGroupFilterInput>;
-  classroomGroupId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  classroomId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  classroomGroupId?: InputMaybe<UuidOperationFilterInput>;
+  classroomId?: InputMaybe<UuidOperationFilterInput>;
   dailyProgrammes?: InputMaybe<ListFilterInputTypeOfDailyProgrammeFilterInput>;
-  endDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  endDate?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<ProgrammeFilterInput>>;
   preferredLanguage?: InputMaybe<StringOperationFilterInput>;
-  startDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ProgrammeInput = {
@@ -9419,12 +9368,12 @@ export type ProgrammeTypeFilterInput = {
   and?: InputMaybe<Array<ProgrammeTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
   enumId?: InputMaybe<ProgrammeTypeEnumOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ProgrammeTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ProgrammeTypeInput = {
@@ -9576,12 +9525,12 @@ export type Province = {
 export type ProvinceFilterInput = {
   and?: InputMaybe<Array<ProvinceFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ProvinceFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ProvinceInput = {
@@ -9732,6 +9681,7 @@ export type Query = {
   GetAllTopic: Array<Maybe<Topic>>;
   GetAllUserCertificate?: Maybe<Array<Maybe<UserCertificate>>>;
   GetAllUserConsent?: Maybe<Array<Maybe<UserConsent>>>;
+  GetAllUserFlag?: Maybe<Array<Maybe<UserFlag>>>;
   GetAllUserGrant?: Maybe<Array<Maybe<UserGrant>>>;
   GetAllUserHelp?: Maybe<Array<Maybe<UserHelp>>>;
   GetAllUserHierarchyEntity?: Maybe<Array<Maybe<UserHierarchyEntity>>>;
@@ -9853,6 +9803,7 @@ export type Query = {
   GetTopicById: Array<Maybe<Topic>>;
   GetUserCertificateById?: Maybe<UserCertificate>;
   GetUserConsentById?: Maybe<UserConsent>;
+  GetUserFlagById?: Maybe<UserFlag>;
   GetUserGrantById?: Maybe<UserGrant>;
   GetUserHelpById?: Maybe<UserHelp>;
   GetUserHierarchyEntityById?: Maybe<UserHierarchyEntity>;
@@ -10007,6 +9958,7 @@ export type Query = {
   countTenantSetupInfo?: Maybe<Scalars['Int']>;
   countUserCertificate?: Maybe<Scalars['Int']>;
   countUserConsent?: Maybe<Scalars['Int']>;
+  countUserFlag?: Maybe<Scalars['Int']>;
   countUserGrant?: Maybe<Scalars['Int']>;
   countUserHelp?: Maybe<Scalars['Int']>;
   countUserHierarchyEntity?: Maybe<Scalars['Int']>;
@@ -10101,6 +10053,7 @@ export type Query = {
   userByToken?: Maybe<UserByToken>;
   userCalendarEvents?: Maybe<Array<Maybe<CalendarEvent>>>;
   userCountForMessageCriteria: Scalars['Int'];
+  userFlags?: Maybe<Array<Maybe<UserFlag>>>;
   userProgrammes?: Maybe<Array<Maybe<Programme>>>;
   userSyncStatus?: Maybe<UserSyncStatus>;
   users?: Maybe<Array<Maybe<ApplicationUser>>>;
@@ -10733,6 +10686,12 @@ export type QueryGetAllUserConsentArgs = {
   order?: InputMaybe<Array<UserConsentSortInput>>;
   pagingInput?: InputMaybe<PagedQueryInput>;
   where?: InputMaybe<UserConsentFilterInput>;
+};
+
+export type QueryGetAllUserFlagArgs = {
+  order?: InputMaybe<Array<UserFlagSortInput>>;
+  pagingInput?: InputMaybe<PagedQueryInput>;
+  where?: InputMaybe<UserFlagFilterInput>;
 };
 
 export type QueryGetAllUserGrantArgs = {
@@ -11373,6 +11332,11 @@ export type QueryGetUserConsentByIdArgs = {
   where?: InputMaybe<UserConsentFilterInput>;
 };
 
+export type QueryGetUserFlagByIdArgs = {
+  id?: InputMaybe<Scalars['UUID']>;
+  where?: InputMaybe<UserFlagFilterInput>;
+};
+
 export type QueryGetUserGrantByIdArgs = {
   id?: InputMaybe<Scalars['UUID']>;
   where?: InputMaybe<UserGrantFilterInput>;
@@ -11723,422 +11687,427 @@ export type QueryContentTypesWithLanguagesArgs = {
 
 export type QueryCountAbsenteesArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountAuditLogTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCalendarEventArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCalendarEventParticipantArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCaregiverArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountChildArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountChildProgressReportArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountChildProgressReportPeriodArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountClassProgrammeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountClassReassignmentHistoryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountClassroomArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountClassroomGroupArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCoachArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCoachContactArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCoachFeedbackArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCoachFeedbackTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCommunityProfileArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCommunityProfileConnectionArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCommunityProfileSkillArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountCommunitySkillArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountDailyProgrammeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountDocumentArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountDocumentTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountEcdRegistrationArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountEcdRegistrationHistoryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountEducationArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountFeedbackTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountGenderArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountGrantArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountHierarchyEntityArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountInviteArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountLanguageArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountLearnerArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountMeetingTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountMessageLogArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountMessageTemplateArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountNavigationArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountNoteArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountNoteTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPqaRatingArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPqaSectionRatingArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPermissionArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPointsActivityArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPointsCategoryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPointsClinicSummaryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPointsLibraryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPointsUserSummaryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPractitionerArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPractitionerRemovalHistoryArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountPrincipalArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountProgrammeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountProgrammeAttendanceReasonArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountProgrammeTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountProvinceArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountRaceArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountReasonForLeavingArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountReasonForPractitionerLeavingArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountReasonForPractitionerLeavingProgrammeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountRelationArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountResourceLinkHealthCheckArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountShortenUrlEntityArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountSiteAddressArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsContributionTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsExpenseTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsExpensesArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsFeeTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsIncomeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsIncomeStatementArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsIncomeTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsPayTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountStatementsStartupSupportArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountSupportRatingArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountSystemSettingArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountTenantSetupInfoArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserCertificateArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserConsentArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
+};
+
+export type QueryCountUserFlagArgs = {
+  pagingInput?: InputMaybe<PagedQueryInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserGrantArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserHelpArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserHierarchyEntityArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserLanguageArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserPermissionArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserResourceLikesArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserResourceProblemReportArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUserTrainingCourseArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountUsersArgs = {
@@ -12148,32 +12117,32 @@ export type QueryCountUsersArgs = {
 
 export type QueryCountVisitArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountVisitDataArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountVisitDataStatusArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountVisitTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountWorkflowStatusArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryCountWorkflowStatusTypeArgs = {
   pagingInput?: InputMaybe<PagedQueryInput>;
-  where?: InputMaybe<ComparableInt32OperationFilterInput>;
+  where?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type QueryDangerSignTranslationsArgs = {
@@ -12514,12 +12483,12 @@ export type Race = {
 export type RaceFilterInput = {
   and?: InputMaybe<Array<RaceFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<RaceFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type RaceInput = {
@@ -12565,12 +12534,12 @@ export type ReasonForLeaving = {
 export type ReasonForLeavingFilterInput = {
   and?: InputMaybe<Array<ReasonForLeavingFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ReasonForLeavingFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ReasonForLeavingInput = {
@@ -12602,12 +12571,12 @@ export type ReasonForPractitionerLeaving = {
 export type ReasonForPractitionerLeavingFilterInput = {
   and?: InputMaybe<Array<ReasonForPractitionerLeavingFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ReasonForPractitionerLeavingFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ReasonForPractitionerLeavingInput = {
@@ -12630,12 +12599,12 @@ export type ReasonForPractitionerLeavingProgramme = {
 export type ReasonForPractitionerLeavingProgrammeFilterInput = {
   and?: InputMaybe<Array<ReasonForPractitionerLeavingProgrammeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<ReasonForPractitionerLeavingProgrammeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type ReasonForPractitionerLeavingProgrammeInput = {
@@ -12682,12 +12651,12 @@ export type Relation = {
 export type RelationFilterInput = {
   and?: InputMaybe<Array<RelationFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<RelationFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type RelationInput = {
@@ -12738,24 +12707,24 @@ export type ResourceLinkHealthCheck = {
 
 export type ResourceLinkHealthCheckFilterInput = {
   and?: InputMaybe<Array<ResourceLinkHealthCheckFilterInput>>;
-  consecutiveFailureCount?: InputMaybe<ComparableInt32OperationFilterInput>;
-  contentId?: InputMaybe<ComparableInt32OperationFilterInput>;
+  consecutiveFailureCount?: InputMaybe<IntOperationFilterInput>;
+  contentId?: InputMaybe<IntOperationFilterInput>;
   contentType?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   lastCheckStatus?: InputMaybe<StringOperationFilterInput>;
-  lastCheckedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  lastCheckedDate?: InputMaybe<DateTimeOperationFilterInput>;
   lastError?: InputMaybe<StringOperationFilterInput>;
-  lastNotifiedDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  lastStatusCode?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
-  localeId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  lastNotifiedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  lastStatusCode?: InputMaybe<IntOperationFilterInput>;
+  localeId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<ResourceLinkHealthCheckFilterInput>>;
   sectionType?: InputMaybe<StringOperationFilterInput>;
   status?: InputMaybe<StringOperationFilterInput>;
   title?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   url?: InputMaybe<StringOperationFilterInput>;
 };
 
@@ -12888,6 +12857,11 @@ export type Setting_IncomeStatementSubmitStart = {
   IncomeStatementSubmitStart: Scalars['String'];
 };
 
+export type Setting_IntegrationDelay = {
+  __typename?: 'Setting_IntegrationDelay';
+  IntegrationDelay: Scalars['String'];
+};
+
 export type Setting_InvitationCutoffDelay = {
   __typename?: 'Setting_InvitationCutoffDelay';
   InvitationCutoffDelay: Scalars['String'];
@@ -12918,6 +12892,13 @@ export type Setting_RapidApi = {
 export type Setting_Reporting = {
   __typename?: 'Setting_Reporting';
   ChildProgressReportMonths: Scalars['String'];
+};
+
+export type Setting_SmsPortal = {
+  __typename?: 'Setting_SMSPortal';
+  ApiKey: Scalars['String'];
+  ApiSecret: Scalars['String'];
+  BaseUrl: Scalars['String'];
 };
 
 export type Setting_Security = {
@@ -12991,11 +12972,13 @@ export type SettingsType = {
   Grafana: Setting_Grafana;
   IncomeStatementSubmitEnd: Setting_IncomeStatementSubmitEnd;
   IncomeStatementSubmitStart: Setting_IncomeStatementSubmitStart;
+  IntegrationDelay: Setting_IntegrationDelay;
   InvitationCutoffDelay: Setting_InvitationCutoffDelay;
   Invitations: Setting_Invitations;
   Jwts: Setting_Jwts;
   RapidApi: Setting_RapidApi;
   Reporting: Setting_Reporting;
+  SMSPortal: Setting_SmsPortal;
   Security: Setting_Security;
   SmartLinkApi: Setting_SmartLinkApi;
   Sms: Setting_Sms;
@@ -13023,18 +13006,18 @@ export type ShortenUrlEntity = {
 
 export type ShortenUrlEntityFilterInput = {
   and?: InputMaybe<Array<ShortenUrlEntityFilterInput>>;
-  clicked?: InputMaybe<ComparableInt32OperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  clicked?: InputMaybe<IntOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  messageLogId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  messageLogId?: InputMaybe<UuidOperationFilterInput>;
   messageType?: InputMaybe<StringOperationFilterInput>;
-  notificationResult?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  notificationResult?: InputMaybe<IntOperationFilterInput>;
   or?: InputMaybe<Array<ShortenUrlEntityFilterInput>>;
   uRL?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type ShortenUrlEntityInput = {
@@ -13090,8 +13073,8 @@ export type SiteAddressFilterInput = {
   addressLine3?: InputMaybe<StringOperationFilterInput>;
   and?: InputMaybe<Array<SiteAddressFilterInput>>;
   area?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   latitude?: InputMaybe<StringOperationFilterInput>;
   longitude?: InputMaybe<StringOperationFilterInput>;
@@ -13100,9 +13083,9 @@ export type SiteAddressFilterInput = {
   or?: InputMaybe<Array<SiteAddressFilterInput>>;
   postalCode?: InputMaybe<StringOperationFilterInput>;
   province?: InputMaybe<ProvinceFilterInput>;
-  provinceId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  provinceId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   ward?: InputMaybe<StringOperationFilterInput>;
 };
 
@@ -13185,13 +13168,13 @@ export type StatementsContributionType = {
 export type StatementsContributionTypeFilterInput = {
   and?: InputMaybe<Array<StatementsContributionTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsContributionTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsContributionTypeInput = {
@@ -13226,13 +13209,13 @@ export type StatementsExpenseType = {
 export type StatementsExpenseTypeFilterInput = {
   and?: InputMaybe<Array<StatementsExpenseTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsExpenseTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsExpenseTypeInput = {
@@ -13269,19 +13252,19 @@ export type StatementsExpenses = {
 };
 
 export type StatementsExpensesFilterInput = {
-  amount?: InputMaybe<ComparableDoubleOperationFilterInput>;
+  amount?: InputMaybe<FloatOperationFilterInput>;
   and?: InputMaybe<Array<StatementsExpensesFilterInput>>;
-  datePaid?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  datePaid?: InputMaybe<DateTimeOperationFilterInput>;
   expenseTypeId?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsExpensesFilterInput>>;
   photoProof?: InputMaybe<StringOperationFilterInput>;
-  statementsIncomeStatementId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  statementsIncomeStatementId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsExpensesInput = {
@@ -13324,13 +13307,13 @@ export type StatementsFeeType = {
 export type StatementsFeeTypeFilterInput = {
   and?: InputMaybe<Array<StatementsFeeTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsFeeTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsFeeTypeInput = {
@@ -13372,24 +13355,24 @@ export type StatementsIncome = {
 };
 
 export type StatementsIncomeFilterInput = {
-  amount?: InputMaybe<ComparableDoubleOperationFilterInput>;
+  amount?: InputMaybe<FloatOperationFilterInput>;
   and?: InputMaybe<Array<StatementsIncomeFilterInput>>;
   childUser?: InputMaybe<ApplicationUserFilterInput>;
-  childUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  dateReceived?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  childUserId?: InputMaybe<UuidOperationFilterInput>;
+  dateReceived?: InputMaybe<DateTimeOperationFilterInput>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   incomeTypeId?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
-  numberOfChildrenCovered?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  numberOfChildrenCovered?: InputMaybe<IntOperationFilterInput>;
   or?: InputMaybe<Array<StatementsIncomeFilterInput>>;
   payTypeId?: InputMaybe<StringOperationFilterInput>;
   photoProof?: InputMaybe<StringOperationFilterInput>;
-  statementsIncomeStatementId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  statementsIncomeStatementId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsIncomeInput = {
@@ -13450,17 +13433,17 @@ export type StatementsIncomeStatementFilterInput = {
   contactedByCoach?: InputMaybe<BooleanOperationFilterInput>;
   downloaded?: InputMaybe<BooleanOperationFilterInput>;
   expenseItems?: InputMaybe<ListFilterInputTypeOfStatementsExpensesFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   incomeItems?: InputMaybe<ListFilterInputTypeOfStatementsIncomeFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  month?: InputMaybe<ComparableInt32OperationFilterInput>;
+  month?: InputMaybe<IntOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsIncomeStatementFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  year?: InputMaybe<ComparableInt32OperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
+  year?: InputMaybe<IntOperationFilterInput>;
 };
 
 export type StatementsIncomeStatementInput = {
@@ -13505,13 +13488,13 @@ export type StatementsIncomeType = {
 export type StatementsIncomeTypeFilterInput = {
   and?: InputMaybe<Array<StatementsIncomeTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsIncomeTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsIncomeTypeInput = {
@@ -13546,13 +13529,13 @@ export type StatementsPayType = {
 export type StatementsPayTypeFilterInput = {
   and?: InputMaybe<Array<StatementsPayTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsPayTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type StatementsPayTypeInput = {
@@ -13591,21 +13574,21 @@ export type StatementsStartupSupport = {
 };
 
 export type StatementsStartupSupportFilterInput = {
-  amount?: InputMaybe<ComparableDoubleOperationFilterInput>;
+  amount?: InputMaybe<FloatOperationFilterInput>;
   and?: InputMaybe<Array<StatementsStartupSupportFilterInput>>;
-  childUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  childUserId?: InputMaybe<UuidOperationFilterInput>;
   description?: InputMaybe<StringOperationFilterInput>;
-  endDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  endDate?: InputMaybe<DateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   notes?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<StatementsStartupSupportFilterInput>>;
-  programmeId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  startDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  programmeId?: InputMaybe<UuidOperationFilterInput>;
+  startDate?: InputMaybe<DateTimeOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type StatementsStartupSupportInput = {
@@ -13811,16 +13794,16 @@ export type SupportRating = {
 
 export type SupportRatingFilterInput = {
   and?: InputMaybe<Array<SupportRatingFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
   imageName?: InputMaybe<StringOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   normalizedName?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<SupportRatingFilterInput>>;
-  ordering?: InputMaybe<ComparableInt32OperationFilterInput>;
+  ordering?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type SupportRatingInput = {
@@ -13887,14 +13870,14 @@ export type SystemSettingFilterInput = {
   and?: InputMaybe<Array<SystemSettingFilterInput>>;
   fullPath?: InputMaybe<StringOperationFilterInput>;
   grouping?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isSystemValue?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<SystemSettingFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   value?: InputMaybe<StringOperationFilterInput>;
 };
 
@@ -14003,14 +13986,14 @@ export type TenantSetupInfo = {
 
 export type TenantSetupInfoFilterInput = {
   and?: InputMaybe<Array<TenantSetupInfoFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<TenantSetupInfoFilterInput>>;
   organisationName?: InputMaybe<StringOperationFilterInput>;
   setupJsonData?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type TenantSetupInfoInput = {
@@ -14230,18 +14213,18 @@ export type UserCertificateFilterInput = {
   and?: InputMaybe<Array<UserCertificateFilterInput>>;
   certificateName?: InputMaybe<StringOperationFilterInput>;
   certificateRegNr?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<UserCertificateFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
   userTrainingCourse?: InputMaybe<UserTrainingCourseFilterInput>;
-  userTrainingCourseId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userTrainingCourseId?: InputMaybe<UuidOperationFilterInput>;
   visit?: InputMaybe<VisitFilterInput>;
-  visitId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  visitId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserCertificateInput = {
@@ -14289,16 +14272,16 @@ export type UserConsent = {
 
 export type UserConsentFilterInput = {
   and?: InputMaybe<Array<UserConsentFilterInput>>;
-  consentId?: InputMaybe<ComparableInt32OperationFilterInput>;
+  consentId?: InputMaybe<IntOperationFilterInput>;
   consentType?: InputMaybe<StringOperationFilterInput>;
-  createdUserId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  createdUserId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<UserConsentFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserConsentInput = {
@@ -14323,6 +14306,51 @@ export type UserConsentSortInput = {
   userId?: InputMaybe<SortEnumType>;
 };
 
+export type UserFlag = {
+  __typename?: 'UserFlag';
+  flagKey?: Maybe<Scalars['String']>;
+  flagValue?: Maybe<Scalars['String']>;
+  id: Scalars['UUID'];
+  insertedDate: Scalars['DateTime'];
+  isActive: Scalars['Boolean'];
+  updatedBy?: Maybe<Scalars['String']>;
+  updatedDate: Scalars['DateTime'];
+  userId: Scalars['UUID'];
+};
+
+export type UserFlagFilterInput = {
+  and?: InputMaybe<Array<UserFlagFilterInput>>;
+  flagKey?: InputMaybe<StringOperationFilterInput>;
+  flagValue?: InputMaybe<StringOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  isActive?: InputMaybe<BooleanOperationFilterInput>;
+  or?: InputMaybe<Array<UserFlagFilterInput>>;
+  updatedBy?: InputMaybe<StringOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
+};
+
+export type UserFlagInput = {
+  FlagKey?: InputMaybe<Scalars['String']>;
+  FlagValue?: InputMaybe<Scalars['String']>;
+  Id?: InputMaybe<Scalars['UUID']>;
+  IsActive: Scalars['Boolean'];
+  UpdatedBy?: InputMaybe<Scalars['String']>;
+  UserId: Scalars['UUID'];
+};
+
+export type UserFlagSortInput = {
+  flagKey?: InputMaybe<SortEnumType>;
+  flagValue?: InputMaybe<SortEnumType>;
+  id?: InputMaybe<SortEnumType>;
+  insertedDate?: InputMaybe<SortEnumType>;
+  isActive?: InputMaybe<SortEnumType>;
+  updatedBy?: InputMaybe<SortEnumType>;
+  updatedDate?: InputMaybe<SortEnumType>;
+  userId?: InputMaybe<SortEnumType>;
+};
+
 export type UserGrant = {
   __typename?: 'UserGrant';
   grant?: Maybe<Grant>;
@@ -14338,14 +14366,14 @@ export type UserGrant = {
 export type UserGrantFilterInput = {
   and?: InputMaybe<Array<UserGrantFilterInput>>;
   grant?: InputMaybe<GrantFilterInput>;
-  grantId?: InputMaybe<ComparableGuidOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  grantId?: InputMaybe<UuidOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<UserGrantFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserGrantInput = {
@@ -14391,16 +14419,16 @@ export type UserHelpFilterInput = {
   contactPreference?: InputMaybe<StringOperationFilterInput>;
   description?: InputMaybe<StringOperationFilterInput>;
   email?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isLoggedIn?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<UserHelpFilterInput>>;
   subject?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserHelpInput = {
@@ -14452,17 +14480,17 @@ export type UserHierarchyEntity = {
 export type UserHierarchyEntityFilterInput = {
   and?: InputMaybe<Array<UserHierarchyEntityFilterInput>>;
   hierarchy?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
-  key?: InputMaybe<ComparableInt32OperationFilterInput>;
+  key?: InputMaybe<IntOperationFilterInput>;
   namedTypePath?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<UserHierarchyEntityFilterInput>>;
-  parentId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  parentId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
   userType?: InputMaybe<StringOperationFilterInput>;
 };
 
@@ -14515,16 +14543,16 @@ export type UserLanguage = {
 
 export type UserLanguageFilterInput = {
   and?: InputMaybe<Array<UserLanguageFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   language?: InputMaybe<LanguageFilterInput>;
-  languageId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  languageId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<UserLanguageFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserLanguageInput = {
@@ -14595,16 +14623,16 @@ export type UserPermission = {
 
 export type UserPermissionFilterInput = {
   and?: InputMaybe<Array<UserPermissionFilterInput>>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<UserPermissionFilterInput>>;
   permission?: InputMaybe<PermissionFilterInput>;
-  permissionId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  permissionId?: InputMaybe<UuidOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserPermissionInput = {
@@ -14669,14 +14697,14 @@ export type UserResourceLikes = {
 
 export type UserResourceLikesFilterInput = {
   and?: InputMaybe<Array<UserResourceLikesFilterInput>>;
-  contentId?: InputMaybe<ComparableInt32OperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  contentId?: InputMaybe<IntOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<UserResourceLikesFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserResourceLikesInput = {
@@ -14715,17 +14743,17 @@ export type UserResourceProblemReport = {
 export type UserResourceProblemReportFilterInput = {
   additionalDetails?: InputMaybe<StringOperationFilterInput>;
   and?: InputMaybe<Array<UserResourceProblemReportFilterInput>>;
-  contentId?: InputMaybe<ComparableInt32OperationFilterInput>;
+  contentId?: InputMaybe<IntOperationFilterInput>;
   dataFreeAtReport?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   linkAtReport?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<UserResourceProblemReportFilterInput>>;
   problemType?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
-  userId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserResourceProblemReportInput = {
@@ -14762,10 +14790,10 @@ export type UserResourcesModel = {
 
 export type UserSyncStatus = {
   __typename?: 'UserSyncStatus';
+  syncAttendance: Scalars['Boolean'];
   syncChildren: Scalars['Boolean'];
   syncClassroom: Scalars['Boolean'];
   syncLearners: Scalars['Boolean'];
-  syncAttendance: Scalars['Boolean'];
   syncPermissions: Scalars['Boolean'];
   syncPoints: Scalars['Boolean'];
   syncPractitioners: Scalars['Boolean'];
@@ -14774,11 +14802,16 @@ export type UserSyncStatus = {
 
 export type UserTrainingCourse = {
   __typename?: 'UserTrainingCourse';
-  completedDate: Scalars['DateTime'];
+  completedDate?: Maybe<Scalars['DateTime']>;
   courseName?: Maybe<Scalars['String']>;
+  externalCourseId?: Maybe<Scalars['String']>;
   id: Scalars['UUID'];
   insertedDate: Scalars['DateTime'];
   isActive: Scalars['Boolean'];
+  lastActivityDate?: Maybe<Scalars['DateTime']>;
+  progressPercentage: Scalars['Decimal'];
+  startedDate?: Maybe<Scalars['DateTime']>;
+  status?: Maybe<Scalars['String']>;
   updatedBy?: Maybe<Scalars['String']>;
   updatedDate: Scalars['DateTime'];
   user?: Maybe<ApplicationUser>;
@@ -14787,23 +14820,33 @@ export type UserTrainingCourse = {
 
 export type UserTrainingCourseFilterInput = {
   and?: InputMaybe<Array<UserTrainingCourseFilterInput>>;
-  completedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  completedDate?: InputMaybe<DateTimeOperationFilterInput>;
   courseName?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  externalCourseId?: InputMaybe<StringOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
+  lastActivityDate?: InputMaybe<DateTimeOperationFilterInput>;
   or?: InputMaybe<Array<UserTrainingCourseFilterInput>>;
+  progressPercentage?: InputMaybe<DecimalOperationFilterInput>;
+  startedDate?: InputMaybe<DateTimeOperationFilterInput>;
+  status?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   user?: InputMaybe<ApplicationUserFilterInput>;
-  userId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  userId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type UserTrainingCourseInput = {
-  CompletedDate: Scalars['DateTime'];
+  CompletedDate?: InputMaybe<Scalars['DateTime']>;
   CourseName?: InputMaybe<Scalars['String']>;
+  ExternalCourseId?: InputMaybe<Scalars['String']>;
   Id?: InputMaybe<Scalars['UUID']>;
   IsActive: Scalars['Boolean'];
+  LastActivityDate?: InputMaybe<Scalars['DateTime']>;
+  ProgressPercentage: Scalars['Decimal'];
+  StartedDate?: InputMaybe<Scalars['DateTime']>;
+  Status?: InputMaybe<Scalars['String']>;
   UpdatedBy?: InputMaybe<Scalars['String']>;
   User?: InputMaybe<ApplicationUserInput>;
   UserId: Scalars['UUID'];
@@ -14812,13 +14855,33 @@ export type UserTrainingCourseInput = {
 export type UserTrainingCourseSortInput = {
   completedDate?: InputMaybe<SortEnumType>;
   courseName?: InputMaybe<SortEnumType>;
+  externalCourseId?: InputMaybe<SortEnumType>;
   id?: InputMaybe<SortEnumType>;
   insertedDate?: InputMaybe<SortEnumType>;
   isActive?: InputMaybe<SortEnumType>;
+  lastActivityDate?: InputMaybe<SortEnumType>;
+  progressPercentage?: InputMaybe<SortEnumType>;
+  startedDate?: InputMaybe<SortEnumType>;
+  status?: InputMaybe<SortEnumType>;
   updatedBy?: InputMaybe<SortEnumType>;
   updatedDate?: InputMaybe<SortEnumType>;
   user?: InputMaybe<ApplicationUserSortInput>;
   userId?: InputMaybe<SortEnumType>;
+};
+
+export type UuidOperationFilterInput = {
+  eq?: InputMaybe<Scalars['UUID']>;
+  gt?: InputMaybe<Scalars['UUID']>;
+  gte?: InputMaybe<Scalars['UUID']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['UUID']>>>;
+  lt?: InputMaybe<Scalars['UUID']>;
+  lte?: InputMaybe<Scalars['UUID']>;
+  neq?: InputMaybe<Scalars['UUID']>;
+  ngt?: InputMaybe<Scalars['UUID']>;
+  ngte?: InputMaybe<Scalars['UUID']>;
+  nin?: InputMaybe<Array<InputMaybe<Scalars['UUID']>>>;
+  nlt?: InputMaybe<Scalars['UUID']>;
+  nlte?: InputMaybe<Scalars['UUID']>;
 };
 
 export type Visit = {
@@ -14879,18 +14942,18 @@ export type VisitData = {
 export type VisitDataFilterInput = {
   and?: InputMaybe<Array<VisitDataFilterInput>>;
   answerContentId?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<VisitDataFilterInput>>;
   question?: InputMaybe<StringOperationFilterInput>;
   questionAnswer?: InputMaybe<StringOperationFilterInput>;
-  questionContentId?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  questionContentId?: InputMaybe<IntOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   visit?: InputMaybe<VisitFilterInput>;
   visitDataStatus?: InputMaybe<ListFilterInputTypeOfVisitDataStatusFilterInput>;
-  visitId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  visitId?: InputMaybe<UuidOperationFilterInput>;
   visitName?: InputMaybe<StringOperationFilterInput>;
   visitSection?: InputMaybe<StringOperationFilterInput>;
 };
@@ -14946,17 +15009,17 @@ export type VisitDataStatusFilterInput = {
   and?: InputMaybe<Array<VisitDataStatusFilterInput>>;
   color?: InputMaybe<StringOperationFilterInput>;
   comment?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isCompleted?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<VisitDataStatusFilterInput>>;
   section?: InputMaybe<StringOperationFilterInput>;
   type?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   visitData?: InputMaybe<VisitDataFilterInput>;
-  visitDataId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  visitDataId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type VisitDataStatusInput = {
@@ -14988,38 +15051,38 @@ export type VisitDataStatusSortInput = {
 };
 
 export type VisitFilterInput = {
-  actualVisitDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  actualVisitDate?: InputMaybe<DateTimeOperationFilterInput>;
   and?: InputMaybe<Array<VisitFilterInput>>;
   attended?: InputMaybe<BooleanOperationFilterInput>;
   coach?: InputMaybe<CoachFilterInput>;
-  coachId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  coachId?: InputMaybe<UuidOperationFilterInput>;
   comment?: InputMaybe<StringOperationFilterInput>;
   delicenseQuestionAnswered?: InputMaybe<BooleanOperationFilterInput>;
-  dueDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  dueDate?: InputMaybe<DateTimeOperationFilterInput>;
   event?: InputMaybe<CalendarEventFilterInput>;
-  eventId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
-  formContentId?: InputMaybe<ComparableNullableOfInt32OperationFilterInput>;
+  eventId?: InputMaybe<UuidOperationFilterInput>;
+  formContentId?: InputMaybe<IntOperationFilterInput>;
   hasAnswerData?: InputMaybe<BooleanOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   isCancelled?: InputMaybe<BooleanOperationFilterInput>;
-  linkedVisitId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  linkedVisitId?: InputMaybe<UuidOperationFilterInput>;
   or?: InputMaybe<Array<VisitFilterInput>>;
-  orderDate?: InputMaybe<ComparableNullableOfDateTimeOperationFilterInput>;
+  orderDate?: InputMaybe<DateTimeOperationFilterInput>;
   overallRatingColor?: InputMaybe<StringOperationFilterInput>;
   pQARating?: InputMaybe<PqaRatingFilterInput>;
-  plannedVisitDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  plannedVisitDate?: InputMaybe<DateTimeOperationFilterInput>;
   practitioner?: InputMaybe<PractitionerFilterInput>;
-  practitionerId?: InputMaybe<ComparableNullableOfGuidOperationFilterInput>;
+  practitionerId?: InputMaybe<UuidOperationFilterInput>;
   rating?: InputMaybe<StringOperationFilterInput>;
   risk?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   visitData?: InputMaybe<ListFilterInputTypeOfVisitDataFilterInput>;
   visitInProgress?: InputMaybe<BooleanOperationFilterInput>;
   visitType?: InputMaybe<VisitTypeFilterInput>;
-  visitTypeId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  visitTypeId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type VisitInput = {
@@ -15118,16 +15181,16 @@ export type VisitType = {
 export type VisitTypeFilterInput = {
   and?: InputMaybe<Array<VisitTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   name?: InputMaybe<StringOperationFilterInput>;
   normalizedName?: InputMaybe<StringOperationFilterInput>;
   or?: InputMaybe<Array<VisitTypeFilterInput>>;
-  order?: InputMaybe<ComparableInt32OperationFilterInput>;
+  order?: InputMaybe<IntOperationFilterInput>;
   type?: InputMaybe<StringOperationFilterInput>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type VisitTypeInput = {
@@ -15251,14 +15314,14 @@ export type WorkflowStatusFilterInput = {
   and?: InputMaybe<Array<WorkflowStatusFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
   enumId?: InputMaybe<WorkflowStatusEnumOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<WorkflowStatusFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
   workflowStatusType?: InputMaybe<WorkflowStatusTypeFilterInput>;
-  workflowStatusTypeId?: InputMaybe<ComparableGuidOperationFilterInput>;
+  workflowStatusTypeId?: InputMaybe<UuidOperationFilterInput>;
 };
 
 export type WorkflowStatusInput = {
@@ -15296,12 +15359,12 @@ export type WorkflowStatusType = {
 export type WorkflowStatusTypeFilterInput = {
   and?: InputMaybe<Array<WorkflowStatusTypeFilterInput>>;
   description?: InputMaybe<StringOperationFilterInput>;
-  id?: InputMaybe<ComparableGuidOperationFilterInput>;
-  insertedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  id?: InputMaybe<UuidOperationFilterInput>;
+  insertedDate?: InputMaybe<DateTimeOperationFilterInput>;
   isActive?: InputMaybe<BooleanOperationFilterInput>;
   or?: InputMaybe<Array<WorkflowStatusTypeFilterInput>>;
   updatedBy?: InputMaybe<StringOperationFilterInput>;
-  updatedDate?: InputMaybe<ComparableDateTimeOperationFilterInput>;
+  updatedDate?: InputMaybe<DateTimeOperationFilterInput>;
 };
 
 export type WorkflowStatusTypeInput = {

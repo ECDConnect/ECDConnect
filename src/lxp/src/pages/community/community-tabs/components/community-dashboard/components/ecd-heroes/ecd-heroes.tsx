@@ -47,7 +47,9 @@ export interface ECDHeroesRouteState {
   isFromConnectionProfile?: boolean;
 }
 
-export const ECDHeroes: React.FC<ECDHeroesProps> = ({ onClose }) => {
+export const ECDHeroes: React.FC<React.PropsWithChildren<ECDHeroesProps>> = ({
+  onClose,
+}) => {
   const { isOnline } = useOnlineStatus();
   const { showMessage } = useSnackbar();
   const { state } = useLocation<ECDHeroesRouteState>();

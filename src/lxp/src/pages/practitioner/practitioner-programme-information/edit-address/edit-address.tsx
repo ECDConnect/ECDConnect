@@ -33,10 +33,9 @@ interface EditAdressProps {
   practitioner?: PractitionerDto;
 }
 
-export const EditAddress: React.FC<EditAdressProps> = ({
-  setShowEditAddress,
-  practitioner,
-}) => {
+export const EditAddress: React.FC<
+  React.PropsWithChildren<EditAdressProps>
+> = ({ setShowEditAddress, practitioner }) => {
   const { isOnline } = useOnlineStatus();
   const [showMap, setShowMap] = useState(false);
   const classroom = useSelector(classroomsSelectors.getClassroom);

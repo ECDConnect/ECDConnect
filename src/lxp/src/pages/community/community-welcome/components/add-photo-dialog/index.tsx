@@ -6,10 +6,9 @@ interface AddPhotoDialogProps {
   onClose: () => void;
 }
 
-export const AddPhotoDialog: React.FC<AddPhotoDialogProps> = ({
-  onSubmit,
-  onClose,
-}) => {
+export const AddPhotoDialog: React.FC<
+  React.PropsWithChildren<AddPhotoDialogProps>
+> = ({ onSubmit, onClose }) => {
   return (
     <ActionModal
       className="bg-white"

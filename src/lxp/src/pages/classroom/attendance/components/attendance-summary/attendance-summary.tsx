@@ -45,12 +45,9 @@ import {
 } from '@/pages/classroom/class-dashboard/class-dashboard.types';
 import ROUTES from '@/routes/routes';
 
-export const AttendanceSummary: React.FC<AttendanceSummaryState> = ({
-  hidePopup,
-  openReports,
-  currentUserId,
-  openCompletedRegisters,
-}) => {
+export const AttendanceSummary: React.FC<
+  React.PropsWithChildren<AttendanceSummaryState>
+> = ({ hidePopup, openReports, currentUserId, openCompletedRegisters }) => {
   const [registersToShow, setRegistersToShow] = useState(5);
 
   const [classroomName, setClassroomName] = useState<string>('');

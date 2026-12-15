@@ -30,11 +30,9 @@ interface ResourceItemProps {
   handleGetResourcesQueries: any;
 }
 
-export const ResourceItem: React.FC<ResourceItemProps> = ({
-  resourceId,
-  onClose,
-  handleGetResourcesQueries,
-}) => {
+export const ResourceItem: React.FC<
+  React.PropsWithChildren<ResourceItemProps>
+> = ({ resourceId, onClose, handleGetResourcesQueries }) => {
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();
   const [locale, setLocale] = useState<string>(ResourceLocaleId);

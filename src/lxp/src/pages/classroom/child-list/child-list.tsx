@@ -73,7 +73,9 @@ const sortOptions: SearchSortOptions = {
   },
 };
 
-export const ChildList: React.FC<ComponentBaseProps> = () => {
+export const ChildList: React.FC<
+  React.PropsWithChildren<ComponentBaseProps>
+> = () => {
   const { getWorkflowStatusIdByEnum } = useStaticData();
   const childPendingWorkflowStatusId = getWorkflowStatusIdByEnum(
     WorkflowStatusEnum.ChildPending

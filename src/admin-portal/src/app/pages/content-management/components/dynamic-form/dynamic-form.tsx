@@ -57,7 +57,7 @@ export interface DynamicFormProps {
 
 const contentWrapper = '';
 
-const DynamicForm: React.FC<DynamicFormProps> = ({
+const DynamicForm: React.FC<React.PropsWithChildren<DynamicFormProps>> = ({
   template,
   handleform,
   setValue,
@@ -338,14 +338,14 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
               <div key={propName} className={contentWrapper}>
                 {isEdit && (
                   <Alert
-                    className="mt-2 mb-2 rounded-md"
+                    className="mb-2 mt-2 rounded-md"
                     message={`Editing this version will share all translations of this content.`}
                     type="warning"
                   />
                 )}
                 {disableActivitiesInputs && (
                   <Alert
-                    className="mt-2 mb-4 rounded-md"
+                    className="mb-4 mt-2 rounded-md"
                     message={`To edit this field, go to the English version.`}
                     type="warning"
                   />
@@ -365,7 +365,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
                       text={field?.title}
                     />
                     <div className="sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
-                      <div className="justify-stretch flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4">
+                      <div className="flex flex-col justify-stretch space-y-3 sm:flex-row sm:space-x-4 sm:space-y-0">
                         <button
                           type="button"
                           className={styles.mainButton}
@@ -547,7 +547,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
                 <div className="sm:col-span-12">
                   {!isEnglish && (
                     <Alert
-                      className="mt-2 mb-4 rounded-md"
+                      className="mb-4 mt-2 rounded-md"
                       message={`To edit this field, go to the English version.`}
                       type="warning"
                     />
@@ -555,7 +555,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
 
                   {isEnglish && (
                     <Alert
-                      className="mt-2 mb-4 rounded-md"
+                      className="mb-4 mt-2 rounded-md"
                       message={`Editing the image here will update the image for all translations of this page.`}
                       type="warning"
                     />
@@ -594,7 +594,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
             <div key={propName} className={contentWrapper}>
               bb
               <Alert
-                className="mt-2 mb-4 rounded-md"
+                className="mb-4 mt-2 rounded-md"
                 message={`Editing the image here will update the image for all translations of this page.`}
                 type="warning"
               />
@@ -704,7 +704,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
                   <div key={propName} className={contentWrapper}>
                     {disableActivitiesInputs && (
                       <Alert
-                        className="mt-2 mb-4 rounded-md"
+                        className="mb-4 mt-2 rounded-md"
                         message={`To edit this field, go to the English version.`}
                         type="warning"
                       />
@@ -751,7 +751,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
                 <div key={propName} className={contentWrapper}>
                   {disableActivitiesInputs && (
                     <Alert
-                      className="mt-2 mb-4 rounded-md"
+                      className="mb-4 mt-2 rounded-md"
                       message={`To edit this field, go to the English version.`}
                       type="warning"
                     />
@@ -793,7 +793,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
               <div key={propName} className={contentWrapper}>
                 {disableActivitiesInputs && (
                   <Alert
-                    className="mt-2 mb-4 rounded-md"
+                    className="mb-4 mt-2 rounded-md"
                     message={`To edit this field, go to the English version.`}
                     type="warning"
                   />
@@ -918,7 +918,7 @@ const DynamicForm: React.FC<DynamicFormProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-1">
       {isLoading ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-white">
           <div className="flex flex-col items-center">

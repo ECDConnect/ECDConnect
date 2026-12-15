@@ -26,7 +26,7 @@ import { HelpForm } from '@/components/help-form/help-form';
 import { useTenant } from '@/hooks/useTenant';
 import { getLogo, LogoSvgs } from '@/utils/common/svg.utils';
 
-export const PasswordReset: React.FC = () => {
+export const PasswordReset: React.FC<React.PropsWithChildren<unknown>> = () => {
   const [displaySuccess, setDisplaySuccess] = useState<boolean>(false);
   const [sendLinkButtonDisabled, setSendLinkButtonDisabled] =
     useState<boolean>(true);
@@ -172,7 +172,7 @@ export const PasswordReset: React.FC = () => {
                 ]}
                 type={'success'}
               />
-              <Divider className={'mt-4 mb-5'}></Divider>
+              <Divider className={'mb-5 mt-4'}></Divider>
               <div>
                 <Button
                   className={styles.submitButton}

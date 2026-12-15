@@ -30,7 +30,7 @@ import { LearnerDto } from '@/models/classroom/classroom-group.dto';
 
 // TODO: Remove this page and use the one from src/lxp/src/pages/classroom/child-list/child-list.tsx
 export const PrincipalPractitionerChildList: React.FC<
-  ComponentBaseProps
+  React.PropsWithChildren<ComponentBaseProps>
 > = () => {
   const location = useLocation<PractitionerProfileRouteState>();
   const practitionerUserId = location.state.practitionerUserId;

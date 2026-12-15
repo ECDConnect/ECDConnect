@@ -19,7 +19,7 @@ import * as styles from './care-giver-reference-panel-form.styles';
 import { CareGiverReferencePanelFormProps } from './care-giver-reference-panel-form.types';
 
 export const CareGiverReferencePanelForm: React.FC<
-  CareGiverReferencePanelFormProps
+  React.PropsWithChildren<CareGiverReferencePanelFormProps>
 > = ({ careGiverReferencePanelForm, variation, isLoading, onSubmit }) => {
   const [joinReferencePanel, setJoinReferencePanel] = useState<boolean>();
 
@@ -50,7 +50,7 @@ export const CareGiverReferencePanelForm: React.FC<
   };
 
   return (
-    <div className={'h-full bg-white px-4 pt-2 pb-4'}>
+    <div className={'h-full bg-white px-4 pb-4 pt-2'}>
       <Typography
         type={'h1'}
         text={'Caregiver reference panel'}

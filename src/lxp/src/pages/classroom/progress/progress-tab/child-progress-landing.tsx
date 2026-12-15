@@ -45,9 +45,9 @@ interface ChildProgressLandingProps {
   messageReference?: string;
 }
 
-export const ChildProgressLanding: React.FC<ChildProgressLandingProps> = ({
-  messageReference,
-}) => {
+export const ChildProgressLanding: React.FC<
+  React.PropsWithChildren<ChildProgressLandingProps>
+> = ({ messageReference }) => {
   const history = useHistory();
   const dialog = useDialog();
   const appDispatch = useAppDispatch();

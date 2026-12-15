@@ -8,7 +8,7 @@ import { statementsThunkActions } from '@store/statements';
 import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useAppContext } from '@/walkthrougContext';
 
-export const Money: React.FC = () => {
+export const Money: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { isOnline } = useOnlineStatus();
   const [isLoading, setIsLoading] = useState(false);
   const userAuth = useSelector(authSelectors.getAuthUser);

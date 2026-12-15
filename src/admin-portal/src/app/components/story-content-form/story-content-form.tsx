@@ -26,7 +26,9 @@ export interface StoryContentFormProps {
   formType?: string;
 }
 
-const StoryContentForm: React.FC<StoryContentFormProps> = ({
+const StoryContentForm: React.FC<
+  React.PropsWithChildren<StoryContentFormProps>
+> = ({
   contentValue,
   languageId,
   title,
@@ -281,7 +283,7 @@ const StoryContentForm: React.FC<StoryContentFormProps> = ({
   };
 
   const onChange = useCallback(
-    (e, idx) => {
+    (e: any, idx: any) => {
       let newArray = [...storyBookPartsValuesFormatted];
 
       newArray[idx] = {
@@ -298,7 +300,7 @@ const StoryContentForm: React.FC<StoryContentFormProps> = ({
   );
 
   const onQuestionChange = useCallback(
-    (e, idx, id) => {
+    (e: any, idx: any, id: any) => {
       let newArray = [...storyBookPartsQuestionsFormatted];
       newArray[idx] = {
         ...newArray[idx],

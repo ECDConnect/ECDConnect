@@ -18,9 +18,9 @@ interface IncomeStatementProps {
   isLastMonthSubmitted: boolean;
 }
 
-export const IncomeStatements: React.FC<IncomeStatementProps> = ({
-  statements,
-}) => {
+export const IncomeStatements: React.FC<
+  React.PropsWithChildren<IncomeStatementProps>
+> = ({ statements }) => {
   const { isOnline } = useOnlineStatus();
   const {
     state: { stepIndex },

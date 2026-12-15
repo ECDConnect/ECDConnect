@@ -14,7 +14,9 @@ export type ObservationsForChildLandingState = {
   childId: string;
 };
 
-export const ObservationsForChildLanding: React.FC = () => {
+export const ObservationsForChildLanding: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const {
     state: { run: isWalkthrough, stepIndex },

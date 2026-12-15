@@ -15,7 +15,10 @@ interface StepProps {
   getValues?: UseFormGetValues<any>;
 }
 
-export const Step3: React.FC<StepProps> = ({ setValue, getValues }) => {
+export const Step3: React.FC<React.PropsWithChildren<StepProps>> = ({
+  setValue,
+  getValues,
+}) => {
   const acceptedFormats = ['svg', 'png', 'PNG', 'jpg', 'JPG', 'jpeg'];
   const icoAcceptFormat = ['ico'];
   const allowedFileSize = 13631488;
@@ -115,7 +118,7 @@ export const Step3: React.FC<StepProps> = ({ setValue, getValues }) => {
             } </b><span class='text-textMid'>MB</span>`}
             type={'markdown'}
             color="textDark"
-            className="mt-4 mb-2"
+            className="mb-2 mt-4"
           />
           <FormFileInput
             acceptedFormats={icoAcceptFormat}

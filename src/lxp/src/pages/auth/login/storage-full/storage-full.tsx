@@ -3,7 +3,7 @@ import { useHistory } from 'react-router';
 import { useOnlineStatus } from '@hooks/useOnlineStatus';
 import { ExclamationCircleIcon } from '@heroicons/react/solid';
 
-export const StorageFull: React.FC = () => {
+export const StorageFull: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
 

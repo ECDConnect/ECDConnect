@@ -17,7 +17,7 @@ interface JoinOrAddPreschoolModalProps {
   onCancel?: () => void;
 }
 export const JoinOrAddPreschoolModal: React.FC<
-  JoinOrAddPreschoolModalProps
+  React.PropsWithChildren<JoinOrAddPreschoolModalProps>
 > = ({
   onSubmit,
   detailText = `To use this section, please share some details about yourself and your preschool.`,

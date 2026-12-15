@@ -13,7 +13,9 @@ export interface PractitionerFormProps {
   practitionerSetValue?: any;
 }
 
-const PractitionerForm: React.FC<PractitionerFormProps> = ({
+const PractitionerForm: React.FC<
+  React.PropsWithChildren<PractitionerFormProps>
+> = ({
   formKey,
   errors,
   register,

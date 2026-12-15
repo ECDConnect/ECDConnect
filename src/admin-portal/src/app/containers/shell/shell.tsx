@@ -32,7 +32,9 @@ type menuItemProps = {
   item: INavigation;
 };
 
-const MenuItem: React.FC<menuItemProps> = ({ item }) => {
+const MenuItem: React.FC<React.PropsWithChildren<menuItemProps>> = ({
+  item,
+}) => {
   const routeMatch = useRouteMatch(item.route);
 
   return (
@@ -42,7 +44,7 @@ const MenuItem: React.FC<menuItemProps> = ({ item }) => {
         routeMatch
           ? 'bg-tertiary text-white'
           : 'hover:bg-white hover:text-black',
-        'group my-2 mx-1 flex items-center rounded-md px-2 py-2 text-sm font-medium text-white'
+        'group mx-1 my-2 flex items-center rounded-md px-2 py-2 text-sm font-medium text-white'
       )}
     >
       <Icon
@@ -251,7 +253,7 @@ export default function Shell() {
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <div className="darkBackground relative flex w-full max-w-xs flex-1 flex-col pt-5 pb-4">
+            <div className="darkBackground relative flex w-full max-w-xs flex-1 flex-col pb-4 pt-5">
               <Transition.Child
                 as={Fragment}
                 enter="ease-in-out duration-300"
@@ -261,10 +263,10 @@ export default function Shell() {
                 leaveFrom="opacity-100"
                 leaveTo="opacity-0"
               >
-                <div className="absolute top-0 right-0 -mr-12 pt-2">
+                <div className="absolute right-0 top-0 -mr-12 pt-2">
                   <button
                     type="button"
-                    className="focus:outline-none ml-1 flex h-10 w-10 items-center justify-center rounded-full focus:ring-2 focus:ring-inset focus:ring-white"
+                    className="ml-1 flex h-10 w-10 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
                     onClick={() => setSidebarOpen(false)}
                   >
                     <span className="sr-only">Close sidebar</span>
@@ -294,7 +296,7 @@ export default function Shell() {
 
       <div className="darkBackground hidden md:flex md:flex-shrink-0">
         <div className="flex w-64 flex-col">
-          <div className="flex flex-grow flex-col overflow-y-auto pt-5 pb-4">
+          <div className="flex flex-grow flex-col overflow-y-auto pb-4 pt-5">
             <div className="flex flex-shrink-0 flex-col items-center justify-center px-4">
               <div></div>
               <img className="mb-8" src={logo} alt="Login Logo" />
@@ -323,7 +325,7 @@ export default function Shell() {
         <div className="relative z-10 flex h-16 flex-shrink-0 bg-white shadow">
           <button
             type="button"
-            className="focus:outline-none border-r border-gray-200 px-4 text-gray-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
+            className="border-r border-gray-200 px-4 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden"
             onClick={() => setSidebarOpen(true)}
           >
             <span className="sr-only">Open sidebar</span>
@@ -366,7 +368,7 @@ export default function Shell() {
                     <div>
                       <Menu.Button
                         onClick={gotToProfile}
-                        className="focus:outline-none flex max-w-xs items-center rounded-full bg-white text-sm focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        className="flex max-w-xs items-center rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                       >
                         <span className="sr-only">Open user menu</span>
 
@@ -394,7 +396,7 @@ export default function Shell() {
           </div>
         </div>
 
-        <main className="focus:outline-none bg-adminPortalBg relative flex-1 overflow-y-auto">
+        <main className="bg-adminPortalBg relative flex-1 overflow-y-auto focus:outline-none">
           <div className="bg-adminPortalBg h-full">
             <AuthRoutes />
           </div>

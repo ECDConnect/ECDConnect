@@ -11,7 +11,7 @@ import ROUTES from '@/routes/routes';
 import { useAppDispatch } from '@/store';
 import { practitionerThunkActions } from '@/store/practitioner';
 
-export const Training: React.FC = () => {
+export const Training: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { isOnline } = useOnlineStatus();
   const history = useHistory();
   const userData = useSelector(userSelectors.getUser);

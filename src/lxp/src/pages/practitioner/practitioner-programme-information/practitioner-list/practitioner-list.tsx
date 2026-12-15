@@ -34,7 +34,9 @@ import { useTenant } from '@/hooks/useTenant';
 import { invitesThunkActions } from '@/store/invites';
 import { useAppDispatch } from '@/store/config/config';
 
-export const PractitionerList: React.FC<PractitionerListProps> = () => {
+export const PractitionerList: React.FC<
+  React.PropsWithChildren<PractitionerListProps>
+> = () => {
   const location = useLocation<PractitionerListRouteState>();
 
   const history = useHistory();

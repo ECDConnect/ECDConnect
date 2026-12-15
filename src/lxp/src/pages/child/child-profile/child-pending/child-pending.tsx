@@ -39,10 +39,9 @@ import {
   notificationsSelectors,
 } from '@/store/notifications';
 
-export const ChildPending: React.FC<ChildPendingProps> = ({
-  child,
-  childUser,
-}) => {
+export const ChildPending: React.FC<
+  React.PropsWithChildren<ChildPendingProps>
+> = ({ child, childUser }) => {
   const location = useLocation<ChildProfileRouteState>();
   const notificationReference = location?.state?.notificationReference;
   const history = useHistory();

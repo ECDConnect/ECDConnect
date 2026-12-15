@@ -24,7 +24,7 @@ export type ObservationsForChildSkillsProps = {
 };
 
 export const ObservationsForChildSkills: React.FC<
-  ObservationsForChildSkillsProps
+  React.PropsWithChildren<ObservationsForChildSkillsProps>
 > = ({
   currentStep,
   skills,
@@ -46,7 +46,7 @@ export const ObservationsForChildSkills: React.FC<
         render: (submit, cancel) => (
           <div className="p-4">
             <Typography type="h3" color="textDark" text={skillText} />
-            <img className="mt-2 mb-2" src={image} />
+            <img className="mb-2 mt-2" src={image} />
             <Button
               id="skill-pic-close"
               onClick={() => {
@@ -78,7 +78,7 @@ export const ObservationsForChildSkills: React.FC<
       />
       <div
         id="ageGroupIndicator"
-        className={`mt-4 mb-4 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1 bg-${
+        className={`mb-4 mt-4 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1 bg-${
           ageGroup.color || 'secondary'
         }`}
         style={{ height: 'fit-content', width: 'fit-content' }}

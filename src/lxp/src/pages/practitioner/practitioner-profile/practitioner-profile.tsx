@@ -32,7 +32,9 @@ import { JourneyTimeline } from './practitioner-journey/journey-timeline-index';
 import { PublishedFormsList } from './practitioner-journey/published-forms';
 import { ViewPublishedForm } from './practitioner-journey/published-forms/published-form-view';
 
-export const PractitionerProfile: React.FC = () => {
+export const PractitionerProfile: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const [isJourneyFormOpen, setIsJourneyFormOpen] = useState(false);
   const [isJourneyReportOpen, setIsJourneyReportOpen] = useState(false);
   const user = useSelector(userSelectors.getUser);
@@ -294,7 +296,7 @@ export const PractitionerProfile: React.FC = () => {
       />
       {displayError && (
         <Alert
-          className={'mt-5 mb-3'}
+          className={'mb-3 mt-5'}
           message={'Password or Username incorrect. Please try again'}
           type={'error'}
         />

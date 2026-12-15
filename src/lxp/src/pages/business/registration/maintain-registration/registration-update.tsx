@@ -34,7 +34,9 @@ import {
 
 interface RegistrationUpdateProps extends ComponentBaseProps {}
 
-export const RegistrationUpdate: React.FC<RegistrationUpdateProps> = () => {
+export const RegistrationUpdate: React.FC<
+  React.PropsWithChildren<RegistrationUpdateProps>
+> = () => {
   const dialog = useDialog();
   const { isOnline } = useOnlineStatus();
   const history = useHistory();

@@ -48,7 +48,9 @@ import { format, isSameDay, isSameWeek, parseISO } from 'date-fns';
 import { useProgrammePlanningRecommendations } from '@/hooks/useProgrammePlanningRecommendations';
 import { useAppContext } from '@/walkthrougContext';
 
-const ActivitySearch: React.FC<ActivitySearchProps> = ({
+const ActivitySearch: React.FC<
+  React.PropsWithChildren<ActivitySearchProps>
+> = ({
   title,
   subtitle,
   date,
@@ -435,7 +437,7 @@ const ActivitySearch: React.FC<ActivitySearchProps> = ({
             }}
           />
         </SearchHeader>
-        <div className="bg-white px-4 pt-2 pb-8">
+        <div className="bg-white px-4 pb-8 pt-2">
           <Typography
             type="h2"
             text={`Choose a ${title} activity`}

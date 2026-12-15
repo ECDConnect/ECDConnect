@@ -6,7 +6,7 @@ export type ProgressReportingPeriodsNumberProps = {
 };
 
 export const ProgressReportingPeriodsNumber: React.FC<
-  ProgressReportingPeriodsNumberProps
+  React.PropsWithChildren<ProgressReportingPeriodsNumberProps>
 > = ({ numberOfReportingPeriods, setNumberOfReportingPeriods }) => {
   return (
     <>

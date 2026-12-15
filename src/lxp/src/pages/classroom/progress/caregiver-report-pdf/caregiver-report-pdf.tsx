@@ -19,7 +19,7 @@ export type ProgressCaregiverReportPdfProps = {
 };
 
 export const ProgressCaregiverReportPdf: React.FC<
-  ProgressCaregiverReportPdfProps
+  React.PropsWithChildren<ProgressCaregiverReportPdfProps>
 > = ({ childId, reportId, onRendered }) => {
   const { child, detailedReports } = useProgressForChild(childId);
 

@@ -11,7 +11,7 @@ import { TenantContextProvider, TenantThemeProvider } from './hooks/useTenant';
 import { syncThunkActions } from './store/sync';
 import { settingActions } from './store/settings';
 
-const ConfigWrapper: React.FC = () => {
+const ConfigWrapper: React.FC<React.PropsWithChildren<unknown>> = () => {
   const { loading } = useConfig();
   const [loader, setLoader] = useState(true);
 

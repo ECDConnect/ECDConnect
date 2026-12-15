@@ -36,7 +36,9 @@ export type ProgressReportingPeriodsRouteState = {
   messageReference: string;
 };
 
-export const ProgressReportingPeriods: React.FC = () => {
+export const ProgressReportingPeriods: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const { isOnline } = useOnlineStatus();
   const { showMessage } = useSnackbar();
   const appDispatch = useAppDispatch();

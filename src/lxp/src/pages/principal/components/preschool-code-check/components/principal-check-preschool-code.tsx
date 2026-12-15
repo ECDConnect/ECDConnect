@@ -3,9 +3,11 @@ import principalAdminCheckPreschoolCodeImgBottom from '@/assets/principal_presch
 import { useTenant } from '@/hooks/useTenant';
 import { BannerWrapper, Button, Typography, renderIcon } from '@ecdlink/ui';
 
-export const PrincipalCheckPreschoolCode: React.FC<{
-  setPrincipalPreschoolCodeTutorial: (item: boolean) => void;
-}> = ({ setPrincipalPreschoolCodeTutorial }) => {
+export const PrincipalCheckPreschoolCode: React.FC<
+  React.PropsWithChildren<{
+    setPrincipalPreschoolCodeTutorial: (item: boolean) => void;
+  }>
+> = ({ setPrincipalPreschoolCodeTutorial }) => {
   const tenant = useTenant();
   const appName = tenant?.tenant?.applicationName;
 
@@ -56,7 +58,7 @@ export const PrincipalCheckPreschoolCode: React.FC<{
           <Button
             type="filled"
             color="quatenary"
-            className={'mt-1 mb-2 w-11/12'}
+            className={'mb-2 mt-1 w-11/12'}
             onClick={() => setPrincipalPreschoolCodeTutorial(false)}
           >
             {renderIcon('XIcon', 'mr-2 text-white w-5')}

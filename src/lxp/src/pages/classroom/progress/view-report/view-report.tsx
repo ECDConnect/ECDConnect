@@ -21,7 +21,9 @@ export type ProgressViewReportState = {
   reportId: string;
 };
 
-export const ProgressViewReport: React.FC = () => {
+export const ProgressViewReport: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
 
   const { isOnline } = useOnlineStatus();
@@ -128,7 +130,7 @@ export const ProgressViewReport: React.FC = () => {
         />
         <Divider dividerType="dashed" />
         <Typography
-          className="mt-4 mb-4"
+          className="mb-4 mt-4"
           type="h3"
           color="textDark"
           text={'Focus areas:'}
@@ -147,7 +149,7 @@ export const ProgressViewReport: React.FC = () => {
               </div>
               {category.subCategories.map((subCategory) => (
                 <div key={subCategory.id}>
-                  <Divider dividerType="dashed" className="mt-2 mb-2" />
+                  <Divider dividerType="dashed" className="mb-2 mt-2" />
                   <div className="flex flex-row items-center">
                     <ImageWithFallback
                       src={subCategory.imageUrl}
@@ -233,7 +235,7 @@ export const ProgressViewReport: React.FC = () => {
                   </div>
                   {category.subCategories.map((subCategory) => (
                     <div key={subCategory.id}>
-                      <Divider dividerType="dashed" className="mt-2 mb-2" />
+                      <Divider dividerType="dashed" className="mb-2 mt-2" />
                       <div className="flex flex-row items-center">
                         <ImageWithFallback
                           src={subCategory.imageUrl}
@@ -271,7 +273,7 @@ export const ProgressViewReport: React.FC = () => {
               reportId: routeState.reportId,
             })
           }
-          className="mt-4 mb-4 w-full"
+          className="mb-4 mt-4 w-full"
           size="normal"
           color="quatenary"
           type="filled"

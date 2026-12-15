@@ -182,7 +182,7 @@ export default function StoryBookList({
     [endDate, startDate]
   );
 
-  const filterByValue = useCallback((array, value) => {
+  const filterByValue = useCallback((array: any, value: any) => {
     return array?.filter(
       (data) =>
         JSON.stringify(data).toLowerCase().indexOf(value.toLowerCase()) !== -1
@@ -428,7 +428,7 @@ export default function StoryBookList({
               key={`type_` + item?.id}
               className={
                 `${getChipColor(item?.type)}` +
-                ' m-1 rounded-full py-1 px-3 text-xs text-white'
+                ' m-1 rounded-full px-3 py-1 text-xs text-white'
               }
             >
               {item?.type}

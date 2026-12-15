@@ -55,7 +55,9 @@ import { EditWhatsAppConsent } from './edit-whatsAppConsent/edit-whatsAppConsent
 import { useTenant } from '@/hooks/useTenant';
 import { settingSelectors } from '@store/settings';
 
-export const PractitionerAbout: React.FC = () => {
+export const PractitionerAbout: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const location = useLocation<PractitionerAboutRouteState>();
   const history = useHistory();
   const dialog = useDialog();

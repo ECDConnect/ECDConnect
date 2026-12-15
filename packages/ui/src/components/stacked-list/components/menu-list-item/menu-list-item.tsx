@@ -15,10 +15,9 @@ export interface MenuListItemProps extends ComponentBaseProps {
   onClickItem?: (item: MenuListDataItem) => void;
 }
 
-export const MenuListItem: React.FC<MenuListItemProps> = ({
-  item,
-  onClickItem,
-}) => {
+export const MenuListItem: React.FC<
+  React.PropsWithChildren<MenuListItemProps>
+> = ({ item, onClickItem }) => {
   const handleClick = () => {
     item.onActionClick?.() ?? onClickItem?.(item);
   };

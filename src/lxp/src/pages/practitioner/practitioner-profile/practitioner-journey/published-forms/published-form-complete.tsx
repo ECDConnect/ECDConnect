@@ -23,11 +23,9 @@ export type CompletePublishedFormProps = {
   onFormComplete: (visitId: string) => void;
 };
 
-export const CompletePublishedForm: React.FC<CompletePublishedFormProps> = ({
-  assessmentFormData,
-  onBack,
-  onFormComplete,
-}) => {
+export const CompletePublishedForm: React.FC<
+  React.PropsWithChildren<CompletePublishedFormProps>
+> = ({ assessmentFormData, onBack, onFormComplete }) => {
   const appDispatch = useAppDispatch();
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const today = new Date();
@@ -221,7 +219,7 @@ export const CompletePublishedForm: React.FC<CompletePublishedFormProps> = ({
             <Alert type="info" title={currentStepData!.description} />
           )}
 
-          <div className="mt-6 mb-8 space-y-4">
+          <div className="mb-8 mt-6 space-y-4">
             {!!multiInstances[currentStepData!.id]?.length &&
               multiInstances[currentStepData!.id].map((instance, idx) => {
                 const metrics = computeClassroomMetrics(instance.answers || []);
@@ -324,7 +322,7 @@ export const CompletePublishedForm: React.FC<CompletePublishedFormProps> = ({
                 }}
               />
 
-              <div className="mt-auto mb-4">
+              <div className="mb-4 mt-auto">
                 <Button
                   onClick={() => {
                     setMultiInstances((prev) => {
@@ -405,7 +403,7 @@ export const CompletePublishedForm: React.FC<CompletePublishedFormProps> = ({
             color="textMid"
             text={`${assessmentFormData?.description}`}
           />
-          <div className="mt-7 mb-7 flex">
+          <div className="mb-7 mt-7 flex">
             <Typography
               type="h4"
               className="semi-bold m-3"
@@ -469,7 +467,7 @@ export const CompletePublishedForm: React.FC<CompletePublishedFormProps> = ({
         {renderStepContent()}
 
         {!isInEditView && (
-          <div className="mt-auto mb-4">
+          <div className="mb-4 mt-auto">
             <Button
               onClick={handleNext}
               disabled={!isStepComplete || isSubmitting}

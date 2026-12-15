@@ -21,7 +21,9 @@ import { CoachProfileRouteState } from './coach-contact-details.types';
 import ROUTES from '@/routes/routes';
 import WhatsAppIcon from '@/assets/logos/whatsapp';
 
-export const CoachContactDetails: React.FC = () => {
+export const CoachContactDetails: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const coach = useSelector(coachSelectors.getCoach);

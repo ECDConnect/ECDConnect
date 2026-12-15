@@ -14,7 +14,9 @@ interface CoreRadioGroupProps {
   onScroll?: (scrollTop: number) => void;
 }
 
-export const CoreRadioGroup: React.FC<CoreRadioGroupProps> = ({
+export const CoreRadioGroup: React.FC<
+  React.PropsWithChildren<CoreRadioGroupProps>
+> = ({
   colour,
   onChange,
   currentValue,

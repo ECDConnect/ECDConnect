@@ -24,7 +24,7 @@ export interface FormFieldProps {
   ) => void;
 }
 
-const FormField: React.FC<FormFieldProps> = ({
+const FormField: React.FC<React.PropsWithChildren<FormFieldProps>> = ({
   label,
   subLabel,
   nameProp,

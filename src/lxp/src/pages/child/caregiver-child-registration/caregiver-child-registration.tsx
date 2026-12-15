@@ -33,7 +33,7 @@ import { useThunkFetchCall } from '@/hooks/useThunkFetchCall';
 import { ChildrenActions } from '@/store/children/children.actions';
 
 export const CaregiverChildRegistration: React.FC<
-  CaregiverChildRegistrationProps
+  React.PropsWithChildren<CaregiverChildRegistrationProps>
 > = ({ childDetails, caregiverAuthToken }) => {
   const { activeStepKey, canGoBack, goBackOneStep, goToStep } =
     useStepNavigation(CaregiverChildRegistrationSteps.welcome);

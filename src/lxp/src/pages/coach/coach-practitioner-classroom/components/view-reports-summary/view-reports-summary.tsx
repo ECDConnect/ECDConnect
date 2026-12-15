@@ -27,7 +27,9 @@ export type ProgressViewReportsSummaryState = {
   practitionerId: string;
 };
 
-export const CoachProgressViewReportsSummary: React.FC = () => {
+export const CoachProgressViewReportsSummary: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const dialog = useDialog();

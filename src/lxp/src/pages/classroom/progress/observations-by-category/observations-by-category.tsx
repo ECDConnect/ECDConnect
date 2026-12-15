@@ -24,7 +24,9 @@ export type ObservationsByCategoryState = {
   ageGroupId: number;
 };
 
-export const ObservationsByCategory: React.FC = () => {
+export const ObservationsByCategory: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const dialog = useDialog();
@@ -58,7 +60,7 @@ export const ObservationsByCategory: React.FC = () => {
             text={currentSkill.description}
           />
           <ImageWithFallback
-            className="mt-2 mb-2"
+            className="mb-2 mt-2"
             src={currentSkill.supportImage}
           />
           <Button
@@ -101,7 +103,7 @@ export const ObservationsByCategory: React.FC = () => {
       }}
     >
       <div className="mt-2 flex flex-col p-4">
-        <div className="mt-4 mb-4 flex flex-row">
+        <div className="mb-4 mt-4 flex flex-row">
           <div
             className={`flex h-7 flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1 bg-${
               ageGroup.color || 'secondary'
@@ -212,7 +214,7 @@ export const ObservationsByCategory: React.FC = () => {
               setCurrentStep(currentStep + 1);
             }
           }}
-          className="mt-auto mb-4 w-full"
+          className="mb-4 mt-auto w-full"
           size="normal"
           color="quatenary"
           type="filled"

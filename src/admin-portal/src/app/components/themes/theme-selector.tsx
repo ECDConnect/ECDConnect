@@ -23,7 +23,7 @@ export interface ThemeSelectorProps {
   isEdit: boolean;
 }
 
-const ThemeSelector: React.FC<ThemeSelectorProps> = ({
+const ThemeSelector: React.FC<React.PropsWithChildren<ThemeSelectorProps>> = ({
   contentValue,
   languageId,
   title,

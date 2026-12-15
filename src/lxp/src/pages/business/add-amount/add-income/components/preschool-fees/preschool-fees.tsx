@@ -25,12 +25,9 @@ export type PreschoolFeesStep2 = {
   onSubmit: (incomeItems: IncomeItemDto[], statementId?: string) => void;
 };
 
-export const PreschoolFees: React.FC<PreschoolFeesStep2> = ({
-  month,
-  year,
-  classroomGroupIds,
-  onSubmit: parentOnSubmit,
-}) => {
+export const PreschoolFees: React.FC<
+  React.PropsWithChildren<PreschoolFeesStep2>
+> = ({ month, year, classroomGroupIds, onSubmit: parentOnSubmit }) => {
   const history = useHistory();
   const [updatedFees, setUpdatedFees] = useState<
     {

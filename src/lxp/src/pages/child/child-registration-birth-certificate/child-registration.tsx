@@ -22,7 +22,9 @@ import {
 import { useThunkFetchCall } from '@/hooks/useThunkFetchCall';
 import { DocumentsActions } from '@/store/document/document.actions';
 
-export const ChildRegistrationBirthCertificate: React.FC = () => {
+export const ChildRegistrationBirthCertificate: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { getWorkflowStatusIdByEnum, getDocumentTypeIdByEnum } =

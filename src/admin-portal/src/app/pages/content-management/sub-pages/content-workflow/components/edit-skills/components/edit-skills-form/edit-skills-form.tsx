@@ -24,7 +24,9 @@ export interface EditSkillsFormProps {
 
 const contentWrapper = '';
 
-const EditSkillsForm: React.FC<EditSkillsFormProps> = ({
+const EditSkillsForm: React.FC<
+  React.PropsWithChildren<EditSkillsFormProps>
+> = ({
   template,
   handleform,
   setValue,
@@ -108,7 +110,7 @@ const EditSkillsForm: React.FC<EditSkillsFormProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-1">
       {fields}
     </div>
   );

@@ -21,7 +21,9 @@ import { format } from 'date-fns';
 import { useHistory } from 'react-router-dom';
 import ROUTES from '@/routes/routes';
 
-export const IncomeDetailsList: React.FC<IncomeDetailsListProps> = ({
+export const IncomeDetailsList: React.FC<
+  React.PropsWithChildren<IncomeDetailsListProps>
+> = ({
   hideDetails,
   statementTitle,
   incomeItems,

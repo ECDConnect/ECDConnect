@@ -16,7 +16,9 @@ import { useSelector } from 'react-redux';
 import { formatPhonenumberInternational } from '@utils/common/contact-details.utils';
 import WhatsAppIcon from '@/assets/logos/whatsapp';
 
-export const CoachClassesReassigned: React.FC = () => {
+export const CoachClassesReassigned: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const location = useLocation<PractitionerProfileRouteState>();
@@ -54,7 +56,7 @@ export const CoachClassesReassigned: React.FC = () => {
         }
         displayOffline={!isOnline}
       ></BannerWrapper>
-      <div className="mt-4 ml-4 flex w-full items-center">
+      <div className="ml-4 mt-4 flex w-full items-center">
         <div className="bg-alertMain mr-4 grid h-6 w-8 place-items-center rounded-full">
           <Typography
             type={'body'}

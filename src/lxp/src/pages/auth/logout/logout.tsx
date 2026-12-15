@@ -10,7 +10,10 @@ export type LogoutProps = {
   onCancel?: () => void;
 };
 
-export const Logout: React.FC<LogoutProps> = ({ onSubmit, onCancel }) => {
+export const Logout: React.FC<React.PropsWithChildren<LogoutProps>> = ({
+  onSubmit,
+  onCancel,
+}) => {
   const { isOnline } = useOnlineStatus();
   const { resetAuth, resetAppStore, resetUser } = useStoreSetup();
   const history = useHistory();

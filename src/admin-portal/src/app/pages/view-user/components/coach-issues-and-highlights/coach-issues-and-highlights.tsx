@@ -7,12 +7,12 @@ interface CoachesIssuesAndHighlightsProps {
 }
 
 export const CoachIssuesAndHighlights: React.FC<
-  CoachesIssuesAndHighlightsProps
+  React.PropsWithChildren<CoachesIssuesAndHighlightsProps>
 > = ({ summaryData }) => {
   return (
     <div className="mb-6 flex flex-col gap-6 lg:flex-row">
       <div className="border-l-errorMain  border-errorMain w-full rounded-2xl border-2  border-l-8 bg-white lg:w-1/2">
-        <div className="h-full py-6 px-4 sm:px-6 lg:px-8">
+        <div className="h-full px-4 py-6 sm:px-6 lg:px-8">
           {/* Start main area*/}
           <div className="flex flex-row items-center gap-2">
             <ExclamationCircleIcon
@@ -96,7 +96,7 @@ export const CoachIssuesAndHighlights: React.FC<
         </div>
       </div>
       <div className="border-l-successMain  border-successMain w-full rounded-2xl border-2  border-l-8 bg-white lg:w-1/2">
-        <div className="h-full py-6 px-4 sm:px-6 lg:px-8">
+        <div className="h-full px-4 py-6 sm:px-6 lg:px-8">
           {/* Start main area*/}
           <div className="flex flex-row items-center gap-2">
             <StarIcon

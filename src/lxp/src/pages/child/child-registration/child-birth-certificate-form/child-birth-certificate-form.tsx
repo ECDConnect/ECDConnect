@@ -36,7 +36,7 @@ interface ChildChildBirthCertificateFormProps
 }
 
 export const ChildBirthCertificateForm: React.FC<
-  ChildChildBirthCertificateFormProps
+  React.PropsWithChildren<ChildChildBirthCertificateFormProps>
 > = ({
   onSubmit,
   childBirthCertificateForm,

@@ -73,7 +73,7 @@ interface LoginRouteState {
   facebookToken?: string;
 }
 
-export const OaLogin: React.FC = () => {
+export const OaLogin: React.FC<React.PropsWithChildren<unknown>> = () => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const { state } = useLocation<LoginRouteState>();

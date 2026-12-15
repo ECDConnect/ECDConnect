@@ -23,13 +23,6 @@ export default defineConfig(({ mode }) => {
         // msw 0.44 imports this subpath, which the hoisted headers-polyfill
         // no longer exports (webpack 4 ignored package exports maps).
         { find: /^headers-polyfill\/lib$/, replacement: 'headers-polyfill' },
-        // The default (ES5) Ionic loader builds its lazy imports by string
-        // concatenation, which only webpack could follow. The ES2017 build uses
-        // a template literal that Vite can expand (see dynamicImportVarsOptions).
-        {
-          find: /^@ionic\/core\/loader$/,
-          replacement: '@ionic/core/loader/index.es2017.js',
-        },
       ],
     },
     define: {
@@ -52,15 +45,20 @@ export default defineConfig(({ mode }) => {
           globPatterns: ['index.html', 'static/**/*'],
           globIgnores: ['**/*.map'],
           dontCacheBustURLsMatching: /^static\//,
-          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          // The entry chunk must be precached for offline use; the build fails
+          // if it is over this limit. 5 MiB was CRA's default; jsPDF 4 (EC-4614)
+          // took the entry chunk just past it (~5.25 MB). Lazy-loading the PDF
+          // code would shrink the entry chunk and allow lowering this again.
+          maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         },
       }),
       env.HTTPS === 'true' && basicSsl(),
     ],
     optimizeDeps: {
-      // Stencil lazy-loads components relative to its own files
-      // (import(`./${name}.entry.js`)), which pre-bundling would break.
-      exclude: ['@ionic/core', '@ionic/pwa-elements', 'ionicons'],
+      // pwa-elements is a lazy-loading Stencil build: its loader imports
+      // ./<name>.entry.js relative to its own files, which pre-bundling would
+      // break. (Ionic 7 itself ships plain custom elements, so needs nothing.)
+      exclude: ['@ionic/pwa-elements'],
     },
     css: {
       postcss: {
@@ -84,12 +82,6 @@ export default defineConfig(({ mode }) => {
       assetsInlineLimit: 10000,
       sourcemap: env.GENERATE_SOURCEMAP !== 'false',
       target: ['es2020', 'chrome87', 'edge88', 'firefox78', 'safari14'],
-      dynamicImportVarsOptions: {
-        // Ionic 5's Stencil loaders import(`./${bundleId}.entry.js`); let Vite
-        // expand those into chunks (webpack did it via webpackInclude). Vite's
-        // default skips all of node_modules.
-        exclude: [/node_modules\/(?!@ionic\/core\/|ionicons\/)/],
-      },
     },
     test: {
       globals: true,

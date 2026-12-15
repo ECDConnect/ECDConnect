@@ -17,7 +17,9 @@ import { useAppDispatch } from '@store';
 import ROUTES from '@routes/routes';
 import { useEffect } from 'react';
 
-export const CoachSignature: React.FC = () => {
+export const CoachSignature: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const history = useHistory();

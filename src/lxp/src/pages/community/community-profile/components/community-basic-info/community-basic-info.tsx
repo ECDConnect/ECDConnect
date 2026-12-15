@@ -37,9 +37,9 @@ interface ContactDetailsProps {
   onClose?: (item: boolean) => void;
 }
 
-export const CommunityBasicInfo: React.FC<ContactDetailsProps> = ({
-  onClose,
-}) => {
+export const CommunityBasicInfo: React.FC<
+  React.PropsWithChildren<ContactDetailsProps>
+> = ({ onClose }) => {
   const { isOnline } = useOnlineStatus();
   const dispatch = useAppDispatch();
   const dialog = useDialog();

@@ -93,7 +93,9 @@ export type CustomGoogleMapComponentProps = ComponentBaseProps & {
   ) => void;
 };
 
-const CustomGoogleMapComponent: FC<CustomGoogleMapComponentProps> = (props) => {
+const CustomGoogleMapComponent: FC<
+  React.PropsWithChildren<CustomGoogleMapComponentProps>
+> = (props) => {
   const mapRef = useRef();
   const mapIdRef = useRef(`google-map-${(mapInstanceCount += 1)}`);
   const mapInstanceRef = useRef<GoogleMap | null>(null);

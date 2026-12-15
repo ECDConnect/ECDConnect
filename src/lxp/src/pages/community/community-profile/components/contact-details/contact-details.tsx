@@ -24,7 +24,9 @@ interface ContactDetailsProps {
   onClose?: (item: boolean) => void;
 }
 
-export const ContactDetails: React.FC<ContactDetailsProps> = ({ onClose }) => {
+export const ContactDetails: React.FC<
+  React.PropsWithChildren<ContactDetailsProps>
+> = ({ onClose }) => {
   const { isOnline } = useOnlineStatus();
   const dispatch = useAppDispatch();
   const history = useHistory();

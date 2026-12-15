@@ -33,7 +33,9 @@ const eCaresOptions = [
   { text: 'Not sure', value: 'unsure' },
 ];
 
-export const CertificateStep: React.FC<CertificateStepProps> = ({
+export const CertificateStep: React.FC<
+  React.PropsWithChildren<CertificateStepProps>
+> = ({
   onNext,
   setValue,
   onSubmit,

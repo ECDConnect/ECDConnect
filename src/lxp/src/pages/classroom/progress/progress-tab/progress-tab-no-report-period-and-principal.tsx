@@ -8,7 +8,7 @@ interface ProgressTabNoReportPeriodAndPrincipalProps {
 }
 
 export const ProgressTabNoReportPeriodAndPrincipal: React.FC<
-  ProgressTabNoReportPeriodAndPrincipalProps
+  React.PropsWithChildren<ProgressTabNoReportPeriodAndPrincipalProps>
 > = ({ messageReference }) => {
   const history = useHistory();
 

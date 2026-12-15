@@ -40,7 +40,9 @@ interface CreateUserFormProps {
   phoneNumber?: string;
 }
 
-export const CreateUserForm: React.FC<CreateUserFormProps> = ({
+export const CreateUserForm: React.FC<
+  React.PropsWithChildren<CreateUserFormProps>
+> = ({
   closeAction,
   userId,
   token,

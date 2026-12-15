@@ -2,11 +2,9 @@ import { classNames, Typography } from '@ecdlink/ui';
 import { EmprtActivitiesProps } from './empty-activity-filter-result.types';
 import Emoji4 from '@/assets/ECD_Connect_emoji4.svg?react';
 
-export const EmptyActivities: React.FC<EmprtActivitiesProps> = ({
-  title,
-  subTitle,
-  className,
-}) => {
+export const EmptyActivities: React.FC<
+  React.PropsWithChildren<EmprtActivitiesProps>
+> = ({ title, subTitle, className }) => {
   return (
     <div
       className={classNames(

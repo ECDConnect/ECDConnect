@@ -40,9 +40,9 @@ export interface CommunityProfileRouteState {
   isFromReceivedConnections?: boolean;
 }
 
-export const CommunityConnections: React.FC<ReceivedRequestsProps> = ({
-  onClose,
-}) => {
+export const CommunityConnections: React.FC<
+  React.PropsWithChildren<ReceivedRequestsProps>
+> = ({ onClose }) => {
   const { isOnline } = useOnlineStatus();
   const { showMessage } = useSnackbar();
   const dispatch = useAppDispatch();

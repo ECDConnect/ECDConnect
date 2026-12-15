@@ -6,7 +6,9 @@ interface StepProps {
   getValues?: UseFormGetValues<SetupOrgModel>;
 }
 
-export const Step7: React.FC<StepProps> = ({ getValues }) => {
+export const Step7: React.FC<React.PropsWithChildren<StepProps>> = ({
+  getValues,
+}) => {
   return (
     <div className="flex flex-col gap-6">
       <Typography type="h2" color="textDark" text={`Step 7`} />

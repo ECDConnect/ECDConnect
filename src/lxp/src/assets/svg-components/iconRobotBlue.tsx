@@ -147,8 +147,8 @@ const iconRobot = (props: React.SVGProps<SVGSVGElement>) => (
         <path
           d="M42.6211 56.7375C43.3009 60.451 48.0139 62.7606 53.18 61.8549C58.3462 60.9491 62.0169 57.1904 61.3825 53.4316"
           stroke="#FF2180"
-          stroke-width="2"
-          stroke-linecap="round"
+          strokeWidth="2"
+          strokeLinecap="round"
         />
       </g>
     </g>

@@ -24,13 +24,13 @@ import {
   sortListDataItems,
 } from '../calendar.utils';
 import { CalendarAddEventParticipantFormModel } from '../calendar-add-event/calendar-add-event.types';
-import { useWindowSize } from '@reach/window-size';
+import { useWindowSize } from 'react-use';
 import { childrenSelectors } from '@/store/children';
 import { useTenant } from '@/hooks/useTenant';
 import { classroomsSelectors } from '@/store/classroom';
 
 export const CalendarSearchParticipant: React.FC<
-  CalendarSearchParticipantProps
+  React.PropsWithChildren<CalendarSearchParticipantProps>
 > = ({ currentParticipantUsers, customList, onBack, onDone }) => {
   const [filteredData, setFilteredData] = useState<ListDataItem[]>(
     customList || []

@@ -5,7 +5,7 @@ import { renderIcon } from '../../utils/icon-utils';
 import { Typography } from '..';
 import { ButtonProps } from './button.types';
 
-export const Button: React.FC<ButtonProps> = ({
+export const Button: React.FC<React.PropsWithChildren<ButtonProps>> = ({
   id,
   type,
   shape,

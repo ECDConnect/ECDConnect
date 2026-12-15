@@ -40,7 +40,7 @@ import Robot from '@/assets/iconRobot.svg?react';
 import { useAppContext } from '@/walkthrougContext';
 import { ProgrammeDashboardRouteState } from '../programme-dashboard/programme-dashboard.types';
 
-const ProgrammeTiming: React.FC = () => {
+const ProgrammeTiming: React.FC<React.PropsWithChildren<unknown>> = () => {
   const {
     state: { run: isWalkthrough },
   } = useAppContext();

@@ -9,7 +9,9 @@ import { RoleSystemNameEnum, useDialog } from '@ecdlink/core';
 import { DialogPosition } from '@ecdlink/ui';
 import OnlineOnlyModal from '@/modals/offline-sync/online-only-modal';
 
-export const CompleteProfile: React.FC = () => {
+export const CompleteProfile: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const practitioner = useSelector(practitionerSelectors.getPractitioner);
   const userData = useSelector(userSelectors.getUser);
   const history = useHistory();

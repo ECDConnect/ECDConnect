@@ -15,7 +15,7 @@ export type ProgressCaregiverReportWorkingOnNonePageProps = {
 };
 
 export const ProgressCaregiverReportWorkingOnNonePage: React.FC<
-  ProgressCaregiverReportWorkingOnNonePageProps
+  React.PropsWithChildren<ProgressCaregiverReportWorkingOnNonePageProps>
 > = ({
   childFirstName,
   pageNumber,
@@ -38,7 +38,7 @@ export const ProgressCaregiverReportWorkingOnNonePage: React.FC<
           className="mb-2"
         />
         <div
-          className={`bg-quatenary mt-3 ml-auto mt-6 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1`}
+          className={`bg-quatenary ml-auto mt-3 mt-6 flex flex-shrink-0 flex-row items-center justify-between rounded-full px-3 py-1`}
           style={{ height: 'fit-content', width: 'fit-content' }}
         >
           <Typography
@@ -54,7 +54,7 @@ export const ProgressCaregiverReportWorkingOnNonePage: React.FC<
       <Divider dividerType="dashed" className="mb-4" />
       <img
         src={yellowFaceImg}
-        className="mr-auto ml-auto mt-40 mb-10 h-40 w-40"
+        className="mb-10 ml-auto mr-auto mt-40 h-40 w-40"
         alt="yellowFace"
       />
       <Typography
@@ -86,7 +86,7 @@ export const ProgressCaregiverReportWorkingOnNonePage: React.FC<
         <Typography type="body" color="white" text={howToSupport} />
       </Card>
       <p
-        className="font-body text-textDark mt-auto ml-auto"
+        className="font-body text-textDark ml-auto mt-auto"
         style={{ fontSize: '12px', fontWeight: 'bold' }}
       >
         {`Page ${pageNumber} of ${totalPages}`}

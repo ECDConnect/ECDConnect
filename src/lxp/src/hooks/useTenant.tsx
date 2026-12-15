@@ -104,7 +104,9 @@ const Tenants = {
 };
 */
 
-export const TenantContextProvider: React.FC<{}> = ({ children }) => {
+export const TenantContextProvider: React.FC<React.PropsWithChildren<{}>> = ({
+  children,
+}) => {
   const appDispatch = useAppDispatch();
   const [tenant, setTenant] = useState<TenantContextType>({
     tenant: null,
@@ -182,9 +184,9 @@ type TenantThemeProviderProps = {
   defaultThemeUrl: string;
 };
 
-export const TenantThemeProvider: React.FC<TenantThemeProviderProps> = (
-  props
-) => {
+export const TenantThemeProvider: React.FC<
+  React.PropsWithChildren<TenantThemeProviderProps>
+> = (props) => {
   const tenant = useTenant();
 
   const themeUrl =

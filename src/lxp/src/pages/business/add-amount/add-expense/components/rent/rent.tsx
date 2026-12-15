@@ -29,7 +29,7 @@ import { useSelector } from 'react-redux';
 import { statementsSelectors } from '@/store/statements';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const Rent: React.FC<AddExpenseState> = ({
+export const Rent: React.FC<React.PropsWithChildren<AddExpenseState>> = ({
   onBack,
   onSubmit,
   expenseItem,
@@ -141,9 +141,9 @@ export const Rent: React.FC<AddExpenseState> = ({
           title={
             'The cost for using your programme venue. This could be a venue you rent for the programme or a share of your home rental if you are running your programme from home.'
           }
-          className="mt-4 mb-4"
+          className="mb-4 mt-4"
         />
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you pay?
         </label>
         <DatePicker

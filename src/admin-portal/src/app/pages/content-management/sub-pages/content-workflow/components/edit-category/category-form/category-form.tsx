@@ -40,7 +40,7 @@ export interface CategoryFormProps {
 
 const contentWrapper = '';
 
-const CategoryForm: React.FC<CategoryFormProps> = ({
+const CategoryForm: React.FC<React.PropsWithChildren<CategoryFormProps>> = ({
   template,
   handleform,
   setValue,
@@ -243,7 +243,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-1">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-1">
       {fields}
     </div>
   );

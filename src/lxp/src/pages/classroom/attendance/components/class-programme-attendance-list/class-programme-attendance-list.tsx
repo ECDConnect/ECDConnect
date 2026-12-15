@@ -13,7 +13,7 @@ import { ClassProgrammeAttendanceListProps } from './class-programme-attendance-
 import { LearnerDto } from '@/models/classroom/classroom-group.dto';
 
 export const ClassProgrammeAttendanceList: React.FC<
-  ClassProgrammeAttendanceListProps
+  React.PropsWithChildren<ClassProgrammeAttendanceListProps>
 > = ({
   isPrimaryClass,
   classroomGroup,
@@ -123,7 +123,7 @@ export const ClassProgrammeAttendanceList: React.FC<
   return (
     <div className={styles.wrapper}>
       {isMultipleClasses && (
-        <div className={'mt-2 mb-2 flex w-full flex-col '}>
+        <div className={'mb-2 mt-2 flex w-full flex-col '}>
           <Typography
             type={'body'}
             weight={'bold'}

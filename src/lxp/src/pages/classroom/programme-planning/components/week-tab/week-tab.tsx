@@ -1,7 +1,7 @@
 import { classNames, renderIcon, Typography } from '@ecdlink/ui';
 import { WeekTabProps, WeekDayBreakdown } from './week-tab.types';
 
-export const WeekTab: React.FC<WeekTabProps> = ({
+export const WeekTab: React.FC<React.PropsWithChildren<WeekTabProps>> = ({
   steps,
   className,
   activeStepIndex = 0,
@@ -64,7 +64,7 @@ export const WeekTab: React.FC<WeekTabProps> = ({
         return (
           <div
             key={step.weekDay}
-            className={`flex flex-1 flex-shrink flex-row items-center border-b-2 py-4 px-2 border-${
+            className={`flex flex-1 flex-shrink flex-row items-center border-b-2 px-2 py-4 border-${
               isActiveStep ? 'primary' : 'transparent'
             }`}
             onClick={() => handleStepClick(step, idx)}

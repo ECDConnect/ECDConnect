@@ -11,7 +11,9 @@ enum PractitionerChildRegistrationSteps {
   caregiverLink = 2,
 }
 
-export const PractitionerChildRegistration: React.FC = () => {
+export const PractitionerChildRegistration: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const dialog = useDialog();
   const history = useHistory();
   const [childDetails, setChildDetails] = useState<ChildBasicInfoModel>();

@@ -29,7 +29,7 @@ import { notesActions } from '@store/notes';
 import { useStaticData } from '@hooks/useStaticData';
 import { useOnlineStatus } from '@hooks/useOnlineStatus';
 
-export const CreateNote: React.FC<CreateNoteProps> = ({
+export const CreateNote: React.FC<React.PropsWithChildren<CreateNoteProps>> = ({
   noteType,
   userId,
   titleText = 'Add a note',
@@ -140,7 +140,7 @@ export const CreateNote: React.FC<CreateNoteProps> = ({
           />
           <FormInput<CreateNoteFormModel>
             label={'Add some detail'}
-            className={'mt-3 mb-3 bg-white'}
+            className={'mb-3 mt-3 bg-white'}
             textInputType="textarea"
             register={noteFormRegister}
             nameProp={'body'}

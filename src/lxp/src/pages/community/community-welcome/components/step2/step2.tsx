@@ -35,7 +35,7 @@ interface Step1Props {
   isLoading: boolean;
 }
 
-export const Step2: React.FC<Step1Props> = ({
+export const Step2: React.FC<React.PropsWithChildren<Step1Props>> = ({
   setStep,
   setValue,
   shareContactInfo,

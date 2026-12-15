@@ -9,12 +9,9 @@ interface ProfileSkillsProps {
   connectionProfile?: boolean;
 }
 
-export const ProfileSkills: React.FC<ProfileSkillsProps> = ({
-  userName,
-  skills,
-  action,
-  connectionProfile,
-}) => {
+export const ProfileSkills: React.FC<
+  React.PropsWithChildren<ProfileSkillsProps>
+> = ({ userName, skills, action, connectionProfile }) => {
   const renderProfileSkills = useMemo(() => {
     if (skills?.length > 0) {
       return skills?.map((item, index) => {

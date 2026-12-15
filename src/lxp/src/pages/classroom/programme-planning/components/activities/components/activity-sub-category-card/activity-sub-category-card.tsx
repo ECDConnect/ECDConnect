@@ -5,7 +5,7 @@ import { ActivitySubCategoryCardProps } from './activity-sub-category-card.types
 import { classNames } from '@ecdlink/ui';
 
 export const ActivitySubCategoryCard: React.FC<
-  ActivitySubCategoryCardProps
+  React.PropsWithChildren<ActivitySubCategoryCardProps>
 > = ({ subCategory, className }) => {
   const category = useSelector(
     progressTrackingSelectors.getProgressTrackingCategoryBySubCategoryId(

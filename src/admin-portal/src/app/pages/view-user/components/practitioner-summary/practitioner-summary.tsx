@@ -6,13 +6,12 @@ interface PractitionerSummaryProps {
   isPractitioner: boolean;
 }
 
-export const PractitionerSummary: React.FC<PractitionerSummaryProps> = ({
-  summaryData,
-  isPractitioner,
-}) => {
+export const PractitionerSummary: React.FC<
+  React.PropsWithChildren<PractitionerSummaryProps>
+> = ({ summaryData, isPractitioner }) => {
   return (
     <div className="border-l-secondary border-secondary my-6 rounded-2xl border-2  border-l-8 bg-white lg:min-w-0 lg:flex-1">
-      <div className="h-full py-6 px-4 sm:px-6 lg:px-8">
+      <div className="h-full px-4 py-6 sm:px-6 lg:px-8">
         {/* Start main area*/}
         <Typography
           type="h2"

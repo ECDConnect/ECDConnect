@@ -23,10 +23,9 @@ import {
   yesNoOptions,
 } from './edit-programme-form.types';
 
-export const EditProgrammeForm: React.FC<EditProgrammeFormProps> = ({
-  onSubmit,
-  programme,
-}) => {
+export const EditProgrammeForm: React.FC<
+  React.PropsWithChildren<EditProgrammeFormProps>
+> = ({ onSubmit, programme }) => {
   const {
     getValues: getProgrammeFormValues,
     setValue: setProgrammeFormValue,

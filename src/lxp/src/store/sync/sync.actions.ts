@@ -129,6 +129,43 @@ const PRACTITIONER_SYNC_STEPS: SyncStep[] = [
   },
 ];
 
+/**
+ * Offline uploads for a coach who has no practitioner record.
+ * Walkthrough steps stay on the principal and practitioner lists: they call
+ * update_practitioner, which the Coach role does not have.
+ */
+const COACH_SYNC_STEPS: SyncStep[] = [
+  { title: 'User', action: userThunkActions.syncUser },
+  { title: 'Calendar', action: calendarThunkActions.upsertCalendarEvents },
+  {
+    title: 'Calendar events',
+    action: calendarThunkActions.cancelCalendarEvent,
+  },
+  { title: 'API errors', action: queryErrorsThunkActions.upsertQueryErrors },
+  { title: 'Analytics', action: analyticsThunkActions.pushAnalytics },
+  { title: 'User flags', action: userFlagsThunkActions.syncUserFlags },
+  { title: 'Children', action: childrenThunkActions.upsertChildren },
+  { title: 'Documents', action: documentThunkActions.createDocument },
+  { title: 'Notes', action: notesThunkActions.upsertNotes },
+  { title: 'PQAs', action: pqaThunkActions.addVisitFormData },
+  {
+    title: 'PQAs Support Visits',
+    action: pqaThunkActions.addSupportVisitFormData,
+  },
+  {
+    title: 'PQAs Requested Support Visits',
+    action: pqaThunkActions.addRequestedSupportVisitFormData,
+  },
+  {
+    title: 'PQAs Follow up Visits',
+    action: pqaThunkActions.addFollowUpVisitForPractitioner,
+  },
+  {
+    title: 'ReAccreditation Follow up Visits',
+    action: pqaThunkActions.addReAccreditationFollowUpVisitForPractitioner,
+  },
+];
+
 // --- Helpers ---
 
 const isNetworkError = (error: unknown): boolean => {
@@ -219,6 +256,14 @@ export const syncOfflineDataForPractitioner = createAsyncThunk<
   ThunkApiType<RootState>
 >('sync/offlineDataForPractitioner', async (_, api) =>
   runSyncSequence(PRACTITIONER_SYNC_STEPS, api)
+);
+
+export const syncOfflineDataForCoach = createAsyncThunk<
+  void,
+  void,
+  ThunkApiType<RootState>
+>('sync/offlineDataForCoach', async (_, api) =>
+  runSyncSequence(COACH_SYNC_STEPS, api)
 );
 
 export const pullRemoteChanges = createAsyncThunk<
@@ -450,8 +495,12 @@ export const triggerBackgroundSync = createAsyncThunk<
       ).unwrap();
 
       if (includeOfflineSyncData) {
+        // A coach who is also a principal or practitioner keeps that list.
+        // Walkthrough uploads on those lists require update_practitioner.
         const syncAction = practitioner?.isPrincipal
           ? syncOfflineData
+          : isCoach && !practitioner
+          ? syncOfflineDataForCoach
           : syncOfflineDataForPractitioner;
         await dispatch(syncAction()).unwrap();
       }

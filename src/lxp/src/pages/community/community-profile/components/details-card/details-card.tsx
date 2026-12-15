@@ -13,7 +13,9 @@ interface DetailsCardProps {
   connectionProfile?: boolean;
 }
 
-export const DetailsCard: React.FC<DetailsCardProps> = ({
+export const DetailsCard: React.FC<
+  React.PropsWithChildren<DetailsCardProps>
+> = ({
   title,
   detailOne,
   detailTwo,

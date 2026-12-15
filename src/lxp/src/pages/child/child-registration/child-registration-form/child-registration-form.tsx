@@ -23,11 +23,9 @@ const yesNoOptions = [
   { text: 'No', value: false },
 ];
 
-export const ChildRegistrationForm: React.FC<ChildRegistrationFormProps> = ({
-  variation,
-  onSubmit,
-  childRegisterForm,
-}) => {
+export const ChildRegistrationForm: React.FC<
+  React.PropsWithChildren<ChildRegistrationFormProps>
+> = ({ variation, onSubmit, childRegisterForm }) => {
   const [contentConsentTypeEnum, setContentConsentTypeEnum] =
     useState<ContentConsentTypeEnum>(ContentConsentTypeEnum.PhotoPermissions);
   const [presentArticle, setPresentArticle] = useState<boolean>(false);

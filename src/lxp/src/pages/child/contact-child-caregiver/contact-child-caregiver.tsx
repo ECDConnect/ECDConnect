@@ -22,7 +22,9 @@ import { attendanceColor } from './contact-child-caregiver.styles';
 import { ContactChildCaregiverState } from './contact-child-caregiver.types';
 import ROUTES from '@routes/routes';
 
-export const ContactChildCaregiver: React.FC = () => {
+export const ContactChildCaregiver: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const { state: locationState } = useLocation<ContactChildCaregiverState>();

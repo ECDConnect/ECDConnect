@@ -76,7 +76,9 @@ export const IntialStoreSetupContext =
     {} as IntialStoreSetupContextValues
   );
 
-const InitialStoreSetup: React.FC = ({ children }) => {
+const InitialStoreSetup: React.FC<React.PropsWithChildren<unknown>> = ({
+  children,
+}) => {
   const appDispatch = useAppDispatch();
   const isOnline = useSelector(settingSelectors.getIsOnline);
   const [initLoading, setInitLoading] = useState(false);

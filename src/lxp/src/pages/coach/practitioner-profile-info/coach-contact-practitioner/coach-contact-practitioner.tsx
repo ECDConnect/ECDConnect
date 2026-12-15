@@ -23,7 +23,9 @@ import OnlineOnlyModal from '../../../../modals/offline-sync/online-only-modal';
 import { useTenant } from '@/hooks/useTenant';
 import WhatsAppIcon from '@/assets/logos/whatsapp';
 
-export const CoachContactPractitioner: React.FC = () => {
+export const CoachContactPractitioner: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const dialog = useDialog();
   const { showMessage } = useSnackbar();

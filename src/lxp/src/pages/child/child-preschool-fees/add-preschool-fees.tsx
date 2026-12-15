@@ -33,10 +33,9 @@ export interface AddPreschoolFeesProps {
   childId: string;
 }
 
-export const AddPreschoolFees: React.FC<AddPreschoolFeesProps> = ({
-  onBack,
-  childId,
-}) => {
+export const AddPreschoolFees: React.FC<
+  React.PropsWithChildren<AddPreschoolFeesProps>
+> = ({ onBack, childId }) => {
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();
   const { showMessage } = useSnackbar();

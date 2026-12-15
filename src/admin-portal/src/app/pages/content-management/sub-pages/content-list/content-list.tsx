@@ -193,7 +193,7 @@ export default function ContentList({
     [endDate, startDate]
   );
 
-  const filterByValue = useCallback((array, value) => {
+  const filterByValue = useCallback((array: any, value: any) => {
     return array?.filter(
       (data) =>
         JSON.stringify(data).toLowerCase().indexOf(value.toLowerCase()) !== -1

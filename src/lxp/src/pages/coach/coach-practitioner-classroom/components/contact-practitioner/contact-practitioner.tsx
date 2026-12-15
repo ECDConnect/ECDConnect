@@ -27,11 +27,9 @@ interface ContactPractitionerProps {
   onClose: () => void;
 }
 
-export const ContactPractitioner: React.FC<ContactPractitionerProps> = ({
-  practitionerId,
-  notification,
-  onClose,
-}) => {
+export const ContactPractitioner: React.FC<
+  React.PropsWithChildren<ContactPractitionerProps>
+> = ({ practitionerId, notification, onClose }) => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const dialog = useDialog();

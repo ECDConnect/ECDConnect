@@ -29,7 +29,9 @@ import { IconInformationIndicator } from '../../classroom/programme-planning/com
 import { LearnerDto } from '@/models/classroom/classroom-group.dto';
 
 // TODO: Remove this page and use the one from src/lxp/src/pages/classroom/child-list/child-list.tsx
-export const CoachPractitionerChildList: React.FC<ComponentBaseProps> = () => {
+export const CoachPractitionerChildList: React.FC<
+  React.PropsWithChildren<ComponentBaseProps>
+> = () => {
   const location = useLocation<PractitionerProfileRouteState>();
   const practitionerId = location.state.practitionerId;
   const practitioners = useSelector(practitionerSelectors.getPractitioners);

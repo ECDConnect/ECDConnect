@@ -22,10 +22,9 @@ import { cloneDeep } from 'lodash';
 import { VerifyPhoneNumberAuthCode } from '@/components/user-registration/components/verify-phone-number';
 import { authThunkActions } from '@/store/auth';
 
-export const EditCellPhoneNumber: React.FC<EditCellPhoneNUmberProps> = ({
-  setEditiCellPhoneNumber,
-  user,
-}) => {
+export const EditCellPhoneNumber: React.FC<
+  React.PropsWithChildren<EditCellPhoneNUmberProps>
+> = ({ setEditiCellPhoneNumber, user }) => {
   const { isOnline } = useOnlineStatus();
   const appDispatch = useAppDispatch();
   const [isWhatsappNumber, setIsWhatsappNumber] = useState(true);
@@ -172,7 +171,7 @@ export const EditCellPhoneNumber: React.FC<EditCellPhoneNUmberProps> = ({
                 error={!!errors.cellphone ? errors.cellphone : undefined}
               />
             </div>
-            <div className="mt-4 -mb-4 h-full w-full self-end">
+            <div className="-mb-4 mt-4 h-full w-full self-end">
               <Button
                 size="normal"
                 className="mb-4 w-full"

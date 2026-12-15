@@ -27,7 +27,7 @@ const baseProgressReportListItem: ListItemProps = {
 };
 
 export const CoachChildProgressReportAlert: React.FC<
-  CoachChildProgressReportAlertProps
+  React.PropsWithChildren<CoachChildProgressReportAlertProps>
 > = ({ child }) => {
   const history = useHistory();
 

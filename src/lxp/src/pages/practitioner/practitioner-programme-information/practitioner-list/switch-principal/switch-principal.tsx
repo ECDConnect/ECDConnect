@@ -29,7 +29,9 @@ import {
 } from '@/schemas/practitioner/switch-principal';
 import { classroomsSelectors } from '@/store/classroom';
 
-export const SwitchPrincipal: React.FC<SwapPrincipalProps> = () => {
+export const SwitchPrincipal: React.FC<
+  React.PropsWithChildren<SwapPrincipalProps>
+> = () => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const { isOnline } = useOnlineStatus();

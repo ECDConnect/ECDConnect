@@ -36,7 +36,7 @@ export const SmsProviders = {
   SMSPortal: 'SMSPortal',
 };
 
-export const Step5: React.FC<StepProps> = ({
+export const Step5: React.FC<React.PropsWithChildren<StepProps>> = ({
   register,
   errors,
   setValue,
@@ -233,7 +233,7 @@ export const Step5: React.FC<StepProps> = ({
 
   return (
     <div>
-      <div className="mt-12 mb-2 flex items-center gap-4">
+      <div className="mb-2 mt-12 flex items-center gap-4">
         <div className="bg-tertiary justify-enter flex h-12 w-12 items-center rounded-full p-2">
           <ChatIcon className="h-8 w-8 text-white" />
         </div>

@@ -35,7 +35,9 @@ import { useHolidays } from '@/hooks/useHolidays';
 import { useMonthlyAttendanceSummary } from '@/hooks/useMonthlyAttendanceSummary';
 import YellowSmile from '@/assets/emoji_yellow_bigsmile.svg?react';
 
-export const AttendanceReport: React.FC<AttendanceReportProps> = ({
+export const AttendanceReport: React.FC<
+  React.PropsWithChildren<AttendanceReportProps>
+> = ({
   classroom,
   currentClassroomGroup,
   classroomGroups,

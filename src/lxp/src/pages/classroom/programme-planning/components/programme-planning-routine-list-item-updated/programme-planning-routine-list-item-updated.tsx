@@ -27,7 +27,7 @@ import { practitionerSelectors } from '@/store/practitioner';
 import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 
 export const ProgrammePlanningRoutineListItemUpdated: React.FC<
-  ProgrammePlanningRoutineListItemProps
+  React.PropsWithChildren<ProgrammePlanningRoutineListItemProps>
 > = ({ routineItem, onClick, disabled, day, selectedDate, storyBookId }) => {
   const dialog = useDialog();
 
@@ -158,7 +158,7 @@ export const ProgrammePlanningRoutineListItemUpdated: React.FC<
       routineItem.name === DailyRoutineItemType.freePlay
     ) {
       return (
-        <Card className="bg-primaryAccent1 w-full rounded-xl py-4 px-2">
+        <Card className="bg-primaryAccent1 w-full rounded-xl px-2 py-4">
           <div className={'flex w-full flex-row items-center justify-between'}>
             <Typography
               type={'help'}
@@ -180,7 +180,7 @@ export const ProgrammePlanningRoutineListItemUpdated: React.FC<
     }
     if (!activity?.name && !isPastDay()) {
       return (
-        <Card className="border-secondary w-full rounded-xl border-2 bg-white py-4 px-2">
+        <Card className="border-secondary w-full rounded-xl border-2 bg-white px-2 py-4">
           <div
             className={
               'ml-4 flex w-full flex-row items-center justify-start gap-4'
@@ -204,7 +204,7 @@ export const ProgrammePlanningRoutineListItemUpdated: React.FC<
       );
     } else if (!activity?.name && isPastDay()) {
       return (
-        <Card className="bg-primaryAccent2 w-full rounded-xl py-4 px-2">
+        <Card className="bg-primaryAccent2 w-full rounded-xl px-2 py-4">
           <div
             className={
               'ml-4 flex w-full flex-row items-center justify-start gap-4'
@@ -226,7 +226,7 @@ export const ProgrammePlanningRoutineListItemUpdated: React.FC<
       );
     } else {
       return (
-        <Card className="bg-secondary w-full rounded-xl py-4 px-2">
+        <Card className="bg-secondary w-full rounded-xl px-2 py-4">
           <div className={'flex w-full flex-row items-center justify-between'}>
             {routineItem.name === 'Story book' ? (
               <Typography

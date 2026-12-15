@@ -21,7 +21,7 @@ import { useDialog } from '@ecdlink/core';
 import { PostalCodeModal } from './components/portal-code-modal/postal-code-modal';
 
 export const CareGiverChildInformationForm: React.FC<
-  CareGiverChildInformationFormProps
+  React.PropsWithChildren<CareGiverChildInformationFormProps>
 > = ({ careGiverInformation, onSubmit, canEdit, enableReadOnlyMode }) => {
   const [readonly, setReadonly] = useState(enableReadOnlyMode);
 

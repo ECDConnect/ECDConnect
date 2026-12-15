@@ -28,7 +28,9 @@ interface ProgrammeBaseListItemProps extends ComponentBaseProps {
   overwritePostSlotRender?: () => JSX.Element;
 }
 
-export const ProgrammeBaseListItem: React.FC<ProgrammeBaseListItemProps> = ({
+export const ProgrammeBaseListItem: React.FC<
+  React.PropsWithChildren<ProgrammeBaseListItemProps>
+> = ({
   className = '',
   dividerType = 'none',
   dividerColor = 'uiLight',

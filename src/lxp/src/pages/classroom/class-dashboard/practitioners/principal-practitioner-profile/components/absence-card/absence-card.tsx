@@ -25,7 +25,9 @@ interface AbsenceCardProps {
   practitionerUserId: string;
 }
 
-export const AbsenceCard: React.FC<AbsenceCardProps> = ({
+export const AbsenceCard: React.FC<
+  React.PropsWithChildren<AbsenceCardProps>
+> = ({
   className,
   practitioner,
   handleReassignClass,

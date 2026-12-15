@@ -29,7 +29,9 @@ import TransparentLayer from '../../../assets/TransparentLayer.png';
 import { usePractitionerNotification } from '@/hooks/usePractitionerNotification';
 import { ClassroomDto } from '@/models/classroom/classroom.dto';
 
-export const EditPractitionerProfile: React.FC = () => {
+export const EditPractitionerProfile: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const dialog = useDialog();

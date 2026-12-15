@@ -111,7 +111,7 @@ export const Step10ReAccreditation = ({
   const dialog = useDialog();
 
   const onOptionSelected = useCallback(
-    (value, index) => {
+    (value: any, index: any) => {
       const currentQuestion = questions[index];
 
       const updatedQuestions = questions.map((question, currentIndex) => {

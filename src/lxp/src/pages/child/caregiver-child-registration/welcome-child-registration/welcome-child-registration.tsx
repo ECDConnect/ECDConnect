@@ -18,7 +18,7 @@ interface WelcomeChildRegistrationProps extends ComponentBaseProps {
 }
 
 export const WelcomeChildRegistration: React.FC<
-  WelcomeChildRegistrationProps
+  React.PropsWithChildren<WelcomeChildRegistrationProps>
 > = ({ childDetails, onSubmit }) => {
   const theme = useTheme();
 

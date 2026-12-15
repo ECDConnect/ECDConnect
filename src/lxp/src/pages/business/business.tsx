@@ -25,7 +25,7 @@ import { Resources } from './components/resources/resources';
 import { RegistrationLanding } from './registration/maintain-registration/registration-landing';
 import ROUTES from '@/routes/routes';
 
-export const Business: React.FC = () => {
+export const Business: React.FC<React.PropsWithChildren<unknown>> = () => {
   const history = useHistory();
   const { state } = useLocation<ClassDashboardRouteState>();
   const date = format(new Date(), 'EEEE, d LLLL');

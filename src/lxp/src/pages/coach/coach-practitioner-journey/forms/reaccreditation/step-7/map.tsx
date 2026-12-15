@@ -21,7 +21,10 @@ const getInfo = (
     item?.types.find((currentType) => currentType.includes(type))
   )?.short_name;
 
-export const Step7Map: React.FC<Step7MapProps> = ({ onClose, onSubmit }) => {
+export const Step7Map: React.FC<React.PropsWithChildren<Step7MapProps>> = ({
+  onClose,
+  onSubmit,
+}) => {
   const [formattedAddress, setFormattedAddress] = useState('');
 
   const saveAddress = () => {

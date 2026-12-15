@@ -10,7 +10,7 @@ import {
 import ProgrammeBaseListItem from '../programme-base-list-item/programme-base-list-item';
 
 export const ProgrammePlanningRoutineListItem: React.FC<
-  ProgrammePlanningRoutineListItemProps
+  React.PropsWithChildren<ProgrammePlanningRoutineListItemProps>
 > = ({ routineItem, onClick, day }) => {
   const routineType = getRoutineItemType(routineItem.name);
   const canLinkActionToType =

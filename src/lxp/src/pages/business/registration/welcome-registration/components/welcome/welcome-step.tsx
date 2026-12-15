@@ -19,7 +19,9 @@ interface WelcomeStepProps {
   onNext: () => void;
 }
 
-export const WelcomeStep: React.FC<WelcomeStepProps> = ({ onNext }) => {
+export const WelcomeStep: React.FC<
+  React.PropsWithChildren<WelcomeStepProps>
+> = ({ onNext }) => {
   const history = useHistory();
   const dialog = useDialog();
   const practitioner = useSelector(practitionerSelectors.getPractitioner);

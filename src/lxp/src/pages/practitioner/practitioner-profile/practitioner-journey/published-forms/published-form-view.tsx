@@ -29,7 +29,7 @@ export type ViewPublishedFormProps = {
 };
 
 type FeedbackSectionProps = {
-  icon: React.FC<React.SVGProps<SVGSVGElement>>;
+  icon: React.FC<React.PropsWithChildren<React.SVGProps<SVGSVGElement>>>;
   bg: string;
   color: Colours;
   title: string;
@@ -39,7 +39,9 @@ type FeedbackSectionProps = {
   iconColor: Colours;
 };
 
-const FeedbackSection: React.FC<FeedbackSectionProps> = ({
+const FeedbackSection: React.FC<
+  React.PropsWithChildren<FeedbackSectionProps>
+> = ({
   icon: Icon,
   bg,
   color,
@@ -78,9 +80,9 @@ const FeedbackSection: React.FC<FeedbackSectionProps> = ({
   );
 };
 
-export const ViewPublishedForm: React.FC<ViewPublishedFormProps> = ({
-  onBack,
-}) => {
+export const ViewPublishedForm: React.FC<
+  React.PropsWithChildren<ViewPublishedFormProps>
+> = ({ onBack }) => {
   const { isOnline } = useOnlineStatus();
   const dialog = useDialog();
   const location = useLocation<PractitionerProfileRouteState>();

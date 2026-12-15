@@ -5,7 +5,9 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 import { useHistory, useLocation } from 'react-router-dom';
 import { CalendarAddEventPageState } from './calendar-add-event.types';
 
-export const CalendarAddEvent: React.FC = () => {
+export const CalendarAddEvent: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { isOnline } = useOnlineStatus();
   const { state: routeState } = useLocation<CalendarAddEventPageState>();

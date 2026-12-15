@@ -6,10 +6,9 @@ interface CommunicationDialogProps {
   onClose: () => void;
 }
 
-export const CommunicationDialog: React.FC<CommunicationDialogProps> = ({
-  onSelect,
-  onClose,
-}) => {
+export const CommunicationDialog: React.FC<
+  React.PropsWithChildren<CommunicationDialogProps>
+> = ({ onSelect, onClose }) => {
   return (
     <ActionModal
       customIcon={<img src={iconRobotImage} className="h-16 w-16" alt="" />}

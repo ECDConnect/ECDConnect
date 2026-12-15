@@ -74,7 +74,9 @@ import { practitionerSelectors } from '@/store/practitioner';
 import { useUserPermissions } from '@/hooks/useUserPermissions';
 import { useIsTrialPeriod } from '@/hooks/useIsTrialPeriod';
 
-export const DailyRoutine: React.FC<DailyRoutineProps> = ({
+export const DailyRoutine: React.FC<
+  React.PropsWithChildren<DailyRoutineProps>
+> = ({
   programme,
   currentDailyProgramme: dailyProgramme,
   setSelectedDate,

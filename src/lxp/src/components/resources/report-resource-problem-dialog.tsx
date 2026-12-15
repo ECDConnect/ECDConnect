@@ -25,7 +25,7 @@ interface ReportResourceProblemDialogProps {
 }
 
 export const ReportResourceProblemDialog: React.FC<
-  ReportResourceProblemDialogProps
+  React.PropsWithChildren<ReportResourceProblemDialogProps>
 > = ({ contentId, dataFree, link, onClose, onSaveSuccess, onSaveError }) => {
   const appDispatch = useAppDispatch();
   const [problemType, setProblemType] = useState<ResourceProblemType | ''>('');

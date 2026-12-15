@@ -22,10 +22,9 @@ export interface EditPreschoolFeeProps {
   incomeItem: IncomeItemDto;
 }
 
-export const EditPreschoolFees: React.FC<EditPreschoolFeeProps> = ({
-  onBack,
-  incomeItem,
-}) => {
+export const EditPreschoolFees: React.FC<
+  React.PropsWithChildren<EditPreschoolFeeProps>
+> = ({ onBack, incomeItem }) => {
   const history = useHistory();
   const appDispatch = useAppDispatch();
   const { isOnline } = useOnlineStatus();

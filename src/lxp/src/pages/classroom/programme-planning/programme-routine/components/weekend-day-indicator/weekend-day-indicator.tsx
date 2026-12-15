@@ -9,11 +9,9 @@ interface HolidayProps {
   setSelectedDate: (date: Date) => void;
 }
 
-export const WeekendDayIndicator: React.FC<HolidayProps> = ({
-  date,
-  nextProgrammeDaysWithoutActivity,
-  setSelectedDate,
-}) => {
+export const WeekendDayIndicator: React.FC<
+  React.PropsWithChildren<HolidayProps>
+> = ({ date, nextProgrammeDaysWithoutActivity, setSelectedDate }) => {
   const isSaturdayDay = isSaturday(new Date(date!));
 
   return (
@@ -61,7 +59,7 @@ export const WeekendDayIndicator: React.FC<HolidayProps> = ({
                 )
               : setSelectedDate(nextMonday(new Date(date)))
           }
-          className={'mt-4 mb-4 w-full'}
+          className={'mb-4 mt-4 w-full'}
         >
           {renderIcon('ClipboardListIcon', `w-5 h-5 text-secondary`)}
           <Typography

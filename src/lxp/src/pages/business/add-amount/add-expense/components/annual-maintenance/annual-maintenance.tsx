@@ -29,11 +29,9 @@ import { useSelector } from 'react-redux';
 import { statementsSelectors } from '@/store/statements';
 import { getMonthName } from '@/utils/classroom/attendance/track-attendance-utils';
 
-export const AnnualMaintenance: React.FC<AddExpenseState> = ({
-  onBack,
-  onSubmit,
-  expenseItem,
-}) => {
+export const AnnualMaintenance: React.FC<
+  React.PropsWithChildren<AddExpenseState>
+> = ({ onBack, onSubmit, expenseItem }) => {
   const {
     trigger,
     control,
@@ -143,9 +141,9 @@ export const AnnualMaintenance: React.FC<AddExpenseState> = ({
           title={
             'Costs to maintain or improve your business (e.g. building, painting, and buying items like tables and chairs).'
           }
-          className="mt-4 mb-4"
+          className="mb-4 mt-4"
         />
-        <label className="text-md text-textDark mt-2 mb-1 block font-semibold">
+        <label className="text-md text-textDark mb-1 mt-2 block font-semibold">
           When did you pay?
         </label>
         <DatePicker

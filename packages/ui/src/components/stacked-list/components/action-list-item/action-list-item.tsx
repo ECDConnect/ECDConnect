@@ -11,11 +11,9 @@ export interface ActionListItemProps {
   onClickItem?: (item: any) => void;
 }
 
-export const ActionListItem: React.FC<ActionListItemProps> = ({
-  item,
-  id,
-  onClickItem,
-}) => {
+export const ActionListItem: React.FC<
+  React.PropsWithChildren<ActionListItemProps>
+> = ({ item, id, onClickItem }) => {
   const getIcon = (iconType: string) => {
     return renderIcon(
       iconType,

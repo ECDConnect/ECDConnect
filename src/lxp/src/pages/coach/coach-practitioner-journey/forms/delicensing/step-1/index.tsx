@@ -45,7 +45,7 @@ export const Step1Delicensing = ({
   const { isOnline } = useOnlineStatus();
 
   const onOptionSelected = useCallback(
-    (value, index) => {
+    (value: any, index: any) => {
       const currentQuestion = questions[index];
 
       let updatedQuestions = questions.map((question) => {
@@ -117,7 +117,7 @@ export const Step1Delicensing = ({
       />
       <Divider dividerType="dashed" className="my-4" />
       <Typography
-        className="mt-4 mb-4"
+        className="mb-4 mt-4"
         type="body"
         text={replaceBraces(question1.question, firstName)}
         color="textDark"

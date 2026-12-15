@@ -7,11 +7,13 @@ import { useSelector } from 'react-redux';
 import { classroomsSelectors } from '@/store/classroom';
 import { useState } from 'react';
 
-export const ProgressTabNoChildren: React.FC<{
-  canAddChildren: boolean;
-  isOnline: boolean;
-  showOnlineOnly: () => void;
-}> = ({ canAddChildren, isOnline, showOnlineOnly }) => {
+export const ProgressTabNoChildren: React.FC<
+  React.PropsWithChildren<{
+    canAddChildren: boolean;
+    isOnline: boolean;
+    showOnlineOnly: () => void;
+  }>
+> = ({ canAddChildren, isOnline, showOnlineOnly }) => {
   const history = useHistory();
 
   const classroom = useSelector(classroomsSelectors.getClassroom);

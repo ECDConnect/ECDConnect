@@ -41,13 +41,9 @@ import {
 import { ClassroomGroupDto } from '@/models/classroom/classroom-group.dto';
 import ROUTES from '@/routes/routes';
 
-export const EditPlaygroupForm: React.FC<EditPlaygroupProps> = ({
-  isNew,
-  playgroup,
-  title = 'Playgroup',
-  onDelete,
-  onSubmit,
-}) => {
+export const EditPlaygroupForm: React.FC<
+  React.PropsWithChildren<EditPlaygroupProps>
+> = ({ isNew, playgroup, title = 'Playgroup', onDelete, onSubmit }) => {
   const appDispatch = useAppDispatch();
   const history = useHistory();
   const classroom = useSelector(classroomsSelectors.getClassroom);

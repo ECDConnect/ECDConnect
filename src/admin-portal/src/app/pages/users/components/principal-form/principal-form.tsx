@@ -7,7 +7,7 @@ export interface PrincipalFormProps {
   register: UseFormRegister<any>;
 }
 
-const PrincipalForm: React.FC<PrincipalFormProps> = ({
+const PrincipalForm: React.FC<React.PropsWithChildren<PrincipalFormProps>> = ({
   formKey,
   errors,
   register,
@@ -15,7 +15,7 @@ const PrincipalForm: React.FC<PrincipalFormProps> = ({
   return (
     <form key={formKey} className="space-y-8 divide-y divide-gray-200">
       <div className="space-y-8 divide-y divide-gray-200">
-        <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-6">
           <div className="sm:col-span-3">
             <FormField
               label={'Attendance Register Link'}

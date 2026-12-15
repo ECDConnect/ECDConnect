@@ -46,7 +46,9 @@ import {
 
 import * as styles from './coach-registration.styles';
 
-export const CoachRegistration: React.FC = () => {
+export const CoachRegistration: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const appDispatch = useAppDispatch();
   const { resetAppStore, resetAuth } = useStoreSetup();
 
@@ -202,7 +204,7 @@ export const CoachRegistration: React.FC = () => {
           )}
 
           <Button
-            className={'mt-4 mb-4'}
+            className={'mb-4 mt-4'}
             type={'outlined'}
             color={'primary'}
             background={'transparent'}
@@ -356,7 +358,7 @@ export const CoachRegistration: React.FC = () => {
           <Divider
             title={'Already have a Funda App account?'}
             dividerType={'solid'}
-            className={'mt-2 mb-2'}
+            className={'mb-2 mt-2'}
           />
 
           <Button
@@ -422,7 +424,7 @@ export const CoachRegistration: React.FC = () => {
       </Dialog>
       {!isOnline && (
         <Alert
-          className={'mt-5 mb-3'}
+          className={'mb-3 mt-5'}
           title="Your internet connection is unstable."
           type={'warning'}
         />

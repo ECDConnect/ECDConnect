@@ -15,7 +15,7 @@ import TransparentLayer from '../../../../../assets/TransparentLayer.png';
 import WhatsAppIcon from '@/assets/logos/whatsapp';
 
 export const OtherPractitionerProfile: React.FC<
-  PractitionerProfileRouteState
+  React.PropsWithChildren<PractitionerProfileRouteState>
 > = ({ setPractitionerInfo, colleagueProfile }) => {
   const { isOnline } = useOnlineStatus();
 
@@ -89,7 +89,7 @@ export const OtherPractitionerProfile: React.FC<
           text={`Contact ${colleagueProfile?.name}`}
           type="h3"
           color="textDark"
-          className={'mt-6 mb-1'}
+          className={'mb-1 mt-6'}
         />
         <Typography
           text={`${colleagueProfile?.contactNumber}`}

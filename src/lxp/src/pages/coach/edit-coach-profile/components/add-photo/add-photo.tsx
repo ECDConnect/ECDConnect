@@ -20,7 +20,9 @@ import { useAppDispatch } from '@store';
 import { useState } from 'react';
 import { cloneDeep } from 'lodash';
 
-export const AddPhoto: React.FC<AddPhotoProps> = ({ onSubmit }) => {
+export const AddPhoto: React.FC<React.PropsWithChildren<AddPhotoProps>> = ({
+  onSubmit,
+}) => {
   const coach = useSelector(coachSelectors.getCoach);
   const user = useSelector(userSelectors.getUser);
   const appDispatch = useAppDispatch();

@@ -6,7 +6,9 @@ import { PractitionerBusinessParams } from '../../coach-practitioner-business.ty
 import { practitionerForCoachSelectors } from '@/store/practitionerForCoach';
 import { PreviousStatementsList } from '@/pages/business/components/previous-statements-list';
 
-export const PractitionerPreviousStatements: React.FC = () => {
+export const PractitionerPreviousStatements: React.FC<
+  React.PropsWithChildren<unknown>
+> = () => {
   const history = useHistory();
   const { userId } = useParams<PractitionerBusinessParams>();
 
